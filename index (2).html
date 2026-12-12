@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Ave Maria Lady Gyrene Daily Check-In</title>
+    <style>
+      :root {
+        --navy: #0a1e3f;
+        --navy-2: #12295a;
+        --time-blue: rgba(10, 30, 63, 0.55);
+        --kelly: #4cbb17;
+        --kelly-soft: #a9e68d;
+        --bg: #f4f5f8;
+        --card: #ffffff;
+        --ink: #16213a;
+        --muted: #5b6579;
+        --line: #dde1ea;
+        --green: #4cbb17;
+        --green-dark: #2e7d0e;
+        --yellow: #f2b705;
+        --yellow-ink: #4a3800;
+        --yellow-soft: #f6d365;
+        --red: #d92b2b;
+        --red-dark: #a81f1f;
+        --error-bg: #fdecec;
+        --error-ink: #8f1d1d;
+        --ok-bg: #e7f6ec;
+        --ok-ink: #14532d;
+        --shadow: 0 2px 10px rgba(10, 30, 63, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1220;
+          --card: #16213a;
+          --ink: #eef1f8;
+          --muted: #a7b0c4;
+          --time-blue: rgba(148, 178, 224, 0.7);
+          --line: #2c3a5c;
+          --error-bg: #3d1a1a;
+          --error-ink: #ffb4b4;
+          --ok-bg: #173324;
+          --ok-ink: #9fe8bb;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      button:disabled { cursor: default; opacity: 0.55; }
+
+      .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 40px; }
+
+      /* ---------- Header ---------- */
+      .masthead {
+        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+        color: #fff;
+        border-bottom: 4px solid var(--kelly);
+        padding: 22px 16px 20px;
+        text-align: center;
+      }
+      .masthead .school {
+        font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--kelly-soft); font-weight: 700; margin: 0 0 4px;
+      }
+      .masthead h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800; }
+      .masthead .sub { margin: 6px 0 0; font-size: 14px; color: #cdd7ee; }
+
+      /* ---------- Cards & generic ---------- */
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 20px; margin-top: 18px;
+      }
+      .card h2 { margin: 0 0 6px; font-size: 20px; }
+      .card h3 { margin: 0 0 10px; font-size: 16px; }
+      .section-title {
+        margin: 22px 0 0; font-size: 17px; font-weight: 800; letter-spacing: 0.08em;
+        text-transform: uppercase; padding-bottom: 6px; border-bottom: 3px solid var(--kelly);
+      }
+      .muted { color: var(--muted); }
+      .small { font-size: 13px; }
+      .hidden { display: none !important; }
+
+      .alert {
+        border-radius: 12px; padding: 12px 14px; font-size: 15px; margin-top: 14px; line-height: 1.4;
+      }
+      .alert.error { background: var(--error-bg); color: var(--error-ink); }
+      .alert.ok { background: var(--ok-bg); color: var(--ok-ink); }
+
+      .last-checkin {
+        margin-top: 14px; border-radius: 12px; padding: 12px 14px;
+        background: var(--ok-bg); color: var(--ok-ink); font-size: 15px; line-height: 1.5;
+      }
+      .last-checkin .lc-title { font-weight: 800; font-size: 16px; }
+      .last-checkin .lc-when { margin-top: 2px; }
+      .last-checkin .lc-values { margin-top: 6px; }
+
+      .spinner {
+        display: inline-block; width: 18px; height: 18px; border-radius: 50%;
+        border: 3px solid rgba(128,128,128,.35); border-top-color: var(--kelly);
+        animation: spin 0.8s linear infinite; vertical-align: -4px; margin-right: 8px;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+      .loading-row { display: flex; align-items: center; font-size: 15px; color: var(--muted); padding: 8px 0; }
+
+      /* ---------- Session bar ---------- */
+      .sessionbar {
+        display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between;
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        padding: 12px 14px; margin-top: 16px; box-shadow: var(--shadow);
+      }
+      .sessionbar .who { font-weight: 700; font-size: 16px; }
+      .sessionbar .until { font-size: 13px; color: var(--muted); }
+      .btn-signout {
+        min-height: 44px; padding: 8px 16px; border-radius: 10px;
+        border: 1.5px solid var(--navy); background: transparent; color: var(--ink); font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) { .btn-signout { border-color: var(--kelly); } }
+
+      /* ---------- Keypad ---------- */
+      .pin-dots { display: flex; justify-content: center; gap: 16px; margin: 20px 0 6px; }
+      .pin-dot {
+        width: 18px; height: 18px; border-radius: 50%;
+        border: 2.5px solid var(--navy); background: transparent;
+      }
+      @media (prefers-color-scheme: dark) { .pin-dot { border-color: var(--kelly-soft); } }
+      .pin-dot.filled { background: var(--kelly); border-color: var(--kelly); }
+      .keypad {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+        max-width: 320px; margin: 16px auto 0;
+      }
+      .key {
+        min-height: 62px; font-size: 24px; font-weight: 700; border-radius: 14px;
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        box-shadow: var(--shadow); touch-action: manipulation;
+      }
+      .key:active { background: var(--kelly-soft); }
+      .key.util { font-size: 15px; font-weight: 700; color: var(--muted); }
+      .btn-primary {
+        display: block; width: 100%; min-height: 56px; margin-top: 18px;
+        background: var(--navy); color: #fff; border: none; border-radius: 14px;
+        font-size: 18px; font-weight: 800; letter-spacing: 0.02em; touch-action: manipulation;
+      }
+      .btn-primary:active { background: var(--navy-2); }
+      #signInBtn { background: var(--kelly); color: #0c2605; }
+      #signInBtn:active { background: #3da312; }
+      #submitBtn { background: var(--kelly); color: #0c2605; }
+      #submitBtn:active { background: #3da312; }
+      .btn-kelly {
+        display: block; width: 100%; min-height: 52px; margin-top: 12px;
+        background: var(--kelly); color: #0c2605; border: none; border-radius: 14px;
+        font-size: 16px; font-weight: 800; touch-action: manipulation;
+      }
+
+      /* ---------- Player questions ---------- */
+      .q-block { margin-top: 22px; }
+      .q-block:first-of-type { margin-top: 8px; }
+      .q-label { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+      .mood-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .mood-btn {
+        min-height: 84px; border-radius: 14px; border: 3px solid transparent;
+        font-size: 18px; font-weight: 800; color: #fff; touch-action: manipulation;
+        display: flex; align-items: center; justify-content: center; position: relative;
+      }
+      .mood-btn .tick { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 20px; line-height: 1; visibility: hidden; }
+      .mood-btn.selected .tick { visibility: visible; }
+      .mood-green { background: var(--green); }
+      .mood-yellow { background: var(--yellow); color: var(--yellow-ink); }
+      .mood-red { background: var(--red); }
+      .mood-btn.selected { border-color: var(--navy); box-shadow: 0 0 0 2px var(--kelly); }
+      @media (prefers-color-scheme: dark) { .mood-btn.selected { border-color: #fff; } }
+
+      .yn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .yn-btn {
+        min-height: 64px; border-radius: 14px; border: 3px solid transparent;
+        font-size: 19px; font-weight: 800; color: #fff; touch-action: manipulation;
+        display: flex; align-items: center; justify-content: center; position: relative;
+      }
+      .yn-btn .tick { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); visibility: hidden; }
+      .yn-btn.selected .tick { visibility: visible; }
+      .yn-yes { background: var(--green); }
+      .yn-no { background: var(--red); }
+      .yn-btn.selected { border-color: var(--navy); box-shadow: 0 0 0 2px var(--kelly); }
+      @media (prefers-color-scheme: dark) { .yn-btn.selected { border-color: #fff; } }
+      .yn-btn:not(.selected) { opacity: 0.88; }
+
+      /* ---------- Coach view ---------- */
+      .date-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+      .date-row input[type="date"] {
+        flex: 1 1 170px; min-height: 52px; font-size: 17px; padding: 8px 12px;
+        border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        font: inherit;
+      }
+      .date-row .btn-load {
+        flex: 0 1 auto; min-height: 52px; padding: 8px 22px; border: none; border-radius: 12px;
+        background: var(--navy); color: #fff; font-size: 16px; font-weight: 800; touch-action: manipulation;
+      }
+      .counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+      .count-box {
+        border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center;
+        background: var(--card);
+      }
+      .count-box .num { font-size: 26px; font-weight: 800; line-height: 1.1; }
+      .count-box .lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+      .count-box.big { grid-column: span 3; background: var(--navy); color: #fff; border-color: var(--navy); }
+      .count-box.big .lbl { color: #cdd7ee; }
+      .count-box.big .num { color: var(--kelly-soft); }
+      .count-box.c-green .num { color: var(--green-dark); }
+      .count-box.c-yellow .num { color: #9a7400; }
+      .count-box.c-red .num { color: var(--red-dark); }
+      @media (prefers-color-scheme: dark) {
+        .count-box.c-green .num { color: #4ade80; }
+        .count-box.c-yellow .num { color: var(--yellow-soft); }
+        .count-box.c-red .num { color: #f87171; }
+      }
+
+      .checkin-list { list-style: none; margin: 12px 0 0; padding: 0; }
+      .checkin-item {
+        display: flex; align-items: center; gap: 10px; padding: 12px 4px;
+        border-bottom: 2px solid var(--line);
+      }
+      @media (prefers-color-scheme: dark) { .checkin-item { border-bottom-color: rgba(255,255,255,0.75); } }
+      .jersey-badge {
+        flex: 0 0 auto; min-width: 44px; height: 44px; border-radius: 50%;
+        background: var(--navy); color: var(--kelly-soft); font-weight: 800; font-size: 15px;
+        display: flex; align-items: center; justify-content: center; padding: 0 6px;
+      }
+      .checkin-item .pname { flex: 0 1 auto; font-weight: 700; font-size: 15.5px; min-width: 0; }
+      .checkin-time { flex: 1 1 auto; text-align: center; font-size: 13.5px; color: var(--time-blue); font-weight: 600; white-space: nowrap; }
+      .votes { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+      .mood-dot { width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto; }
+      .mood-dot.green { background: var(--green); }
+      .mood-dot.yellow { background: var(--yellow); }
+      .mood-dot.red { background: var(--red); }
+      .mood-dot.gray { background: #8a93a6; }
+      .vote-col { display: flex; flex-direction: column; align-items: center; line-height: 1.1; min-width: 24px; }
+      .vote-lbl { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.04em; }
+      .vote-mark { font-size: 17px; font-weight: 800; color: var(--green-dark); height: 19px; }
+      .vote-mark.no { color: var(--red-dark); }
+      @media (prefers-color-scheme: dark) { .vote-mark { color: #4ade80; } .vote-mark.no { color: #f87171; } }
+
+      .missing-list { list-style: none; margin: 10px 0 0; padding: 0; }
+      .missing-list li { padding: 9px 4px; border-bottom: 1px solid var(--line); font-size: 15px; display: flex; gap: 10px; align-items: center; }
+      .missing-list li:last-child { border-bottom: none; }
+      .missing-list .jersey-badge { min-width: 38px; height: 38px; font-size: 13px; background: transparent; border: 1.5px solid var(--muted); color: var(--muted); }
+
+      .verify-input {
+        width: 100%; min-height: 56px; font-size: 22px; text-align: center; letter-spacing: 0.5em;
+        border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+      }
+      footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 26px; }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <p class="school">Ave Maria University</p>
+      <h1>Lady Gyrene Daily Check-In</h1>
+      <p class="sub">Women's Basketball</p>
+    </header>
+
+    <div class="wrap">
+      <!-- Session bar (shown when signed in) -->
+      <div id="sessionBar" class="sessionbar hidden">
+        <div>
+          <div class="who" id="sessionWho"></div>
+          <div class="until" id="sessionUntil"></div>
+        </div>
+        <button type="button" class="btn-signout" id="signOutBtn">Sign out</button>
+      </div>
+
+      <!-- ============ SIGN-IN VIEW ============ -->
+      <section id="signinView">
+        <div class="card">
+          <h2 style="text-align:center;">Sign in</h2>
+          <p class="muted" style="text-align:center; margin:0;">Enter your 4-digit passcode.</p>
+          <div class="pin-dots" aria-hidden="true">
+            <div class="pin-dot" id="dot0"></div>
+            <div class="pin-dot" id="dot1"></div>
+            <div class="pin-dot" id="dot2"></div>
+            <div class="pin-dot" id="dot3"></div>
+          </div>
+          <div class="keypad" id="keypad">
+            <button type="button" class="key" data-digit="1">1</button>
+            <button type="button" class="key" data-digit="2">2</button>
+            <button type="button" class="key" data-digit="3">3</button>
+            <button type="button" class="key" data-digit="4">4</button>
+            <button type="button" class="key" data-digit="5">5</button>
+            <button type="button" class="key" data-digit="6">6</button>
+            <button type="button" class="key" data-digit="7">7</button>
+            <button type="button" class="key" data-digit="8">8</button>
+            <button type="button" class="key" data-digit="9">9</button>
+            <button type="button" class="key util" id="keyClear">Clear</button>
+            <button type="button" class="key" data-digit="0">0</button>
+            <button type="button" class="key util" id="keyBack" aria-label="Delete last digit">&#9003;</button>
+          </div>
+          <div id="signinLoading" class="loading-row hidden"><span class="spinner"></span>Checking your passcode…</div>
+          <div id="signinError" class="alert error hidden" role="alert"></div>
+          <button type="button" class="btn-primary" id="signInBtn" disabled>Sign In</button>
+          <p class="muted small" style="text-align:center; margin:14px 0 0;">You'll stay signed in on this device for 30 days.</p>
+        </div>
+      </section>
+
+      <!-- ============ PLAYER VIEW ============ -->
+      <section id="playerView" class="hidden">
+        <div class="card">
+          <h2 id="playerHello"></h2>
+          <p class="muted" id="playerDate" style="margin:0;"></p>
+
+          <div id="lastCheckin" class="last-checkin hidden" role="status">
+            <div class="lc-title" id="lastCheckinTitle"></div>
+            <div class="lc-when" id="lastCheckinWhen"></div>
+            <div class="lc-values" id="lastCheckinValues"></div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-label" id="qMoodLabel">How is today?</p>
+            <div class="mood-row" role="group" aria-labelledby="qMoodLabel">
+              <button type="button" class="mood-btn mood-green" data-mood="Green"><span>Good</span><span class="tick">&#10003;</span></button>
+              <button type="button" class="mood-btn mood-yellow" data-mood="Yellow"><span>Okay</span><span class="tick">&#10003;</span></button>
+              <button type="button" class="mood-btn mood-red" data-mood="Red"><span>Bad</span><span class="tick">&#10003;</span></button>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-label" id="qSkillLabel">Skill work completed?</p>
+            <div class="yn-row" role="group" aria-labelledby="qSkillLabel">
+              <button type="button" class="yn-btn yn-yes" data-group="skill" data-value="Yes"><span>Yes</span><span class="tick">&#10003;</span></button>
+              <button type="button" class="yn-btn yn-no" data-group="skill" data-value="No"><span>No</span><span class="tick">&#10003;</span></button>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-label" id="qDoneLabel">Done wells completed?</p>
+            <div class="yn-row" role="group" aria-labelledby="qDoneLabel">
+              <button type="button" class="yn-btn yn-yes" data-group="done" data-value="Yes"><span>Yes</span><span class="tick">&#10003;</span></button>
+              <button type="button" class="yn-btn yn-no" data-group="done" data-value="No"><span>No</span><span class="tick">&#10003;</span></button>
+            </div>
+          </div>
+
+          <div id="submitError" class="alert error hidden" role="alert"></div>
+          <div id="submitOk" class="alert ok hidden" role="status"></div>
+          <button type="button" class="btn-primary" id="submitBtn">Submit Check-In</button>
+          <p class="muted small" style="margin:12px 0 0;">Answer all three questions to submit. Changed your mind? Pick new answers and submit again — your latest answers are the ones that count.</p>
+        </div>
+      </section>
+
+      <!-- ============ COACH VIEW ============ -->
+      <section id="coachView" class="hidden">
+        <div class="card">
+          <h2>Coach — Daily Results</h2>
+
+          <!-- Re-verify box: shown when the session was restored on this device
+               and the passcode isn't in memory for this visit. -->
+          <div id="coachVerify" class="hidden">
+            <p class="muted" style="margin-top:0;">For your privacy, your passcode isn't kept on this device. Enter it once more to load the team's results — you won't be signed out.</p>
+            <label class="small muted" for="verifyInput">Coach passcode</label>
+            <input id="verifyInput" class="verify-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" />
+            <div id="verifyError" class="alert error hidden" role="alert"></div>
+            <button type="button" class="btn-kelly" id="verifyBtn">Verify &amp; Load Results</button>
+          </div>
+
+          <div id="coachMain" class="hidden">
+            <div class="date-row">
+              <input type="date" id="coachDate" aria-label="Date to view" />
+              <button type="button" class="btn-load" id="coachLoadBtn">Load</button>
+            </div>
+            <div id="coachLoading" class="loading-row hidden"><span class="spinner"></span>Loading check-ins…</div>
+            <div id="coachError" class="alert error hidden" role="alert"></div>
+
+            <div id="coachResults" class="hidden">
+              <div class="counts">
+                <div class="count-box big"><div class="num" id="countIn">–</div><div class="lbl">Checked in</div></div>
+                <div class="count-box c-green"><div class="num" id="countGreen">–</div><div class="lbl">Green</div></div>
+                <div class="count-box c-yellow"><div class="num" id="countYellow">–</div><div class="lbl">Yellow</div></div>
+                <div class="count-box c-red"><div class="num" id="countRed">–</div><div class="lbl">Red</div></div>
+                <div class="count-box"><div class="num" id="countSkill">–</div><div class="lbl">Skill Work</div></div>
+                <div class="count-box"><div class="num" id="countDone">–</div><div class="lbl">Done Wells</div></div>
+                <div class="count-box"><div class="num" id="countLeft">–</div><div class="lbl">Not checked in</div></div>
+              </div>
+
+              <h3 class="section-title">Checked in:</h3>
+              <ul class="checkin-list" id="checkinList"></ul>
+              <p class="muted hidden" id="noCheckins" style="margin:8px 0 0;">No check-ins yet for this date.</p>
+
+              <h3 class="section-title">Not checked in:</h3>
+              <ul class="missing-list" id="missingList"></ul>
+              <p class="muted hidden" id="allIn" style="margin:8px 0 0;">Everyone has checked in. 🎉</p>
+
+              <button type="button" class="btn-kelly" id="csvBtn">Download this day (CSV)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>Ave Maria Lady Gyrene Basketball — Daily Check-In</footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var FLOW_VALIDATE = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/086070073ddd42b29ab379c7f1e7996a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=lrm-HdZR7tjHqhoMjfrO8qoqRdF2XxuScVhjVQoEsGI";
+        var FLOW_SUBMIT = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/50eb91d4239c405d8444e1742abe5de8/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Nt2hAmNu3OI6LUyc2pWbx-RZSNwLVzAqvFw3XQ4AMUo";
+        var FLOW_COACH = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/14/workflows/6723db8c7b5b458fb536a916f98da524/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pxjc5Ct8NCHcTCEMxK54e-qsty_Zx1OcdzbstKgx5yk";
+
+        var ROSTER = [
+          { jersey: 1, name: "Juliette Nichols" },
+          { jersey: 2, name: "Madison Leo" },
+          { jersey: 3, name: "Giavanna Rogers" },
+          { jersey: 4, name: "Mylee Van De Wouw" },
+          { jersey: 5, name: "Juliette Sigurnjak" },
+          { jersey: 6, name: "Lacey Dauses" },
+          { jersey: 8, name: "Amelia Benjamin" },
+          { jersey: 10, name: "Ava Zucco" },
+          { jersey: 11, name: "Elena Snyder" },
+          { jersey: 14, name: "Francesca Santacroce" },
+          { jersey: 15, name: "Parker Straub" },
+          { jersey: 21, name: "Ashley Chilson" },
+          { jersey: 22, name: "Claire Brugger" },
+          { jersey: 25, name: "Talia Pellegrini" },
+          { jersey: 31, name: "Madelyn Laird" }
+        ];
+
+        var SESSION_KEY = "gyrene_session_v1";
+        var ANSWERS_PREFIX = "gyrene_answers_v1_";
+
+        // In-memory only — the passcode is never written to device storage.
+        var livePasscode = null;
+        var session = null; // { name, jersey, role, expiresAt }
+
+        // ---------- helpers ----------
+        function $(id) { return document.getElementById(id); }
+        function show(el) { el.classList.remove("hidden"); }
+        function hide(el) { el.classList.add("hidden"); }
+        function pad2(n) { return (n < 10 ? "0" : "") + n; }
+        function todayStr() {
+          var d = new Date();
+          return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+        }
+        function prettyDate(yyyyMmDd) {
+          var parts = yyyyMmDd.split("-");
+          var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          return d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+        }
+        function normName(s) { return String(s || "").toLowerCase().replace(/\s+/g, " ").replace(/^\s+|\s+$/g, ""); }
+        // Display words for the mood buttons; the stored value stays Green/Yellow/Red.
+        var MOOD_WORDS = { Green: "Good", Yellow: "Okay", Red: "Bad" };
+        function moodWord(v) { return MOOD_WORDS[v] || v; }
+        function formatPostedTime(v) {
+          if (v === null || v === undefined) return "";
+          var s = String(v).replace(/^\s+|\s+$/g, "");
+          if (s === "") return "";
+          if (/^-?\d+(\.\d+)?$/.test(s)) {
+            var n = parseFloat(s);
+            var frac = n - Math.floor(n);
+            var totalMin = Math.round(frac * 24 * 60);
+            if (totalMin >= 1440) totalMin = 0;
+            var h24 = Math.floor(totalMin / 60);
+            var m = totalMin % 60;
+            var ap = h24 >= 12 ? "PM" : "AM";
+            var h12 = h24 % 12; if (h12 === 0) h12 = 12;
+            return "@ " + h12 + ":" + (m < 10 ? "0" : "") + m + ap;
+          }
+          var mt = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*([AaPp][Mm])$/);
+          if (mt) return "@ " + parseInt(mt[1], 10) + ":" + mt[2] + mt[3].toUpperCase();
+          return "@ " + s;
+        }
+        function postJson(url, body) {
+          return fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          }).then(function (res) {
+            if (!res.ok) { throw new Error("HTTP " + res.status); }
+            return res.text().then(function (t) {
+              try { return t ? JSON.parse(t) : {}; } catch (e) { return {}; }
+            });
+          });
+        }
+
+        // ---------- session storage ----------
+        function loadSession() {
+          try {
+            var raw = localStorage.getItem(SESSION_KEY);
+            if (!raw) return null;
+            var s = JSON.parse(raw);
+            if (!s || !s.name || !s.expiresAt || Date.now() > s.expiresAt) {
+              localStorage.removeItem(SESSION_KEY);
+              return null;
+            }
+            return s;
+          } catch (e) { return null; }
+        }
+        function saveSession(s) {
+          try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {}
+        }
+        function clearSession() {
+          try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+        }
+
+        // ---------- view switching ----------
+        function showSignin() {
+          show($("signinView")); hide($("playerView")); hide($("coachView")); hide($("sessionBar"));
+        }
+        function showApp() {
+          hide($("signinView")); show($("sessionBar"));
+          $("sessionWho").textContent = session.name + (session.jersey ? "  ·  #" + session.jersey : "") + "  ·  " + session.role;
+          var exp = new Date(session.expiresAt);
+          $("sessionUntil").textContent = "Signed in on this device until " + exp.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+          if (/coach/i.test(session.role)) {
+            hide($("playerView")); show($("coachView")); initCoach();
+          } else {
+            hide($("coachView")); show($("playerView")); initPlayer();
+          }
+        }
+
+        // ---------- sign-in / keypad ----------
+        var pin = "";
+        function renderPin() {
+          for (var i = 0; i < 4; i++) {
+            $("dot" + i).classList.toggle("filled", pin.length > i);
+          }
+          $("signInBtn").disabled = pin.length !== 4;
+        }
+        function setKeypadEnabled(on) {
+          var keys = document.querySelectorAll("#keypad .key");
+          for (var i = 0; i < keys.length; i++) keys[i].disabled = !on;
+        }
+        $("keypad").addEventListener("click", function (ev) {
+          var btn = ev.target.closest("button");
+          if (!btn || btn.disabled) return;
+          hide($("signinError"));
+          if (btn.getAttribute("data-digit")) {
+            if (pin.length < 4) { pin += btn.getAttribute("data-digit"); }
+          } else if (btn.id === "keyClear") {
+            pin = "";
+          } else if (btn.id === "keyBack") {
+            pin = pin.slice(0, -1);
+          }
+          renderPin();
+        });
+        document.addEventListener("keydown", function (ev) {
+          if ($("signinView").classList.contains("hidden")) return;
+          if (/^[0-9]$/.test(ev.key)) {
+            if (pin.length < 4) { pin += ev.key; hide($("signinError")); renderPin(); }
+          } else if (ev.key === "Backspace") {
+            pin = pin.slice(0, -1); renderPin();
+          } else if (ev.key === "Enter" && pin.length === 4) {
+            doSignIn();
+          }
+        });
+
+        function doSignIn() {
+          if (pin.length !== 4) return;
+          hide($("signinError"));
+          show($("signinLoading"));
+          $("signInBtn").disabled = true;
+          setKeypadEnabled(false);
+          var code = pin;
+          postJson(FLOW_VALIDATE, { passcode: code }).then(function (data) {
+            hide($("signinLoading"));
+            setKeypadEnabled(true);
+            if (data && data.found) {
+              livePasscode = code;
+              session = {
+                name: data.name || "",
+                jersey: data.jersey != null ? String(data.jersey) : "",
+                role: data.role || "Player",
+                expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000
+              };
+              saveSession(session);
+              pin = ""; renderPin();
+              showApp();
+            } else {
+              pin = ""; renderPin();
+              var e = $("signinError");
+              e.textContent = "That passcode wasn't recognized. Check the 4 digits and try again.";
+              show(e);
+            }
+          }).catch(function () {
+            hide($("signinLoading"));
+            setKeypadEnabled(true);
+            renderPin();
+            var e = $("signinError");
+            e.textContent = "Couldn't reach the check-in system. Check your connection and try again.";
+            show(e);
+          });
+        }
+        $("signInBtn").addEventListener("click", doSignIn);
+
+        $("signOutBtn").addEventListener("click", function () {
+          clearSession();
+          session = null;
+          livePasscode = null;
+          pin = ""; renderPin();
+          hide($("signinError")); hide($("submitOk")); hide($("submitError"));
+          showSignin();
+        });
+
+        // ---------- player view ----------
+        var answers = { mood: null, skill: null, done: null };
+        var submittedToday = false;
+
+        function answersKey() { return ANSWERS_PREFIX + todayStr() + "_" + (session ? session.jersey : ""); }
+        function loadSavedAnswers() {
+          try {
+            var raw = localStorage.getItem(answersKey());
+            if (!raw) return;
+            var a = JSON.parse(raw);
+            if (a && a.mood) {
+              answers = { mood: a.mood, skill: a.skill, done: a.done };
+              submittedToday = true;
+            }
+          } catch (e) {}
+        }
+        function saveAnswers() {
+          try { localStorage.setItem(answersKey(), JSON.stringify({ mood: answers.mood, skill: answers.skill, done: answers.done, submittedAt: Date.now() })); } catch (e) {}
+        }
+
+        // Last submitted check-in, kept across days so a player sees what
+        // they last sent when they come back. Stored on this device only.
+        var LAST_PREFIX = "gyrene_last_v1_";
+        function lastKey() { return LAST_PREFIX + (session ? session.jersey : ""); }
+        function loadLastCheckin() {
+          try {
+            var raw = localStorage.getItem(lastKey());
+            if (!raw) return null;
+            var rec = JSON.parse(raw);
+            if (!rec || !rec.mood) return null;
+            return rec;
+          } catch (e) { return null; }
+        }
+        function saveLastCheckin() {
+          try {
+            localStorage.setItem(lastKey(), JSON.stringify({
+              date: todayStr(), mood: answers.mood, skill: answers.skill, done: answers.done,
+              submittedAt: Date.now()
+            }));
+          } catch (e) {}
+        }
+        function formatWhen(ms, dateStr) {
+          if (!ms) {
+            return dateStr === todayStr() ? "Today" : prettyDate(dateStr);
+          }
+          var d = new Date(ms);
+          var time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+          if (dateStr === todayStr()) return "Today at " + time;
+          var y = new Date(); y.setDate(y.getDate() - 1);
+          var yStr = y.getFullYear() + "-" + pad2(y.getMonth() + 1) + "-" + pad2(y.getDate());
+          if (dateStr === yStr) return "Yesterday at " + time;
+          return d.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) + " at " + time;
+        }
+        function renderLastCheckin(justSaved) {
+          var rec = loadLastCheckin();
+          var box = $("lastCheckin");
+          if (!rec && submittedToday) {
+            rec = { date: todayStr(), mood: answers.mood, skill: answers.skill, done: answers.done, submittedAt: null };
+          }
+          if (!rec) { hide(box); return; }
+          $("lastCheckinTitle").textContent = justSaved ? "✓ Check-in saved" : "Your last check-in";
+          $("lastCheckinWhen").textContent = formatWhen(rec.submittedAt, rec.date);
+          $("lastCheckinValues").innerHTML =
+            escapeHtml(moodWord(rec.mood)) + "<br>" +
+            "Skill work: " + escapeHtml(rec.skill || "—") + "<br>" +
+            "Done wells: " + escapeHtml(rec.done || "—");
+          show(box);
+        }
+        function paintSelections() {
+          var moodBtns = document.querySelectorAll(".mood-btn");
+          for (var i = 0; i < moodBtns.length; i++) {
+            moodBtns[i].classList.toggle("selected", moodBtns[i].getAttribute("data-mood") === answers.mood);
+          }
+          var ynBtns = document.querySelectorAll(".yn-btn");
+          for (var j = 0; j < ynBtns.length; j++) {
+            var g = ynBtns[j].getAttribute("data-group");
+            var want = g === "skill" ? answers.skill : answers.done;
+            ynBtns[j].classList.toggle("selected", ynBtns[j].getAttribute("data-value") === want);
+          }
+          $("submitBtn").textContent = submittedToday ? "Update Check-In" : "Submit Check-In";
+          $("submitBtn").disabled = !(answers.mood && answers.skill && answers.done);
+        }
+        function initPlayer() {
+          answers = { mood: null, skill: null, done: null };
+          submittedToday = false;
+          hide($("submitOk")); hide($("submitError"));
+          $("playerHello").textContent = "Hi, " + session.name.split(" ")[0] + "!" + (session.jersey ? "  (#" + session.jersey + ")" : "");
+          $("playerDate").textContent = prettyDate(todayStr());
+          loadSavedAnswers();
+          paintSelections();
+          renderLastCheckin(false);
+        }
+        document.querySelectorAll(".mood-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            answers.mood = btn.getAttribute("data-mood");
+            hide($("submitError"));
+            paintSelections();
+          });
+        });
+        document.querySelectorAll(".yn-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var g = btn.getAttribute("data-group");
+            if (g === "skill") answers.skill = btn.getAttribute("data-value");
+            else answers.done = btn.getAttribute("data-value");
+            hide($("submitError"));
+            paintSelections();
+          });
+        });
+
+        var submitting = false;
+        $("submitBtn").addEventListener("click", function () {
+          if (submitting) return;
+          hide($("submitOk")); hide($("submitError"));
+          if (!answers.mood || !answers.skill || !answers.done) {
+            var e = $("submitError");
+            e.textContent = "Please answer all three questions before submitting.";
+            show(e);
+            return;
+          }
+          submitting = true;
+          var btn = $("submitBtn");
+          btn.disabled = true;
+          btn.textContent = "Submitting…";
+          postJson(FLOW_SUBMIT, {
+            date: todayStr(),
+            jersey: parseInt(session.jersey, 10),
+            playerName: session.name,
+            howToday: answers.mood,
+            skillWork: answers.skill,
+            doneWells: answers.done,
+            submittedAt: new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
+          }).then(function (data) {
+            submitting = false;
+            btn.disabled = false;
+            if (data && data.success === false) { throw new Error("rejected"); }
+            submittedToday = true;
+            saveAnswers();
+            saveLastCheckin();
+            paintSelections();
+            renderLastCheckin(true);
+          }).catch(function () {
+            submitting = false;
+            btn.disabled = false;
+            paintSelections();
+            var e = $("submitError");
+            e.textContent = "Your check-in didn't go through. Check your connection and tap submit again.";
+            show(e);
+          });
+        });
+
+        // ---------- coach view ----------
+        var coachCheckins = [];
+        var coachDateLoaded = null;
+
+        function initCoach() {
+          $("coachDate").value = todayStr();
+          hide($("coachError")); hide($("coachResults"));
+          if (livePasscode) {
+            hide($("coachVerify")); show($("coachMain"));
+            loadCoachDay();
+          } else {
+            // Session restored from device storage: passcode isn't kept, ask once for this visit.
+            show($("coachVerify")); hide($("coachMain"));
+            $("verifyInput").value = "";
+            hide($("verifyError"));
+          }
+        }
+        $("verifyBtn").addEventListener("click", function () {
+          var code = $("verifyInput").value.replace(/\D/g, "");
+          hide($("verifyError"));
+          if (code.length !== 4) {
+            var e = $("verifyError");
+            e.textContent = "Enter your 4-digit coach passcode.";
+            show(e);
+            return;
+          }
+          livePasscode = code;
+          hide($("coachVerify")); show($("coachMain"));
+          loadCoachDay();
+        });
+        $("verifyInput").addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") $("verifyBtn").click();
+        });
+        $("coachLoadBtn").addEventListener("click", loadCoachDay);
+        $("coachDate").addEventListener("change", loadCoachDay);
+
+        function loadCoachDay() {
+          if (!livePasscode) { initCoach(); return; }
+          var date = $("coachDate").value || todayStr();
+          hide($("coachError")); hide($("coachResults"));
+          show($("coachLoading"));
+          $("coachLoadBtn").disabled = true;
+          postJson(FLOW_COACH, { passcode: livePasscode, date: date }).then(function (data) {
+            hide($("coachLoading"));
+            $("coachLoadBtn").disabled = false;
+            if (!data || !data.found) {
+              livePasscode = null;
+              var e = $("coachError");
+              e.textContent = "That passcode isn't a coach passcode. Sign out and sign in with a coach passcode, or verify again.";
+              show(e);
+              show($("coachVerify")); hide($("coachMain"));
+              return;
+            }
+            coachCheckins = data.checkins || [];
+            coachDateLoaded = date;
+            renderCoach(date, coachCheckins);
+          }).catch(function () {
+            hide($("coachLoading"));
+            $("coachLoadBtn").disabled = false;
+            var e = $("coachError");
+            e.textContent = "Couldn't load the check-ins. Check your connection and tap Load to try again.";
+            show(e);
+          });
+        }
+
+        function moodClass(v) {
+          var s = String(v || "").toLowerCase();
+          if (s === "green") return "green";
+          if (s === "yellow") return "yellow";
+          if (s === "red") return "red";
+          return "gray";
+        }
+
+        function renderCoach(date, rows) {
+          var g = 0, y = 0, r = 0, sk = 0, dn = 0;
+          var seen = {};
+          var sorted = rows.slice().sort(function (a, b) {
+            return (parseInt(a["Jersey"], 10) || 999) - (parseInt(b["Jersey"], 10) || 999);
+          });
+          sorted.forEach(function (row) {
+            var m = String(row["How is today?"] || "").toLowerCase();
+            if (m === "green") g++; else if (m === "yellow") y++; else if (m === "red") r++;
+            if (String(row["Skill Work?"] || "").toLowerCase() === "yes") sk++;
+            if (String(row["Done Wells?"] || "").toLowerCase() === "yes") dn++;
+            seen[normName(row["Player Name"])] = true;
+            seen["#" + (parseInt(row["Jersey"], 10) || "")] = true;
+          });
+          var missing = ROSTER.filter(function (p) {
+            return !seen[normName(p.name)] && !seen["#" + p.jersey];
+          });
+
+          $("countIn").textContent = sorted.length + " of " + ROSTER.length;
+          $("countGreen").textContent = g;
+          $("countYellow").textContent = y;
+          $("countRed").textContent = r;
+          $("countSkill").textContent = sk;
+          $("countDone").textContent = dn;
+          $("countLeft").textContent = missing.length;
+
+          var list = $("checkinList");
+          list.innerHTML = "";
+          sorted.forEach(function (row) {
+            var li = document.createElement("li");
+            li.className = "checkin-item";
+            var badge = document.createElement("span");
+            badge.className = "jersey-badge";
+            badge.textContent = "#" + (row["Jersey"] != null ? row["Jersey"] : "?");
+            var name = document.createElement("span");
+            name.className = "pname";
+            name.textContent = row["Player Name"] || "";
+            var when = document.createElement("span");
+            when.className = "checkin-time";
+            when.textContent = formatPostedTime(row["Submitted At"]);
+            var votes = document.createElement("span");
+            votes.className = "votes";
+            var mood = row["How is today?"] || "—";
+            var skillYes = String(row["Skill Work?"] || "").toLowerCase() === "yes";
+            var doneYes = String(row["Done Wells?"] || "").toLowerCase() === "yes";
+            votes.innerHTML =
+              '<span class="mood-dot ' + moodClass(mood) + '" title="' + escapeHtml(mood) + '" aria-label="Mood: ' + escapeHtml(mood) + '"></span>' +
+              '<span class="vote-col"><span class="vote-lbl">SW</span><span class="vote-mark' + (skillYes ? "" : " no") + '">' + (skillYes ? "&#10003;" : "&#10007;") + "</span></span>" +
+              '<span class="vote-col"><span class="vote-lbl">DW</span><span class="vote-mark' + (doneYes ? "" : " no") + '">' + (doneYes ? "&#10003;" : "&#10007;") + "</span></span>";
+            li.appendChild(badge); li.appendChild(name); li.appendChild(when); li.appendChild(votes);
+            list.appendChild(li);
+          });
+          $("noCheckins").classList.toggle("hidden", sorted.length > 0);
+
+          var mlist = $("missingList");
+          mlist.innerHTML = "";
+          missing.forEach(function (p) {
+            var li = document.createElement("li");
+            var badge = document.createElement("span");
+            badge.className = "jersey-badge";
+            badge.textContent = "#" + p.jersey;
+            var name = document.createElement("span");
+            name.textContent = p.name;
+            li.appendChild(badge); li.appendChild(name);
+            mlist.appendChild(li);
+          });
+          $("allIn").classList.toggle("hidden", missing.length > 0);
+          mlist.classList.toggle("hidden", missing.length === 0);
+
+          show($("coachResults"));
+        }
+        function escapeHtml(s) {
+          return String(s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+
+        $("csvBtn").addEventListener("click", function () {
+          if (!coachDateLoaded) return;
+          var lines = ["Date,Jersey,Player Name,How is today?,Skill Work?,Done Wells?"];
+          coachCheckins.slice().sort(function (a, b) {
+            return (parseInt(a["Jersey"], 10) || 999) - (parseInt(b["Jersey"], 10) || 999);
+          }).forEach(function (row) {
+            lines.push([coachDateLoaded, row["Jersey"] || "", row["Player Name"] || "", row["How is today?"] || "", row["Skill Work?"] || "", row["Done Wells?"] || ""]
+              .map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","));
+          });
+          var blob = new Blob([lines.join("\r\n")], { type: "text/csv" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "lady-gyrene-checkins-" + coachDateLoaded + ".csv";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        });
+
+        // ---------- boot ----------
+        session = loadSession();
+        if (session) { showApp(); } else { renderPin(); showSignin(); }
+      })();
+    </script>
+  </body>
+</html>
