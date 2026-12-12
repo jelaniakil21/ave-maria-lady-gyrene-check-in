@@ -236,7 +236,7 @@
         background: var(--navy); color: var(--kelly-soft); font-weight: 800; font-size: 15px;
         display: flex; align-items: center; justify-content: center; padding: 0 6px;
       }
-      .checkin-item .pname { flex: 0 1 auto; font-weight: 700; font-size: 15.5px; min-width: 0; }
+      .checkin-item .pname { flex: 0 1 110px; font-weight: 700; font-size: 15.5px; min-width: 0; }
       .checkin-time { flex: 1 1 auto; text-align: center; font-size: 13.5px; color: var(--time-blue); font-weight: 600; white-space: nowrap; }
       .votes { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
       .mood-dot { width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto; }
@@ -811,7 +811,7 @@
               show($("coachVerify")); hide($("coachMain"));
               return;
             }
-            coachCheckins = data.checkins || [];
+            coachCheckins = dedupeCoachRows(data.checkins || []);
             coachDateLoaded = date;
             renderCoach(date, coachCheckins);
           }).catch(function () {
@@ -831,6 +831,17 @@
           return "gray";
         }
 
+        function dedupeCoachRows(rows) {
+          var byPlayer = {};
+          var order = [];
+          rows.forEach(function (row) {
+            var j = parseInt(row["Jersey"], 10);
+            var key = !isNaN(j) ? "j" + j : "n" + normName(row["Player Name"]);
+            if (!Object.prototype.hasOwnProperty.call(byPlayer, key)) order.push(key);
+            byPlayer[key] = row;
+          });
+          return order.map(function (k) { return byPlayer[k]; });
+        }
         function renderCoach(date, rows) {
           var g = 0, y = 0, r = 0, sk = 0, dn = 0;
           var seen = {};
