@@ -157,8 +157,7 @@
     <div class="card">
       <h2>Your film study</h2>
       <div class="guide">
-        <b>25-minute guide:</b> 0:00–5:00 pull your numbers and individual clips ·
-        5:00–15:00 Part 1 · 15:00–20:00 team clips and Part 2 · 20:00–25:00 your focus and Score goal.
+        <b>Timestamps:</b> include the timestamp (quarter + clock, e.g. Q3 4:32) with every moment you mention, right in your answer.
       </div>
 
       <label for="gameSelect">Game</label>
@@ -238,13 +237,6 @@
       <label for="communication">4. Communication
         <span class="hint">Where did talking help? Where did silence hurt?</span></label>
       <textarea id="communication"></textarea>
-    </div>
-
-    <div class="card">
-      <h2>Moments &amp; timestamps</h2>
-      <label for="timestamps">List the moments you mentioned above
-        <span class="hint">One per line — quarter, clock, and what happened, so your coaches can pull the clip right up. Example: Q3 4:32 — skip pass turnover.</span></label>
-      <textarea id="timestamps" style="min-height:96px;" placeholder="Q1 7:15 — ...&#10;Q3 4:32 — ..."></textarea>
     </div>
 
     <div class="card">
@@ -653,8 +645,7 @@
       focusMetric: $("focusMetric").value,
       focusPractice: textValue("focusPractice"),
       scoreGoal: scoreGoal,
-      submittedAt: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
-      timestamps: textValue("timestamps")
+      submittedAt: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
     };
 
     submitting = true;
@@ -741,7 +732,6 @@
     html += qa("Team breakdown", row["Team Breakdown"]);
     html += qa("Defensive possession", row["Defensive Possession"]);
     html += qa("Communication", row["Communication"]);
-    html += qa("Moments & timestamps", row["Timestamps"]);
 
     html += '<div class="focusbox"><div class="q" style="font-weight:700;color:var(--navy);">Focus: ' +
       esc(row["Focus Metric"] || "") + " · Score goal " + esc(row["Score Goal"] == null ? "–" : row["Score Goal"]) +
