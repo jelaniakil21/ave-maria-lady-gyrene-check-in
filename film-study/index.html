@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ave Maria Lady Gyrene — Film Study</title>
+<style>
+  :root {
+    --navy: #0F2A44;
+    --green: #1E8A3C;
+    --green-bright: #4CBB17;
+    --ink: #1a1a1a;
+    --muted: #5a6a7a;
+    --line: #d7dee6;
+    --card: #ffffff;
+    --bg: #eef2f6;
+    --good-bg: #C6EFCE; --good-fg: #006100;
+    --imp-bg: #FFEB9C;  --imp-fg: #9C5700;
+    --bad-bg: #FFC7CE;  --bad-fg: #9C0006;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.45;
+  }
+  header {
+    background: var(--navy); color: #fff; padding: 18px 16px 14px;
+    border-bottom: 4px solid var(--green-bright);
+  }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: .2px; }
+  header p { margin: 2px 0 0; color: #c9d6e4; font-size: 14px; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 12px 48px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .card h2 { margin: 0 0 4px; font-size: 18px; color: var(--navy); }
+  .card h3 { margin: 18px 0 6px; font-size: 16px; color: var(--navy); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .hidden { display: none !important; }
+  label { display: block; font-weight: 600; margin: 14px 0 4px; font-size: 15px; }
+  label .hint { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 1px; }
+  input[type="text"], input[type="number"], input[type="date"], input[type="tel"],
+  select, textarea {
+    width: 100%; padding: 11px 12px; font-size: 16px; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    font-family: inherit;
+  }
+  textarea { min-height: 72px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); outline-offset: 0; border-color: var(--green); }
+  .btn {
+    display: block; width: 100%; padding: 14px; margin-top: 18px;
+    background: var(--green); color: #fff; border: 0; border-radius: 10px;
+    font-size: 17px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn.secondary { background: var(--navy); }
+  .btn.ghost {
+    background: transparent; color: var(--navy); border: 1px solid var(--line);
+    font-size: 14px; font-weight: 600; padding: 9px 14px; width: auto; margin-top: 0;
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .topbar .who { font-weight: 700; color: var(--navy); }
+  .topbar .who .muted { font-weight: 400; }
+  .error {
+    background: var(--bad-bg); color: var(--bad-fg); border-radius: 8px;
+    padding: 10px 12px; margin-top: 12px; font-size: 14px;
+  }
+  .success {
+    background: var(--good-bg); color: var(--good-fg); border-radius: 8px;
+    padding: 12px; margin-top: 14px; font-size: 15px; font-weight: 600;
+  }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .nums .full { grid-column: 1 / -1; }
+  .num label { margin-top: 8px; }
+  .num .row { display: flex; align-items: center; gap: 8px; }
+  .num input { flex: 1; min-width: 0; }
+  .chip {
+    display: inline-block; min-width: 74px; text-align: center;
+    padding: 5px 8px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    background: #e8edf2; color: var(--muted); white-space: nowrap;
+  }
+  .chip.good { background: var(--good-bg); color: var(--good-fg); }
+  .chip.improve { background: var(--imp-bg); color: var(--imp-fg); }
+  .chip.bad { background: var(--bad-bg); color: var(--bad-fg); }
+  .target { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 6px; }
+  .seg button {
+    flex: 1; padding: 11px 6px; background: #fff; border: 0; font-size: 15px;
+    font-weight: 600; color: var(--muted); cursor: pointer; font-family: inherit;
+  }
+  .seg button.active { background: var(--navy); color: #fff; }
+  .guide { background: #f4f8f1; border: 1px solid #d8e8cf; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  .guide b { color: var(--navy); }
+  details.result {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    margin-bottom: 10px; overflow: hidden;
+  }
+  details.result summary {
+    padding: 13px 14px; cursor: pointer; font-weight: 700; color: var(--navy);
+    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  details.result summary::-webkit-details-marker { display: none; }
+  details.result .body { padding: 0 14px 14px; border-top: 1px solid var(--line); }
+  .statline { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+  .stat {
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 13px;
+    background: #fbfcfe;
+  }
+  .stat b { color: var(--navy); }
+  .stat.good { background: var(--good-bg); color: var(--good-fg); border-color: transparent; }
+  .stat.improve { background: var(--imp-bg); color: var(--imp-fg); border-color: transparent; }
+  .stat.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: transparent; }
+  .qa { margin-top: 12px; }
+  .qa .q { font-weight: 700; color: var(--navy); font-size: 14px; }
+  .qa .a { white-space: pre-wrap; margin-top: 2px; }
+  .focusbox { background: #f4f8f1; border: 1px solid #d8e8cf; border-radius: 10px; padding: 10px 12px; margin-top: 14px; }
+  .spinner {
+    display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: 8px;
+    border: 2px solid var(--line); border-top-color: var(--green); border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading { color: var(--muted); margin-top: 14px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ave Maria Lady Gyrene</h1>
+  <p>Film Study</p>
+</header>
+<main>
+
+  <!-- Sign in -->
+  <section id="signinView" class="card">
+    <h2>Sign in</h2>
+    <p class="muted" style="margin:0;">Enter your 4-digit passcode — the same one you use for Daily Check-In.</p>
+    <label for="passcodeInput">Passcode</label>
+    <input id="passcodeInput" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••">
+    <button id="signinBtn" class="btn" type="button">Sign in</button>
+    <div id="signinLoading" class="loading hidden"><span class="spinner"></span>Checking your passcode…</div>
+    <div id="signinError" class="error hidden"></div>
+  </section>
+
+  <!-- Player -->
+  <section id="playerView" class="hidden">
+    <div class="topbar">
+      <div class="who" id="playerWho"></div>
+      <button class="btn ghost signout" type="button">Sign out</button>
+    </div>
+
+    <div class="card">
+      <h2>Your film study</h2>
+      <div class="guide">
+        <b>25-minute guide:</b> 0:00–5:00 pull your numbers and individual clips ·
+        5:00–15:00 Part 1 · 15:00–20:00 team clips and Part 2 · 20:00–25:00 your focus and Score goal.
+      </div>
+
+      <label for="gameSelect">Game</label>
+      <select id="gameSelect"></select>
+      <div id="freeGame" class="hidden">
+        <div class="nums">
+          <div>
+            <label for="freeVsAt">Home / away</label>
+            <select id="freeVsAt">
+              <option value="vs.">vs. (home)</option>
+              <option value="at">at (away)</option>
+            </select>
+          </div>
+          <div>
+            <label for="freeDate">Date</label>
+            <input id="freeDate" type="date">
+          </div>
+          <div class="full">
+            <label for="freeOpp">Opponent</label>
+            <input id="freeOpp" type="text" placeholder="e.g. Rollins">
+          </div>
+        </div>
+      </div>
+
+      <h3>Your numbers</h3>
+      <p class="muted small" style="margin:0;">Copy these from your game print page, exactly as printed. Leave eFG% and FT Rate blank if you took no shots.</p>
+      <div class="nums" id="numGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Part 1 — Your game</h2>
+
+      <label for="bestMetric">1. Your best metric</label>
+      <select id="bestMetric" class="metricSelect"></select>
+      <label for="bestNotes"><span class="hint">What did you do on film to earn it?</span></label>
+      <textarea id="bestNotes"></textarea>
+
+      <label for="weakestMetric">2. Your weakest metric</label>
+      <select id="weakestMetric" class="metricSelect"></select>
+      <label for="weakestNotes"><span class="hint">What happened on film? Be specific.</span></label>
+      <textarea id="weakestNotes"></textarea>
+
+      <label for="shotSelection">3. Shot selection (eFG%)
+        <span class="hint">One shot you'd take again, one you'd pass up.</span></label>
+      <textarea id="shotSelection"></textarea>
+
+      <label for="ballSecurity">4. Ball security (TOV%)
+        <span class="hint">What caused your turnovers? What decision will you change?</span></label>
+      <textarea id="ballSecurity"></textarea>
+
+      <label for="rebounding">5. Rebounding (Reb/30)
+        <span class="hint">Did you box out and pursue every possession? Where did you lose a board?</span></label>
+      <textarea id="rebounding"></textarea>
+
+      <label for="gettingToLine">6. Getting to the line (FT Rate)
+        <span class="hint">Did you attack and draw contact, or settle for jumpers?</span></label>
+      <textarea id="gettingToLine"></textarea>
+
+      <label for="keepFix">7. Keep and fix
+        <span class="hint">One thing to keep doing, one thing to fix before the next game.</span></label>
+      <textarea id="keepFix"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Part 2 — Our team</h2>
+
+      <label for="teamBest">1. What did the team do best on film?</label>
+      <textarea id="teamBest"></textarea>
+
+      <label for="teamBreakdown">2. Where did the team break down?
+        <span class="hint">Offense, defense, or both? Give one example.</span></label>
+      <textarea id="teamBreakdown"></textarea>
+
+      <label for="defensivePossession">3. One defensive possession to repeat, one to fix.</label>
+      <textarea id="defensivePossession"></textarea>
+
+      <label for="communication">4. Communication
+        <span class="hint">Where did talking help? Where did silence hurt?</span></label>
+      <textarea id="communication"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>My focus for the next game</h2>
+
+      <label for="focusMetric">The one metric I will move</label>
+      <select id="focusMetric" class="metricSelect"></select>
+
+      <label for="focusPractice">What I will do in practice to move it</label>
+      <textarea id="focusPractice"></textarea>
+
+      <label for="scoreGoal">My Score goal for the next game</label>
+      <input id="scoreGoal" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="e.g. 75">
+
+      <button id="submitBtn" class="btn" type="button">Submit film study</button>
+      <p class="muted small">Submitting again for the same game replaces your answers. If you're correcting something, wait a few minutes after your first submit before resubmitting.</p>
+      <div id="submitLoading" class="loading hidden"><span class="spinner"></span>Sending your film study…</div>
+      <div id="submitError" class="error hidden"></div>
+      <div id="submitSuccess" class="success hidden"></div>
+    </div>
+  </section>
+
+  <!-- Coach -->
+  <section id="coachView" class="hidden">
+    <div class="topbar">
+      <div class="who" id="coachWho"></div>
+      <button class="btn ghost signout" type="button">Sign out</button>
+    </div>
+
+    <div id="coachPassCard" class="card hidden">
+      <h2>Coach passcode</h2>
+      <p class="muted" style="margin:0;">For your privacy, your passcode isn't kept on this device. Enter it once more to load the team's answers — you won't be signed out.</p>
+      <label for="coachPassInput">Coach passcode</label>
+      <input id="coachPassInput" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••">
+      <button id="coachPassBtn" class="btn secondary" type="button">Continue</button>
+      <div id="coachPassError" class="error hidden"></div>
+    </div>
+
+    <div class="card">
+      <h2>Recall answers</h2>
+      <div class="seg" id="coachMode">
+        <button type="button" data-mode="game" class="active">By game</button>
+        <button type="button" data-mode="player">By player</button>
+      </div>
+
+      <div id="byGameControls">
+        <label for="coachGameSelect">Game</label>
+        <select id="coachGameSelect"></select>
+        <label for="coachGameFree">Or type a game label
+          <span class="hint">For a game not in the list, exactly as it was entered (e.g. vs. Rollins. 12-15-2026).</span></label>
+        <input id="coachGameFree" type="text" placeholder="Leave blank to use the list above">
+      </div>
+
+      <div id="byPlayerControls" class="hidden">
+        <label for="coachPlayerSelect">Player</label>
+        <select id="coachPlayerSelect"></select>
+      </div>
+
+      <button id="loadBtn" class="btn" type="button">Load answers</button>
+      <div id="loadLoading" class="loading hidden"><span class="spinner"></span>Loading answers…</div>
+      <div id="loadError" class="error hidden"></div>
+    </div>
+
+    <div id="results"></div>
+  </section>
+
+</main>
+<script>
+(function () {
+  "use strict";
+
+  var FLOW_VALIDATE = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/086070073ddd42b29ab379c7f1e7996a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=lrm-HdZR7tjHqhoMjfrO8qoqRdF2XxuScVhjVQoEsGI";
+  var FLOW_SUBMIT = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/734527190ca24b61a12dd672ab401a6b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5di8Dr-31-jF99LnCJj2xb2Y9uoETeSbexecmkKSAoo";
+  var FLOW_RECALL = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/74bc841793c94a3684b754a9cfb77118/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=q3cSWSamvdLSOYfNhtbCl4cMjNGapdmv-k01Zax9BzY";
+
+  var SESSION_KEY = "gyreneFilmSession";
+  var SESSION_DAYS = 30;
+
+  var GAMES = [
+    { label: "vs. FLL. 11-2-2026", date: "2026-11-02" },
+    { label: "vs. FNU. 11-7-2026", date: "2026-11-07" },
+    { label: "vs. Tampa. 11-9-2026", date: "2026-11-09" },
+    { label: "vs. FGCU. 11-11-2026", date: "2026-11-11" },
+    { label: "vs. FMU. 11-21-2026", date: "2026-11-21" },
+    { label: "vs. NCF. 12-2-2026", date: "2026-12-02" },
+    { label: "vs. Warner. 12-5-2026", date: "2026-12-05" },
+    { label: "vs. FLL. 12-12-2026", date: "2026-12-12" },
+    { label: "vs. Rollins. 12-15-2026", date: "2026-12-15" }
+  ];
+
+  // Basketball role per player, for the Key targets. Jersey order.
+  var ROSTER = [
+    { name: "Juliette Nichols", jersey: 1, role: "Combo/Wing" },
+    { name: "Madison Leo", jersey: 2, role: "Scoring Forward" },
+    { name: "Giavanna Rogers", jersey: 3, role: "Lead Guard" },
+    { name: "Mylee Van De Wouw", jersey: 4, role: "Scoring Forward" },
+    { name: "Juliette Sigurnjak", jersey: 5, role: "Combo/Wing" },
+    { name: "Lacey Dauses", jersey: 6, role: "Scoring Forward" },
+    { name: "Amelia Benjamin", jersey: 8, role: "Combo/Wing" },
+    { name: "Ava Zucco", jersey: 10, role: "Scoring Forward" },
+    { name: "Elena Snyder", jersey: 11, role: "Lead Guard" },
+    { name: "Francesca Santacroce", jersey: 14, role: "Scoring Forward" },
+    { name: "Parker Straub", jersey: 15, role: "Combo/Wing" },
+    { name: "Ashley Chilson", jersey: 21, role: "Scoring Forward" },
+    { name: "Claire Brugger", jersey: 22, role: "Scoring Forward" },
+    { name: "Talia Pellegrini", jersey: 25, role: "Combo/Wing" },
+    { name: "Madelyn Laird", jersey: 31, role: "Post/Stretch 4" }
+  ];
+
+  // Key targets: [Good threshold, Improve floor]. TOV% is lower-is-better,
+  // so its pair is [Good ceiling, Improve ceiling].
+  var TARGETS = {
+    "Lead Guard":      { efg: [48, 40], tov: [16, 20], reb: [2.5, 1.5], ft: [0.18, 0.13] },
+    "Combo/Wing":      { efg: [47, 40], tov: [17, 21], reb: [3.0, 2.0], ft: [0.20, 0.14] },
+    "Scoring Forward": { efg: [50, 42], tov: [15, 19], reb: [4.5, 3.0], ft: [0.21, 0.15] },
+    "Post/Stretch 4":  { efg: [52, 44], tov: [14, 18], reb: [5.5, 3.5], ft: [0.23, 0.18] }
+  };
+
+  var METRICS = ["Score", "eFG%", "TOV%", "Reb/30", "FT Rate"];
+
+  var NUM_FIELDS = [
+    { id: "score", label: "Score", step: "0.1", full: true },
+    { id: "efg", label: "eFG%", step: "0.1" },
+    { id: "tov", label: "TOV%", step: "0.1" },
+    { id: "reb30", label: "Reb/30", step: "0.1" },
+    { id: "ftRate", label: "FT Rate", step: "0.01" }
+  ];
+
+  var session = null;      // { name, jersey, role, exp } — never holds the passcode
+  var livePasscode = null; // in memory only, for coach recall this visit
+  var coachMode = "game";
+  var submitting = false;
+
+  function $(id) { return document.getElementById(id); }
+  function show(el) { el.classList.remove("hidden"); }
+  function hide(el) { el.classList.add("hidden"); }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function postJson(url, payload) {
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  function rosterEntry(name) {
+    for (var i = 0; i < ROSTER.length; i++) {
+      if (ROSTER[i].name === name) return ROSTER[i];
+    }
+    return null;
+  }
+
+  // value is a number as typed (eFG 52.3, FT Rate 0.21). -1 means no shots.
+  function rating(metric, value, role) {
+    if (value == null || isNaN(value) || value < 0) return null;
+    if (metric === "score") {
+      if (value >= 70) return "Good";
+      if (value >= 45) return "Improve";
+      return "Bad";
+    }
+    var t = TARGETS[role];
+    if (!t || !t[metric]) return null;
+    var good = t[metric][0], imp = t[metric][1];
+    if (metric === "tov") {
+      if (value <= good) return "Good";
+      if (value <= imp) return "Improve";
+      return "Bad";
+    }
+    if (value >= good) return "Good";
+    if (value >= imp) return "Improve";
+    return "Bad";
+  }
+
+  function targetHint(metric, role) {
+    if (metric === "score") return "Good ≥70 · Improve 45–69.9";
+    var t = TARGETS[role];
+    if (!t || !t[metric]) return "";
+    var good = t[metric][0], imp = t[metric][1];
+    if (metric === "tov") return "Good ≤" + good + "% · Improve ≤" + imp + "%";
+    if (metric === "efg") return "Good ≥" + good + "% · Improve ≥" + imp + "%";
+    if (metric === "ft") return "Good ≥" + good.toFixed(2) + " · Improve ≥" + imp.toFixed(2);
+    return "Good ≥" + good.toFixed(1) + " · Improve ≥" + imp.toFixed(1);
+  }
+
+  // ---------- session ----------
+  function saveSession(s) {
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function loadSession() {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.name || !s.exp || Date.now() > s.exp) {
+        localStorage.removeItem(SESSION_KEY);
+        return null;
+      }
+      return s;
+    } catch (e) { return null; }
+  }
+  function clearSession() {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+
+  function isCoach(s) {
+    return s && typeof s.role === "string" && s.role.indexOf("Coach") !== -1;
+  }
+
+  function enterApp() {
+    hide($("signinView"));
+    if (isCoach(session)) {
+      hide($("playerView"));
+      show($("coachView"));
+      $("coachWho").innerHTML = esc(session.name);
+      if (livePasscode) { hide($("coachPassCard")); }
+      else { show($("coachPassCard")); }
+    } else {
+      hide($("coachView"));
+      show($("playerView"));
+      var entry = rosterEntry(session.name);
+      var roleTxt = entry ? entry.role : "";
+      $("playerWho").innerHTML = "#" + esc(session.jersey) + " " + esc(session.name) +
+        (roleTxt ? ' <span class="muted">· ' + esc(roleTxt) + "</span>" : "");
+      buildNumGrid(entry ? entry.role : null);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- sign in ----------
+  function doSignin() {
+    var code = $("passcodeInput").value.trim();
+    var err = $("signinError");
+    hide(err);
+    if (!/^\d{4}$/.test(code)) {
+      err.textContent = "Enter your 4-digit passcode.";
+      show(err);
+      return;
+    }
+    $("signinBtn").disabled = true;
+    show($("signinLoading"));
+    postJson(FLOW_VALIDATE, { passcode: code }).then(function (data) {
+      $("signinBtn").disabled = false;
+      hide($("signinLoading"));
+      if (!data || !data.found) {
+        err.textContent = "That passcode wasn't recognized. Check the 4 digits and try again.";
+        show(err);
+        return;
+      }
+      session = {
+        name: data.name,
+        jersey: data.jersey,
+        role: data.role,
+        exp: Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000
+      };
+      livePasscode = code; // memory only — never saved to the device
+      saveSession(session);
+      $("passcodeInput").value = "";
+      enterApp();
+    }).catch(function () {
+      $("signinBtn").disabled = false;
+      hide($("signinLoading"));
+      err.textContent = "Couldn't reach the sign-in service. Check your connection and try again.";
+      show(err);
+    });
+  }
+
+  // ---------- player form ----------
+  function buildNumGrid(role) {
+    var grid = $("numGrid");
+    grid.innerHTML = "";
+    NUM_FIELDS.forEach(function (f) {
+      var wrap = document.createElement("div");
+      wrap.className = "num" + (f.full ? " full" : "");
+      wrap.innerHTML =
+        '<label for="num-' + f.id + '">' + f.label + "</label>" +
+        '<div class="row">' +
+          '<input id="num-' + f.id + '" type="number" inputmode="decimal" step="' + f.step + '">' +
+          '<span class="chip" id="chip-' + f.id + '">—</span>' +
+        "</div>" +
+        '<div class="target">' + esc(targetHint(f.id, role)) + "</div>";
+      grid.appendChild(wrap);
+      var input = wrap.querySelector("input");
+      var chip = wrap.querySelector(".chip");
+      input.addEventListener("input", function () { updateChip(f.id, input, chip, role); });
+    });
+  }
+
+  function updateChip(metric, input, chip, role) {
+    var raw = input.value.trim();
+    if (raw === "") {
+      chip.textContent = (metric === "efg" || metric === "ftRate") ? "–" : "—";
+      chip.className = "chip";
+      return;
+    }
+    var r = rating(metric, parseFloat(raw), role);
+    chip.textContent = r || "—";
+    chip.className = "chip" + (r ? " " + r.toLowerCase() : "");
+  }
+
+  function selectedGame() {
+    var sel = $("gameSelect");
+    if (sel.value === "__free__") {
+      var date = $("freeDate").value;
+      var opp = $("freeOpp").value.trim();
+      if (!date || !opp) return null;
+      var parts = date.split("-");
+      var label = $("freeVsAt").value + " " + opp + ". " +
+        parseInt(parts[1], 10) + "-" + parseInt(parts[2], 10) + "-" + parts[0];
+      return { label: label, date: date };
+    }
+    for (var i = 0; i < GAMES.length; i++) {
+      if (GAMES[i].label === sel.value) return GAMES[i];
+    }
+    return null;
+  }
+
+  function numValue(id) {
+    var el = $("num-" + id);
+    if (!el) return null;
+    var raw = el.value.trim();
+    if (raw === "") return null;
+    var v = parseFloat(raw);
+    return isNaN(v) ? null : v;
+  }
+
+  function textValue(id) { return $(id).value.trim(); }
+
+  function doSubmit() {
+    if (submitting) return;
+    var err = $("submitError"), ok = $("submitSuccess");
+    hide(err); hide(ok);
+
+    var game = selectedGame();
+    var score = numValue("score");
+    var efg = numValue("efg");
+    var tov = numValue("tov");
+    var reb30 = numValue("reb30");
+    var ftRate = numValue("ftRate");
+    var goalRaw = $("scoreGoal").value.trim();
+    var scoreGoal = goalRaw === "" ? null : parseInt(goalRaw, 10);
+
+    var missing = [];
+    if (!game) missing.push("the game (pick one, or fill in the date and opponent)");
+    if (score == null) missing.push("your Score");
+    if (tov == null) missing.push("your TOV%");
+    if (reb30 == null) missing.push("your Reb/30");
+    var textFields = [
+      ["bestNotes", "what you did to earn your best metric"],
+      ["weakestNotes", "what happened with your weakest metric"],
+      ["shotSelection", "shot selection"],
+      ["ballSecurity", "ball security"],
+      ["rebounding", "rebounding"],
+      ["gettingToLine", "getting to the line"],
+      ["keepFix", "keep and fix"],
+      ["teamBest", "what the team did best"],
+      ["teamBreakdown", "where the team broke down"],
+      ["defensivePossession", "the defensive possessions"],
+      ["communication", "communication"],
+      ["focusPractice", "your practice action"]
+    ];
+    textFields.forEach(function (pair) {
+      if (textValue(pair[0]) === "") missing.push(pair[1]);
+    });
+    if (scoreGoal == null || isNaN(scoreGoal)) missing.push("your Score goal");
+
+    if (missing.length) {
+      err.textContent = "Almost there — still missing: " + missing.join("; ") + ".";
+      show(err);
+      err.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    var payload = {
+      key: game.date + "|" + session.name,
+      gameDate: game.date,
+      game: game.label,
+      jersey: parseInt(session.jersey, 10),
+      playerName: session.name,
+      score: score,
+      efg: efg == null ? -1 : efg,       // -1 = took no shots (shows as –)
+      tov: tov,
+      reb30: reb30,
+      ftRate: ftRate == null ? -1 : ftRate,
+      bestMetric: $("bestMetric").value,
+      bestNotes: textValue("bestNotes"),
+      weakestMetric: $("weakestMetric").value,
+      weakestNotes: textValue("weakestNotes"),
+      shotSelection: textValue("shotSelection"),
+      ballSecurity: textValue("ballSecurity"),
+      rebounding: textValue("rebounding"),
+      gettingToLine: textValue("gettingToLine"),
+      keepFix: textValue("keepFix"),
+      teamBest: textValue("teamBest"),
+      teamBreakdown: textValue("teamBreakdown"),
+      defensivePossession: textValue("defensivePossession"),
+      communication: textValue("communication"),
+      focusMetric: $("focusMetric").value,
+      focusPractice: textValue("focusPractice"),
+      scoreGoal: scoreGoal,
+      submittedAt: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+    };
+
+    submitting = true;
+    $("submitBtn").disabled = true;
+    show($("submitLoading"));
+    postJson(FLOW_SUBMIT, payload).then(function (data) {
+      submitting = false;
+      $("submitBtn").disabled = false;
+      hide($("submitLoading"));
+      if (!data || !data.ok) throw new Error("not ok");
+      ok.textContent = "Film study submitted for " + game.label + ". Nice work.";
+      show(ok);
+      ok.scrollIntoView({ behavior: "smooth", block: "center" });
+    }).catch(function () {
+      submitting = false;
+      $("submitBtn").disabled = false;
+      hide($("submitLoading"));
+      err.textContent = "Couldn't send your film study. Check your connection and tap Submit again — your answers are still here.";
+      show(err);
+    });
+  }
+
+  // ---------- coach recall ----------
+  function fmtNum(v, digits) {
+    var n = parseFloat(v);
+    if (isNaN(n) || n < 0) return "–";
+    return n.toFixed(digits);
+  }
+
+  // Excel may store "2:06 PM" as a time value (0.5875). Convert back.
+  function fmtSubmittedAt(v) {
+    if (v == null || v === "") return "";
+    var n = parseFloat(v);
+    if (!isNaN(n) && n >= 0 && n < 1 && String(v).indexOf(":") === -1) {
+      var mins = Math.round(n * 24 * 60);
+      var h24 = Math.floor(mins / 60), m = mins % 60;
+      var suffix = h24 >= 12 ? "PM" : "AM";
+      var h = h24 % 12; if (h === 0) h = 12;
+      return h + ":" + (m < 10 ? "0" : "") + m + " " + suffix;
+    }
+    return String(v);
+  }
+
+  function statHtml(label, valueText, rate) {
+    var cls = rate ? " " + rate.toLowerCase() : "";
+    return '<span class="stat' + cls + '">' + esc(label) + " <b>" + esc(valueText) + "</b></span>";
+  }
+
+  function rowCard(row, heading) {
+    var entry = rosterEntry(row["Player Name"]);
+    var role = entry ? entry.role : null;
+    var score = parseFloat(row["Score"]);
+    var efg = parseFloat(row["eFG%"]);
+    var tov = parseFloat(row["TOV%"]);
+    var reb = parseFloat(row["Reb/30"]);
+    var ft = parseFloat(row["FT Rate"]);
+    var submitted = fmtSubmittedAt(row["Submitted At"]);
+
+    var html = '<details class="result"><summary><span>' + esc(heading) + "</span>" +
+      '<span class="chip ' + (rating("score", score, role) || "").toLowerCase() + '">' +
+      fmtNum(row["Score"], 1) + "</span></summary>";
+    html += '<div class="body">';
+    html += '<div class="statline">' +
+      statHtml("Score", fmtNum(row["Score"], 1), rating("score", score, role)) +
+      statHtml("eFG%", fmtNum(row["eFG%"], 1), rating("efg", efg, role)) +
+      statHtml("TOV%", fmtNum(row["TOV%"], 1), rating("tov", tov, role)) +
+      statHtml("Reb/30", fmtNum(row["Reb/30"], 1), rating("reb", reb, role)) +
+      statHtml("FT Rate", fmtNum(row["FT Rate"], 2), rating("ft", ft, role)) +
+      "</div>";
+    if (submitted) html += '<div class="muted small">Submitted ' + esc(submitted) + "</div>";
+
+    function qa(q, a) {
+      if (a == null || String(a).trim() === "") return "";
+      return '<div class="qa"><div class="q">' + esc(q) + '</div><div class="a">' + esc(a) + "</div></div>";
+    }
+    html += qa("Best metric: " + (row["Best Metric"] || ""), row["Best Metric Notes"]);
+    html += qa("Weakest metric: " + (row["Weakest Metric"] || ""), row["Weakest Metric Notes"]);
+    html += qa("Shot selection (eFG%)", row["Shot Selection"]);
+    html += qa("Ball security (TOV%)", row["Ball Security"]);
+    html += qa("Rebounding (Reb/30)", row["Rebounding"]);
+    html += qa("Getting to the line (FT Rate)", row["Getting to the Line"]);
+    html += qa("Keep and fix", row["Keep and Fix"]);
+    html += qa("Team best", row["Team Best"]);
+    html += qa("Team breakdown", row["Team Breakdown"]);
+    html += qa("Defensive possession", row["Defensive Possession"]);
+    html += qa("Communication", row["Communication"]);
+
+    html += '<div class="focusbox"><div class="q" style="font-weight:700;color:var(--navy);">Focus: ' +
+      esc(row["Focus Metric"] || "") + " · Score goal " + esc(row["Score Goal"] == null ? "–" : row["Score Goal"]) +
+      '</div><div class="a" style="white-space:pre-wrap;margin-top:2px;">' +
+      esc(row["Focus Practice Action"] || "") + "</div></div>";
+
+    html += "</div></details>";
+    return html;
+  }
+
+  function dedupeRows(rows) {
+    // Keep the last row per Key (sheet order: later = later submission).
+    var seen = {}, out = [];
+    for (var i = rows.length - 1; i >= 0; i--) {
+      var k = rows[i]["Key"];
+      if (k && seen[k]) continue;
+      if (k) seen[k] = true;
+      out.unshift(rows[i]);
+    }
+    return out;
+  }
+
+  function renderResults(rows, mode, label) {
+    var box = $("results");
+    rows = dedupeRows(rows || []);
+    if (!rows.length) {
+      box.innerHTML = '<div class="card"><p class="muted" style="margin:0;">No answers yet for ' +
+        esc(label) + ".</p></div>";
+      return;
+    }
+    var html = "";
+    if (mode === "game") {
+      rows.sort(function (a, b) {
+        return (parseFloat(b["Score"]) || 0) - (parseFloat(a["Score"]) || 0);
+      });
+      html += '<div class="card" style="padding-bottom:6px;"><h2>' + esc(label) + "</h2>" +
+        '<p class="muted small" style="margin:0;">' + rows.length +
+        (rows.length === 1 ? " player" : " players") + " submitted, best Score first. Tap a name to read.</p></div>";
+      rows.forEach(function (r) {
+        html += rowCard(r, "#" + (r["Jersey"] || "") + " " + (r["Player Name"] || ""));
+      });
+    } else {
+      rows.sort(function (a, b) {
+        var ka = String(a["Key"] || "").slice(0, 10);
+        var kb = String(b["Key"] || "").slice(0, 10);
+        return kb < ka ? -1 : kb > ka ? 1 : 0;
+      });
+      html += '<div class="card" style="padding-bottom:6px;"><h2>' + esc(label) + "</h2>" +
+        '<p class="muted small" style="margin:0;">' + rows.length +
+        (rows.length === 1 ? " game" : " games") + ", newest first. Tap a game to read.</p></div>";
+      rows.forEach(function (r) {
+        html += rowCard(r, r["Game"] || String(r["Key"] || "").slice(0, 10));
+      });
+    }
+    box.innerHTML = html;
+  }
+
+  function doLoad() {
+    var err = $("loadError");
+    hide(err);
+    if (!livePasscode) {
+      show($("coachPassCard"));
+      $("coachPassInput").focus();
+      err.textContent = "Enter your coach passcode above first, then load answers.";
+      show(err);
+      return;
+    }
+    var payload, label;
+    if (coachMode === "game") {
+      var free = $("coachGameFree").value.trim();
+      var game = free || $("coachGameSelect").value;
+      payload = { passcode: livePasscode, game: game, playerName: "" };
+      label = game;
+    } else {
+      var player = $("coachPlayerSelect").value;
+      payload = { passcode: livePasscode, game: "", playerName: player };
+      label = player;
+    }
+    $("loadBtn").disabled = true;
+    show($("loadLoading"));
+    postJson(FLOW_RECALL, payload).then(function (data) {
+      $("loadBtn").disabled = false;
+      hide($("loadLoading"));
+      if (!data || !data.found) {
+        livePasscode = null;
+        show($("coachPassCard"));
+        err.textContent = "That passcode isn't a coach passcode. Enter it again above, or sign out and sign in with a coach passcode.";
+        show(err);
+        return;
+      }
+      renderResults(data.rows, coachMode, label);
+    }).catch(function () {
+      $("loadBtn").disabled = false;
+      hide($("loadLoading"));
+      err.textContent = "Couldn't load answers. Check your connection and try again.";
+      show(err);
+    });
+  }
+
+  // ---------- wire up ----------
+  function fillSelects() {
+    var gameSel = $("gameSelect"), coachGameSel = $("coachGameSelect");
+    GAMES.forEach(function (g) {
+      var o1 = document.createElement("option");
+      o1.value = g.label; o1.textContent = g.label;
+      gameSel.appendChild(o1);
+      var o2 = document.createElement("option");
+      o2.value = g.label; o2.textContent = g.label;
+      coachGameSel.appendChild(o2);
+    });
+    var free = document.createElement("option");
+    free.value = "__free__"; free.textContent = "Another game…";
+    gameSel.appendChild(free);
+    // Default to the most recent game.
+    gameSel.value = GAMES[GAMES.length - 1].label;
+    coachGameSel.value = GAMES[GAMES.length - 1].label;
+
+    document.querySelectorAll(".metricSelect").forEach(function (sel) {
+      METRICS.forEach(function (m) {
+        var o = document.createElement("option");
+        o.value = m; o.textContent = m;
+        sel.appendChild(o);
+      });
+    });
+
+    var playerSel = $("coachPlayerSelect");
+    ROSTER.forEach(function (p) {
+      var o = document.createElement("option");
+      o.value = p.name;
+      o.textContent = "#" + p.jersey + " " + p.name;
+      playerSel.appendChild(o);
+    });
+  }
+
+  function init() {
+    fillSelects();
+
+    $("signinBtn").addEventListener("click", doSignin);
+    $("passcodeInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") doSignin();
+    });
+
+    $("gameSelect").addEventListener("change", function () {
+      if (this.value === "__free__") show($("freeGame"));
+      else hide($("freeGame"));
+    });
+
+    $("submitBtn").addEventListener("click", doSubmit);
+
+    document.querySelectorAll(".signout").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        session = null;
+        livePasscode = null;
+        clearSession();
+        hide($("playerView"));
+        hide($("coachView"));
+        show($("signinView"));
+        $("results").innerHTML = "";
+        window.scrollTo(0, 0);
+      });
+    });
+
+    $("coachMode").addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      coachMode = btn.getAttribute("data-mode");
+      document.querySelectorAll("#coachMode button").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      if (coachMode === "game") { show($("byGameControls")); hide($("byPlayerControls")); }
+      else { hide($("byGameControls")); show($("byPlayerControls")); }
+    });
+
+    $("coachPassBtn").addEventListener("click", function () {
+      var code = $("coachPassInput").value.trim();
+      var err = $("coachPassError");
+      hide(err);
+      if (!/^\d{4}$/.test(code)) {
+        err.textContent = "Enter your 4-digit coach passcode.";
+        show(err);
+        return;
+      }
+      livePasscode = code;
+      $("coachPassInput").value = "";
+      hide($("coachPassCard"));
+      doLoad();
+    });
+    $("coachPassInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") $("coachPassBtn").click();
+    });
+
+    $("loadBtn").addEventListener("click", doLoad);
+
+    session = loadSession();
+    if (session) enterApp();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
