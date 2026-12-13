@@ -183,7 +183,7 @@
       </div>
 
       <h3>Your numbers</h3>
-      <p class="muted small" style="margin:0;">Copy these from your game print page, exactly as printed. Leave eFG% and FT Rate blank if you took no shots.</p>
+      <p class="muted small" style="margin:0;">Copy these from your game print page, exactly as printed. Leave eFG% and FT Rate % blank if you took no shots.</p>
       <div class="nums" id="numGrid"></div>
     </div>
 
@@ -212,7 +212,7 @@
         <span class="hint">Did you box out and pursue every possession? Where did you lose a board?</span></label>
       <textarea id="rebounding"></textarea>
 
-      <label for="gettingToLine">6. Getting to the line (FT Rate)
+      <label for="gettingToLine">6. Getting to the line (FT Rate %)
         <span class="hint">Did you attack and draw contact, or settle for jumpers?</span></label>
       <textarea id="gettingToLine"></textarea>
 
@@ -348,20 +348,20 @@
   // Key targets: [Good threshold, Improve floor]. TOV% is lower-is-better,
   // so its pair is [Good ceiling, Improve ceiling].
   var TARGETS = {
-    "Lead Guard":      { efg: [48, 40], tov: [16, 20], reb: [2.5, 1.5], ft: [0.18, 0.13] },
-    "Combo/Wing":      { efg: [47, 40], tov: [17, 21], reb: [3.0, 2.0], ft: [0.20, 0.14] },
-    "Scoring Forward": { efg: [50, 42], tov: [15, 19], reb: [4.5, 3.0], ft: [0.21, 0.15] },
-    "Post/Stretch 4":  { efg: [52, 44], tov: [14, 18], reb: [5.5, 3.5], ft: [0.23, 0.18] }
+    "Lead Guard":      { efg: [48, 40], tov: [16, 20], reb: [2.5, 1.5], ft: [18, 13] },
+    "Combo/Wing":      { efg: [47, 40], tov: [17, 21], reb: [3.0, 2.0], ft: [20, 14] },
+    "Scoring Forward": { efg: [50, 42], tov: [15, 19], reb: [4.5, 3.0], ft: [21, 15] },
+    "Post/Stretch 4":  { efg: [52, 44], tov: [14, 18], reb: [5.5, 3.5], ft: [23, 18] }
   };
 
-  var METRICS = ["Score", "eFG%", "TOV%", "Reb/30", "FT Rate"];
+  var METRICS = ["Score", "eFG%", "TOV%", "Reb/30", "FT Rate %"];
 
   var NUM_FIELDS = [
-    { id: "score", label: "Score", step: "0.1", full: true },
-    { id: "efg", label: "eFG%", step: "0.1" },
-    { id: "tov", label: "TOV%", step: "0.1" },
-    { id: "reb30", label: "Reb/30", step: "0.1" },
-    { id: "ftRate", label: "FT Rate", step: "0.01" }
+    { id: "score", key: "score", label: "Score", step: "0.1", full: true },
+    { id: "efg", key: "efg", label: "eFG%", step: "0.1" },
+    { id: "tov", key: "tov", label: "TOV%", step: "0.1" },
+    { id: "reb30", key: "reb", label: "Reb/30", step: "0.1" },
+    { id: "ftRate", key: "ft", label: "FT Rate %", step: "0.1" }
   ];
 
   var session = null;      // { name, jersey, role, exp } — never holds the passcode
@@ -397,7 +397,7 @@
     return null;
   }
 
-  // value is a number as typed (eFG 52.3, FT Rate 0.21). -1 means no shots.
+  // value is a number as typed (eFG 52.3, FT Rate 21). -1 means no shots.
   function rating(metric, value, role) {
     if (value == null || isNaN(value) || value < 0) return null;
     if (metric === "score") {
@@ -425,7 +425,7 @@
     var good = t[metric][0], imp = t[metric][1];
     if (metric === "tov") return "Good ≤" + good + "% · Improve ≤" + imp + "%";
     if (metric === "efg") return "Good ≥" + good + "% · Improve ≥" + imp + "%";
-    if (metric === "ft") return "Good ≥" + good.toFixed(2) + " · Improve ≥" + imp.toFixed(2);
+    if (metric === "ft") return "Good ≥" + good + "% · Improve ≥" + imp + "%";
     return "Good ≥" + good.toFixed(1) + " · Improve ≥" + imp.toFixed(1);
   }
 
@@ -524,18 +524,18 @@
           '<input id="num-' + f.id + '" type="number" inputmode="decimal" step="' + f.step + '">' +
           '<span class="chip" id="chip-' + f.id + '">—</span>' +
         "</div>" +
-        '<div class="target">' + esc(targetHint(f.id, role)) + "</div>";
+        '<div class="target">' + esc(targetHint(f.key, role)) + "</div>";
       grid.appendChild(wrap);
       var input = wrap.querySelector("input");
       var chip = wrap.querySelector(".chip");
-      input.addEventListener("input", function () { updateChip(f.id, input, chip, role); });
+      input.addEventListener("input", function () { updateChip(f.key, input, chip, role); });
     });
   }
 
   function updateChip(metric, input, chip, role) {
     var raw = input.value.trim();
     if (raw === "") {
-      chip.textContent = (metric === "efg" || metric === "ftRate") ? "–" : "—";
+      chip.textContent = (metric === "efg" || metric === "ft") ? "–" : "—";
       chip.className = "chip";
       return;
     }
@@ -701,6 +701,7 @@
     var tov = parseFloat(row["TOV%"]);
     var reb = parseFloat(row["Reb/30"]);
     var ft = parseFloat(row["FT Rate"]);
+    if (ft > 0 && ft < 1) ft = ft * 100; // old rows stored FT Rate as a decimal
     var submitted = fmtSubmittedAt(row["Submitted At"]);
 
     var html = '<details class="result"><summary><span>' + esc(heading) + "</span>" +
@@ -712,7 +713,7 @@
       statHtml("eFG%", fmtNum(row["eFG%"], 1), rating("efg", efg, role)) +
       statHtml("TOV%", fmtNum(row["TOV%"], 1), rating("tov", tov, role)) +
       statHtml("Reb/30", fmtNum(row["Reb/30"], 1), rating("reb", reb, role)) +
-      statHtml("FT Rate", fmtNum(row["FT Rate"], 2), rating("ft", ft, role)) +
+      statHtml("FT Rate %", fmtNum(ft, 1), rating("ft", ft, role)) +
       "</div>";
     if (submitted) html += '<div class="muted small">Submitted ' + esc(submitted) + "</div>";
 
@@ -725,7 +726,7 @@
     html += qa("Shot selection (eFG%)", row["Shot Selection"]);
     html += qa("Ball security (TOV%)", row["Ball Security"]);
     html += qa("Rebounding (Reb/30)", row["Rebounding"]);
-    html += qa("Getting to the line (FT Rate)", row["Getting to the Line"]);
+    html += qa("Getting to the line (FT Rate %)", row["Getting to the Line"]);
     html += qa("Keep and fix", row["Keep and Fix"]);
     html += qa("Team best", row["Team Best"]);
     html += qa("Team breakdown", row["Team Breakdown"]);
