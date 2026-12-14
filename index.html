@@ -8,11 +8,11 @@
     <meta name="theme-color" content="#0a1e3f" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Check-In" />
+    <meta name="apple-mobile-web-app-title" content="Lady Gyrene" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-    <title>Ave Maria Lady Gyrene Daily Check-In</title>
+    <title>Lady Gyrene</title>
     <style>
       :root {
         --navy: #0a1e3f;
@@ -266,6 +266,11 @@
         width: 100%; min-height: 56px; font-size: 22px; text-align: center; letter-spacing: 0.5em;
         border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
       }
+
+      .hub-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+      .hub-nav a { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; padding: 11px 8px; border-radius: 999px; color: var(--navy); }
+      .hub-nav a.active { background: var(--kelly); color: #0c2605; }
+      @media (prefers-color-scheme: dark) { .hub-nav a { color: var(--ink); } .hub-nav a.active { color: #0c2605; } }
       footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 26px; }
     </style>
   </head>
@@ -277,6 +282,10 @@
     </header>
 
     <div class="wrap">
+      <nav class="hub-nav" aria-label="Lady Gyrene app">
+        <a class="active" href="./" aria-current="page">Check-In</a>
+        <a href="film-study/">Film Study</a>
+      </nav>
       <!-- Session bar (shown when signed in) -->
       <div id="sessionBar" class="sessionbar hidden">
         <div>

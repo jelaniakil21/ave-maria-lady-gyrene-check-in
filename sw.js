@@ -1,4 +1,4 @@
-const CACHE = 'gyrene-checkin-pwa-v1';
+const CACHE = 'lady-gyrene-hub-v1';
 self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
@@ -14,7 +14,6 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/film-study/')) return;
   event.respondWith((async () => {
     try {
       const response = await fetch(request);
