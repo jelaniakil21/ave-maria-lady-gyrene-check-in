@@ -2,1166 +2,363 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0a1e3f" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Lady Gyrene" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
-<title>Lady Gyrene — Film Study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a1e3f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lady Gyrene">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<title>Lady Gyrene — Key Metric Scorecard</title>
 <style>
   :root {
-    --navy: #0a1e3f;
-    --navy-2: #12295a;
-    --green: #1E8A3C;
-    --green-bright: #4CBB17;
-    --kelly: #4cbb17;
-    --kelly-soft: #a9e68d;
-    --ink: #16213a;
-    --muted: #5b6579;
-    --line: #dde1ea;
-    --card: #ffffff;
-    --bg: #ffffff;
-    --error-bg: #fdecec;
-    --error-ink: #8f1d1d;
+    --navy: #0a1e3f; --navy-2: #12295a; --kelly: #4cbb17; --kelly-soft: #a9e68d;
+    --ink: #16213a; --muted: #5b6579; --line: #dde1ea; --card: #ffffff; --bg: #ffffff;
     --shadow: 0 2px 10px rgba(10, 30, 63, 0.08);
     --good-bg: #C6EFCE; --good-fg: #006100;
-    --imp-bg: #FFEB9C;  --imp-fg: #9C5700;
-    --bad-bg: #FFC7CE;  --bad-fg: #9C0006;
+    --imp-bg: #FFEB9C; --imp-fg: #9C5700;
+    --bad-bg: #FFC7CE; --bad-fg: #9C0006;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #eef1f8; --muted: #a7b0c4; --line: #2c3a5c; --card: #16213a; --bg: #0b1220;
+            --shadow: 0 2px 10px rgba(0,0,0,.35); }
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 16px; line-height: 1.45;
-  }
-  .masthead {
-    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
-    color: #fff;
-    border-bottom: 4px solid var(--kelly);
-    padding: 22px 16px 20px;
-    text-align: center;
-  }
-  .masthead .school {
-    font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--kelly-soft); font-weight: 700; margin: 0 0 4px;
-  }
+    font-size: 16px; line-height: 1.45; }
+  .masthead { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff; border-bottom: 4px solid var(--kelly); padding: 22px 16px 20px; text-align: center; }
+  .masthead .school { font-size: 13px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--kelly-soft); font-weight: 700; margin: 0 0 4px; }
   .masthead h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800; }
   .masthead .sub { margin: 6px 0 0; font-size: 14px; color: #cdd7ee; }
-  button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  button:disabled { cursor: default; opacity: 0.55; }
-  main { max-width: 560px; margin: 0 auto; padding: 0 16px 40px; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 16px; margin-bottom: 14px;
-  }
-  .card h2 { margin: 0 0 4px; font-size: 18px; color: var(--navy); }
-  .card h3 { margin: 18px 0 6px; font-size: 16px; color: var(--navy); }
-  .muted { color: var(--muted); }
-  .small { font-size: 13px; }
-  .hidden { display: none !important; }
-  label { display: block; font-weight: 600; margin: 14px 0 4px; font-size: 15px; }
-  label .hint { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 1px; }
-  input[type="text"], input[type="number"], input[type="date"], input[type="tel"],
-  select, textarea {
-    width: 100%; padding: 11px 12px; font-size: 16px; color: var(--ink);
-    border: 1px solid var(--line); border-radius: 8px; background: #fff;
-    font-family: inherit;
-  }
-  textarea { min-height: 72px; resize: vertical; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); outline-offset: 0; border-color: var(--green); }
-  .btn {
-    display: block; width: 100%; padding: 14px; margin-top: 18px;
-    background: var(--green); color: #fff; border: 0; border-radius: 10px;
-    font-size: 17px; font-weight: 700; cursor: pointer; font-family: inherit;
-  }
-  .btn:disabled { opacity: .55; cursor: default; }
-  .btn.secondary { background: var(--navy); }
-  .btn.ghost {
-    background: transparent; color: var(--navy); border: 1px solid var(--line);
-    font-size: 14px; font-weight: 600; padding: 9px 14px; width: auto; margin-top: 0;
-  }
-  .topbar {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    margin-bottom: 14px;
-  }
-  .topbar .who { font-weight: 700; color: var(--navy); }
-  .topbar .who .muted { font-weight: 400; }
-  .error {
-    background: var(--bad-bg); color: var(--bad-fg); border-radius: 8px;
-    padding: 10px 12px; margin-top: 12px; font-size: 14px;
-  }
-  .success {
-    background: var(--good-bg); color: var(--good-fg); border-radius: 8px;
-    padding: 12px; margin-top: 14px; font-size: 15px; font-weight: 600;
-  }
-  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
-  .nums .full { grid-column: 1 / -1; }
-  .num label { margin-top: 8px; }
-  .num .row { display: flex; align-items: center; gap: 8px; }
-  .num input { flex: 1; min-width: 0; }
-  .chip {
-    display: inline-block; min-width: 74px; text-align: center;
-    padding: 5px 8px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    background: #e8edf2; color: var(--muted); white-space: nowrap;
-  }
-  .chip.good { background: var(--good-bg); color: var(--good-fg); }
-  .chip.improve { background: var(--imp-bg); color: var(--imp-fg); }
-  .chip.bad { background: var(--bad-bg); color: var(--bad-fg); }
-  .target { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 6px; }
-  .seg button {
-    flex: 1; padding: 11px 6px; background: #fff; border: 0; font-size: 15px;
-    font-weight: 600; color: var(--muted); cursor: pointer; font-family: inherit;
-  }
-  .seg button.active { background: var(--navy); color: #fff; }
-  .guide { background: #f4f8f1; border: 1px solid #d8e8cf; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
-  .guide b { color: var(--navy); }
-  details.result {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    margin-bottom: 10px; overflow: hidden;
-  }
-  details.result summary {
-    padding: 13px 14px; cursor: pointer; font-weight: 700; color: var(--navy);
-    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  }
-  details.result summary::-webkit-details-marker { display: none; }
-  details.result summary .rname { flex: 0 1 auto; min-width: 0; }
-  details.result summary .rwhen {
-    flex: 1 1 auto; text-align: center; font-size: 13px; font-weight: 600;
-    color: var(--muted); white-space: nowrap;
-  }
-  details.result .body { padding: 0 14px 14px; border-top: 1px solid var(--line); }
-  .statline { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
-  .stat {
-    border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 13px;
-    background: #fbfcfe;
-  }
-  .stat b { color: var(--navy); }
-  .stat.good { background: var(--good-bg); color: var(--good-fg); border-color: transparent; }
-  .stat.improve { background: var(--imp-bg); color: var(--imp-fg); border-color: transparent; }
-  .stat.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: transparent; }
-  .qa { margin-top: 12px; }
-  .qa .q { font-weight: 700; color: var(--navy); font-size: 14px; }
-  .qa .qp { font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 1px; }
-  .qa .a { white-space: pre-wrap; margin-top: 2px; }
-  .focusbox { background: #f4f8f1; border: 1px solid #d8e8cf; border-radius: 10px; padding: 10px 12px; margin-top: 14px; }
-  .spinner {
-    display: inline-block; width: 18px; height: 18px; border-radius: 50%;
-    border: 3px solid rgba(128,128,128,.35); border-top-color: var(--kelly);
-    animation: spin 0.8s linear infinite; vertical-align: -4px; margin-right: 8px;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .hub-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 16px 0 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
-  .hub-nav a { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 14px; padding: 11px 4px; white-space: nowrap; border-radius: 999px; color: var(--navy); }
+  main { max-width: 860px; margin: 0 auto; padding: 0 12px 40px; }
+  .hub-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 16px 0 4px;
+    padding: 6px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; box-shadow: var(--shadow); }
+  .hub-nav a { display: block; text-align: center; text-decoration: none; font-weight: 800;
+    font-size: 14px; padding: 11px 4px; border-radius: 999px; color: var(--navy); white-space: nowrap; }
   .hub-nav a.active { background: var(--kelly); color: #0c2605; }
-  .loading { color: var(--muted); margin-top: 14px; font-size: 14px; }
-  /* ---------- Sign-in (identical to Check-In) ---------- */
-  #signinView .card {
-    border-radius: 16px; box-shadow: var(--shadow); padding: 20px; margin-top: 18px;
-  }
-  #signinView .card h2 { margin: 0 0 6px; font-size: 20px; color: var(--ink); }
-  .pin-dots { display: flex; justify-content: center; gap: 16px; margin: 20px 0 6px; }
-  .pin-dot {
-    width: 18px; height: 18px; border-radius: 50%;
-    border: 2.5px solid var(--navy); background: transparent;
-  }
-  .pin-dot.filled { background: var(--kelly); border-color: var(--kelly); }
-  .keypad {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-    max-width: 320px; margin: 16px auto 0;
-  }
-  .key {
-    min-height: 62px; font-size: 24px; font-weight: 700; border-radius: 14px;
-    border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
-    box-shadow: var(--shadow); touch-action: manipulation;
-  }
-  .key:active { background: var(--kelly-soft); }
-  .key.util { font-size: 15px; font-weight: 700; color: var(--muted); }
-  .btn-primary {
-    display: block; width: 100%; min-height: 56px; margin-top: 18px;
-    background: var(--navy); color: #fff; border: none; border-radius: 14px;
-    font-size: 18px; font-weight: 800; letter-spacing: 0.02em; touch-action: manipulation;
-  }
-  .btn-primary:active { background: var(--navy-2); }
-  #signInBtn { background: var(--kelly); color: #0c2605; }
-  #signInBtn:active { background: #3da312; }
-  .loading-row { display: flex; align-items: center; font-size: 15px; color: var(--muted); padding: 8px 0; }
-  .alert {
-    border-radius: 12px; padding: 12px 14px; font-size: 15px; margin-top: 14px; line-height: 1.4;
-  }
-  .alert.error { background: var(--error-bg); color: var(--error-ink); }
+  @media (prefers-color-scheme: dark) { .hub-nav a { color: var(--ink); } .hub-nav a.active { color: #0c2605; } }
+  .controls { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: var(--shadow); padding: 14px; margin-top: 14px; }
+  .controls label { display: block; font-weight: 700; font-size: 15px; margin: 0 0 6px; }
+  select { width: 100%; padding: 12px; font-size: 16px; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-family: inherit; }
+  select:focus { outline: 2px solid var(--kelly); border-color: var(--kelly); }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 12px; }
+  .seg button { flex: 1; padding: 12px 4px; background: var(--card); border: 0; font-size: 15px;
+    font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit;
+    -webkit-tap-highlight-color: transparent; }
+  .seg button.active { background: var(--navy); color: #fff; }
+  .game-meta { margin: 16px 2px 0; }
+  .game-meta h2 { margin: 0; font-size: 19px; color: var(--navy); }
+  @media (prefers-color-scheme: dark) { .game-meta h2 { color: var(--ink); } }
+  .game-meta p { margin: 3px 0 0; color: var(--muted); font-size: 13.5px; }
+  .role { margin-top: 18px; }
+  .role h3 { margin: 0 2px 2px; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+  .role .targets { margin: 0 2px 8px; color: var(--muted); font-size: 12.5px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+  th, td { padding: 8px 9px; text-align: center; white-space: nowrap;
+    border: 2px solid var(--muted); }
+  /* Score+Rating pairs: medium-thick box; lead pair thickest, divider included */
+  th.pair-l, td.pair-l { border-left: 3px solid var(--ink); border-right: 3px solid var(--ink); }
+  th.pair-r, td.pair-r { border-right: 3px solid var(--ink); border-left: 3px solid var(--ink); }
+  th.pair-l, th.pair-r, td.pair-l, td.pair-r {
+    border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+  th.lead-l, td.lead-l { border-left: 4.5px solid #C00000; border-right: 4.5px solid #C00000; }
+  th.lead-r, td.lead-r { border-right: 4.5px solid #C00000; border-left: 4.5px solid #C00000; }
+  th.lead-l, th.lead-r, td.lead-l, td.lead-r {
+    border-top: 4.5px solid #C00000; border-bottom: 4.5px solid #C00000; }
+  td.lead-l, td.lead-r, td.pair-l, td.pair-r,
+  th.lead-l, th.lead-r, th.pair-l, th.pair-r { font-style: italic; }
+  th { background: var(--navy); color: #fff; font-size: 12.5px; }
+  td.player, th.player { text-align: left; font-weight: 700; position: sticky; left: 0;
+    background: var(--card); box-shadow: 1px 0 0 var(--line); }
+  th.player { background: var(--navy); }
+  td.jersey { color: var(--muted); font-weight: 700; }
+  td.good { background: var(--good-bg); color: var(--good-fg); font-weight: 700; }
+  td.improve { background: var(--imp-bg); color: var(--imp-fg); font-weight: 700; }
+  td.bad { background: var(--bad-bg); color: var(--bad-fg); font-weight: 700; }
+  .key { margin: 18px 2px 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .key .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+    vertical-align: -1px; margin: 0 3px 0 10px; }
+  .key .sw:first-child { margin-left: 0; }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 26px; }
+  .mode-seg { margin-top: 14px; }
+  .mode-seg button { padding: 13px 4px; font-size: 16px; }
+  .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .ref-grid button { padding: 12px 6px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--card); color: var(--muted); font-size: 14px; font-weight: 700;
+    font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .ref-grid button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .ref-img { width: 100%; height: auto; display: block; margin-top: 12px; cursor: zoom-in;
+    border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .ref-hint { color: var(--muted); font-size: 13px; text-align: center; margin: 8px 0 0; }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 <header class="masthead">
   <p class="school">Ave Maria University</p>
-  <h1>Lady Gyrene Film Study</h1>
+  <h1>Lady Gyrene Key Metric Scorecard</h1>
   <p class="sub">Women's Basketball</p>
 </header>
 <main>
   <nav class="hub-nav" aria-label="Lady Gyrene app">
     <a href="../">Check-In</a>
-    <a class="active" href="./" aria-current="page">Film Study</a>
-    <a href="../scorecard/">Scorecard</a>
+    <a href="../film-study/">Film Study</a>
+    <a class="active" href="./" aria-current="page">Scorecard</a>
   </nav>
 
-  <!-- Sign in -->
-  <section id="signinView">
-    <div class="card">
-      <h2 style="text-align:center;">Sign in</h2>
-      <p class="muted" style="text-align:center; margin:0;">Enter your 4-digit passcode.</p>
-      <div class="pin-dots" aria-hidden="true">
-        <div class="pin-dot" id="dot0"></div>
-        <div class="pin-dot" id="dot1"></div>
-        <div class="pin-dot" id="dot2"></div>
-        <div class="pin-dot" id="dot3"></div>
-      </div>
-      <div class="keypad" id="keypad">
-        <button type="button" class="key" data-digit="1">1</button>
-        <button type="button" class="key" data-digit="2">2</button>
-        <button type="button" class="key" data-digit="3">3</button>
-        <button type="button" class="key" data-digit="4">4</button>
-        <button type="button" class="key" data-digit="5">5</button>
-        <button type="button" class="key" data-digit="6">6</button>
-        <button type="button" class="key" data-digit="7">7</button>
-        <button type="button" class="key" data-digit="8">8</button>
-        <button type="button" class="key" data-digit="9">9</button>
-        <button type="button" class="key util" id="keyClear">Clear</button>
-        <button type="button" class="key" data-digit="0">0</button>
-        <button type="button" class="key util" id="keyBack" aria-label="Delete last digit">&#9003;</button>
-      </div>
-      <div id="signinLoading" class="loading-row hidden"><span class="spinner"></span>Checking your passcode…</div>
-      <div id="signinError" class="alert error hidden" role="alert"></div>
-      <button type="button" class="btn-primary" id="signInBtn" disabled>Sign In</button>
-      <p class="muted small" style="text-align:center; margin:14px 0 0;">You'll stay signed in on this device for 30 days.</p>
+  <div class="seg mode-seg" role="group" aria-label="Statistics or reference cards">
+    <button type="button" id="modeStats" class="active">Key Metrics</button>
+    <button type="button" id="modeRef">Reference Cards</button>
+  </div>
+
+  <section id="refView" class="hidden">
+    <div class="ref-grid" role="group" aria-label="Reference sheets">
+      <button type="button" data-ref="0" class="active">Offense<br>Why We Measure</button>
+      <button type="button" data-ref="1">Offense<br>Evaluation Key</button>
+      <button type="button" data-ref="2">Defense<br>Why We Measure</button>
+      <button type="button" data-ref="3">Defense<br>Evaluation Key</button>
     </div>
+    <img class="ref-img" id="refImg" alt="Reference card">
+    <p class="ref-hint">Tap the sheet to open it full-size, or pinch to zoom. Turning your phone sideways makes it bigger. Tap <b>Key Metrics</b> above to go back to your numbers — your game and view stay where you left them.</p>
   </section>
 
-  <!-- Player -->
-  <section id="playerView" class="hidden">
-    <div class="topbar">
-      <div class="who" id="playerWho"></div>
-      <button class="btn ghost signout" type="button">Sign out</button>
+  <div id="statsView">
+  <div class="controls">
+    <label for="gameSelect">Game</label>
+    <select id="gameSelect"></select>
+    <div class="seg" role="group" aria-label="Scorecard view">
+      <button type="button" data-view="combined" class="active">Combined</button>
+      <button type="button" data-view="offense">Offense</button>
+      <button type="button" data-view="defense">Defense</button>
     </div>
+  </div>
 
-    <div class="card">
-      <h2>Your film study</h2>
-      <div class="guide">
-        <b>Timestamps:</b> include the timestamp (quarter + clock, e.g. Q3 4:32) with every moment you mention, right in your answer.
-      </div>
+  <div class="game-meta">
+    <h2 id="gameTitle"></h2>
+    <p id="gameSubtitle"></p>
+  </div>
+  <div id="scorecard"></div>
 
-      <label for="gameSelect">Game</label>
-      <select id="gameSelect"></select>
-      <div id="freeGame" class="hidden">
-        <div class="nums">
-          <div>
-            <label for="freeVsAt">Home / away</label>
-            <select id="freeVsAt">
-              <option value="vs.">vs. (home)</option>
-              <option value="at">at (away)</option>
-            </select>
-          </div>
-          <div>
-            <label for="freeDate">Date</label>
-            <input id="freeDate" type="date">
-          </div>
-          <div class="full">
-            <label for="freeOpp">Opponent</label>
-            <input id="freeOpp" type="text" placeholder="e.g. Warner">
-          </div>
-        </div>
-      </div>
-
-      <h3>Your combined Score</h3>
-      <p class="muted small" style="margin:0;">Copy this from your Key Metric Scorecard.</p>
-      <div class="nums" id="avgGrid"></div>
-
-      <h3>Your offensive numbers</h3>
-      <p class="muted small" style="margin:0;">Copy these from your Key Metric Scorecard. Leave eFG% and FT Rate % blank if you took no shots.</p>
-      <div class="nums" id="numGrid"></div>
-
-      <h3>Your defensive numbers</h3>
-      <p class="muted small" style="margin:0;">Copy these from your Key Metric Scorecard.</p>
-      <div class="nums" id="defGrid"></div>
-    </div>
-
-    <div class="card">
-      <h2>Part 1 — Your game</h2>
-
-      <label for="bestMetric">1. Your best metric</label>
-      <select id="bestMetric" class="metricSelect"></select>
-      <label for="bestNotes"><span class="hint">What did you do on film to earn it?</span></label>
-      <textarea id="bestNotes"></textarea>
-
-      <label for="weakestMetric">2. Your weakest metric</label>
-      <select id="weakestMetric" class="metricSelect"></select>
-      <label for="weakestNotes"><span class="hint">What happened on film? Be specific.</span></label>
-      <textarea id="weakestNotes"></textarea>
-
-      <label for="shotSelection">3. Shot selection (eFG%)
-        <span class="hint">One shot you'd take again, one you'd pass up.</span></label>
-      <textarea id="shotSelection"></textarea>
-
-      <label for="ballSecurity">4. Ball security (TOV%)
-        <span class="hint">What caused your turnovers? What decision will you change?</span></label>
-      <textarea id="ballSecurity"></textarea>
-
-      <label for="rebounding">5. Offensive rebounding (OREB/30)
-        <span class="hint">Did you crash the offensive glass? Where did you miss a chance at a second possession?</span></label>
-      <textarea id="rebounding"></textarea>
-
-      <label for="gettingToLine">6. Getting to the line (FT Rate %)
-        <span class="hint">Did you attack and draw contact, or settle for jumpers?</span></label>
-      <textarea id="gettingToLine"></textarea>
-
-      <label for="endingPossessions">7. Ending possessions &amp; discipline (DREB/30 · PF/30)
-        <span class="hint">Did you box out, secure the board, and defend without fouling? One possession you finished, one you didn't.</span></label>
-      <textarea id="endingPossessions"></textarea>
-
-      <label for="keepFix">8. Keep and fix
-        <span class="hint">One thing to keep doing, one thing to fix before the next game.</span></label>
-      <textarea id="keepFix"></textarea>
-    </div>
-
-    <div class="card">
-      <h2>Part 2 — Our team</h2>
-
-      <label for="teamBest">1. Team best and breakdown
-        <span class="hint">What did the team do best on film? Where did we break down — offense, defense, or both? Give one example.</span></label>
-      <textarea id="teamBest"></textarea>
-
-      <label for="defensivePossession">2. One defensive possession to repeat, one to fix.</label>
-      <textarea id="defensivePossession"></textarea>
-
-      <label for="communication">3. Communication
-        <span class="hint">Where did talking help? Where did silence hurt?</span></label>
-      <textarea id="communication"></textarea>
-    </div>
-
-    <div class="card">
-      <h2>My focus for the next game</h2>
-
-      <label for="focusMetric">The one metric I will move</label>
-      <select id="focusMetric" class="metricSelect"></select>
-
-      <label for="focusPractice">What I will do in practice to move it</label>
-      <textarea id="focusPractice"></textarea>
-
-      <label for="scoreGoal">My goal next game for combined Score</label>
-      <input id="scoreGoal" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="e.g. 75">
-
-      <button id="submitBtn" class="btn" type="button">Submit film study</button>
-      <p class="muted small">Submitting again for the same game replaces your answers. If you're correcting something, wait a few minutes after your first submit before resubmitting.</p>
-      <div id="submitLoading" class="loading hidden"><span class="spinner"></span>Sending your film study…</div>
-      <div id="submitError" class="error hidden"></div>
-      <div id="submitSuccess" class="success hidden"></div>
-    </div>
-  </section>
-
-  <!-- Coach -->
-  <section id="coachView" class="hidden">
-    <div class="topbar">
-      <div class="who" id="coachWho"></div>
-      <button class="btn ghost signout" type="button">Sign out</button>
-    </div>
-
-    <div id="coachPassCard" class="card hidden">
-      <h2>Coach passcode</h2>
-      <p class="muted" style="margin:0;">For your privacy, your passcode isn't kept on this device. Enter it once more to load the team's answers — you won't be signed out.</p>
-      <label for="coachPassInput">Coach passcode</label>
-      <input id="coachPassInput" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" placeholder="••••">
-      <button id="coachPassBtn" class="btn secondary" type="button">Continue</button>
-      <div id="coachPassError" class="error hidden"></div>
-    </div>
-
-    <div class="card">
-      <h2>Recall answers</h2>
-      <div class="seg" id="coachMode">
-        <button type="button" data-mode="game" class="active">By game</button>
-        <button type="button" data-mode="player">By player</button>
-      </div>
-
-      <div id="byGameControls">
-        <label for="coachGameSelect">Game</label>
-        <select id="coachGameSelect"></select>
-        <label for="coachGameFree">Or type a game label
-          <span class="hint">For a game not in the list, exactly as it was entered (e.g. vs. Warner. 12-5-2026).</span></label>
-        <input id="coachGameFree" type="text" placeholder="Leave blank to use the list above">
-      </div>
-
-      <div id="byPlayerControls" class="hidden">
-        <label for="coachPlayerSelect">Player</label>
-        <select id="coachPlayerSelect"></select>
-      </div>
-
-      <button id="loadBtn" class="btn" type="button">Load answers</button>
-      <div id="loadLoading" class="loading hidden"><span class="spinner"></span>Loading answers…</div>
-      <div id="loadError" class="error hidden"></div>
-    </div>
-
-    <div id="results"></div>
-  </section>
-
+  <p class="key">
+    <span class="sw" style="background:var(--good-bg)"></span>Good
+    <span class="sw" style="background:var(--imp-bg)"></span>Improve
+    <span class="sw" style="background:var(--bad-bg)"></span>Bad<br>
+    AVG Score = (OFF Score + DEF Score) ÷ 2 · Good ≥ 70 · Improve 45–69.9 · Bad &lt; 45<br>
+    OFF Score = 40% eFG% + 25% TOV% + 20% OREB/30 + 15% FT Rate %<br>
+    DEF Score = 40% DREB/30 + 25% STL/30 + 20% PF/30 + 15% BLK/30
+  </p>
+  </div>
+  <footer>Ave Maria Lady Gyrene Basketball — Key Metric Scorecard<br><span id="updatedStamp">Updated Dec 14, 2026</span></footer>
 </main>
 <script>
-(function () {
-  "use strict";
-
-  var FLOW_VALIDATE = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/086070073ddd42b29ab379c7f1e7996a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=lrm-HdZR7tjHqhoMjfrO8qoqRdF2XxuScVhjVQoEsGI";
-  var FLOW_SUBMIT = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/734527190ca24b61a12dd672ab401a6b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5di8Dr-31-jF99LnCJj2xb2Y9uoETeSbexecmkKSAoo";
-  var FLOW_RECALL = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/74bc841793c94a3684b754a9cfb77118/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=q3cSWSamvdLSOYfNhtbCl4cMjNGapdmv-k01Zax9BzY";
-
-  var SESSION_KEY = "gyreneFilmSession";
-  var SESSION_DAYS = 30;
-
-  var GAMES = [
-    { label: "vs. FLL. 11-2-2026", date: "2026-11-02" },
-    { label: "vs. FNU. 11-7-2026", date: "2026-11-07" },
-    { label: "vs. Tampa. 11-9-2026", date: "2026-11-09" },
-    { label: "vs. FGCU. 11-11-2026", date: "2026-11-11" },
-    { label: "vs. Flo Mo. 11-21-2026", date: "2026-11-21" },
-    { label: "vs. New College. 12-2-2026", date: "2026-12-02" },
-    { label: "vs. Warner. 12-5-2026", date: "2026-12-05" },
-    { label: "vs. FLL. 12-12-2026", date: "2026-12-12" }
-  ];
-
-  // Basketball role per player, for the Key targets. Jersey order.
-  var ROSTER = [
-    { name: "Juliette Nichols", jersey: 1, role: "Combo/Wing" },
-    { name: "Madison Leo", jersey: 2, role: "Scoring Forward" },
-    { name: "Giavanna Rogers", jersey: 3, role: "Lead Guard" },
-    { name: "Mylee Van De Wouw", jersey: 4, role: "Scoring Forward" },
-    { name: "Juliette Sigurnjak", jersey: 5, role: "Combo/Wing" },
-    { name: "Lacey Dauses", jersey: 6, role: "Scoring Forward" },
-    { name: "Amelia Benjamin", jersey: 8, role: "Combo/Wing" },
-    { name: "Ava Zucco", jersey: 10, role: "Scoring Forward" },
-    { name: "Elena Snyder", jersey: 11, role: "Lead Guard" },
-    { name: "Francesca Santacroce", jersey: 14, role: "Scoring Forward" },
-    { name: "Parker Straub", jersey: 15, role: "Combo/Wing" },
-    { name: "Ashley Chilson", jersey: 21, role: "Scoring Forward" },
-    { name: "Claire Brugger", jersey: 22, role: "Scoring Forward" },
-    { name: "Talia Pellegrini", jersey: 25, role: "Combo/Wing" },
-    { name: "Madelyn Laird", jersey: 31, role: "Post/Stretch 4" }
-  ];
-
-  // Key targets: [Good threshold, Improve floor]. TOV% is lower-is-better,
-  // so its pair is [Good ceiling, Improve ceiling].
-  var TARGETS = {
-    "Lead Guard":      { efg: [47, 42], tov: [16, 20], oreb: [1.4, 0.8], ft: [26, 17],
-                         dreb: [3.4, 2.5], stl: [2.0, 1.4], blk: [0.3, 0.1], pf: [2.0, 2.8] },
-    "Combo/Wing":      { efg: [48, 43], tov: [15, 19], oreb: [1.7, 1.0], ft: [28, 19],
-                         dreb: [3.8, 2.8], stl: [1.8, 1.3], blk: [0.4, 0.2], pf: [2.1, 2.9] },
-    "Scoring Forward": { efg: [49, 44], tov: [14, 18], oreb: [2.4, 1.5], ft: [30, 20],
-                         dreb: [4.5, 3.4], stl: [1.5, 1.1], blk: [0.7, 0.3], pf: [2.2, 3.0] },
-    "Post/Stretch 4":  { efg: [51, 46], tov: [13, 17], oreb: [3.0, 1.9], ft: [32, 22],
-                         dreb: [5.3, 4.0], stl: [1.0, 0.7], blk: [1.1, 0.6], pf: [2.5, 3.4] }
-  };
-
-  var METRICS = ["eFG%", "TOV%", "OREB/30", "FT Rate %"];
-
-  var NUM_FIELDS = [
-    { id: "score", key: "score", label: "OFF Score", step: "0.1", full: true },
-    { id: "efg", key: "efg", label: "eFG%", step: "0.1" },
-    { id: "tov", key: "tov", label: "TOV%", step: "0.1" },
-    { id: "reb30", key: "oreb", label: "OREB/30", step: "0.1" },
-    { id: "ftRate", key: "ft", label: "FT Rate %", step: "0.1" }
-  ];
-
-  var DEF_FIELDS = [
-    { id: "defScore", key: "defScore", label: "DEF Score", step: "0.1", full: true },
-    { id: "dreb30", key: "dreb", label: "DREB/30", step: "0.1" },
-    { id: "stl30", key: "stl", label: "STL/30", step: "0.1" },
-    { id: "pf30", key: "pf", label: "PF/30", step: "0.1" },
-    { id: "blk30", key: "blk", label: "BLK/30", step: "0.1" }
-  ];
-
-  var AVG_FIELDS = [
-    { id: "avgScore", key: "avgScore", label: "AVG Score", step: "0.1", full: true }
-  ];
-
-  var session = null;      // { name, jersey, role, exp } — never holds the passcode
-  var livePasscode = null; // in memory only, for coach recall this visit
-  var coachMode = "game";
-  var submitting = false;
-
-  function $(id) { return document.getElementById(id); }
-  function show(el) { el.classList.remove("hidden"); }
-  function hide(el) { el.classList.add("hidden"); }
-
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function postJson(url, payload) {
-    return fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    }).then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    });
-  }
-
-  function rosterEntry(name) {
-    for (var i = 0; i < ROSTER.length; i++) {
-      if (ROSTER[i].name === name) return ROSTER[i];
-    }
-    return null;
-  }
-
-  // value is a number as typed (eFG 52.3, FT Rate 21). -1 means no shots.
-  function rating(metric, value, role) {
-    if (value == null || isNaN(value) || value < 0) return null;
-    if (metric === "score" || metric === "defScore" || metric === "avgScore") {
-      if (value >= 70) return "Good";
-      if (value >= 45) return "Improve";
-      return "Bad";
-    }
-    var t = TARGETS[role];
-    if (!t || !t[metric]) return null;
-    var good = t[metric][0], imp = t[metric][1];
-    if (metric === "tov" || metric === "pf") {
-      if (value <= good) return "Good";
-      if (value <= imp) return "Improve";
-      return "Bad";
-    }
-    if (value >= good) return "Good";
-    if (value >= imp) return "Improve";
-    return "Bad";
-  }
-
-  function targetHint(metric, role) {
-    if (metric === "score" || metric === "defScore" || metric === "avgScore") return "Good ≥70 · Improve 45–69.9";
-    var t = TARGETS[role];
-    if (!t || !t[metric]) return "";
-    var good = t[metric][0], imp = t[metric][1];
-    if (metric === "tov") return "Good ≤" + good + "% · Improve ≤" + imp + "%";
-    if (metric === "pf") return "Good ≤" + good.toFixed(1) + " · Improve ≤" + imp.toFixed(1);
-    if (metric === "efg") return "Good ≥" + good + "% · Improve ≥" + imp + "%";
-    if (metric === "ft") return "Good ≥" + good + "% · Improve ≥" + imp + "%";
-    return "Good ≥" + good.toFixed(1) + " · Improve ≥" + imp.toFixed(1);
-  }
-
-  // ---------- session ----------
-  function saveSession(s) {
-    try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {}
-  }
-  function loadSession() {
-    try {
-      var raw = localStorage.getItem(SESSION_KEY);
-      if (!raw) return null;
-      var s = JSON.parse(raw);
-      if (!s || !s.name || !s.exp || Date.now() > s.exp) {
-        localStorage.removeItem(SESSION_KEY);
-        return null;
-      }
-      return s;
-    } catch (e) { return null; }
-  }
-  function clearSession() {
-    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
-  }
-
-  function isCoach(s) {
-    return s && typeof s.role === "string" && s.role.indexOf("Coach") !== -1;
-  }
-
-  function enterApp() {
-    hide($("signinView"));
-    if (isCoach(session)) {
-      hide($("playerView"));
-      show($("coachView"));
-      $("coachWho").innerHTML = esc(session.name);
-      if (livePasscode) { hide($("coachPassCard")); }
-      else { show($("coachPassCard")); }
-    } else {
-      hide($("coachView"));
-      show($("playerView"));
-      var entry = rosterEntry(session.name);
-      var roleTxt = entry ? entry.role : "";
-      $("playerWho").innerHTML = "#" + esc(session.jersey) + " " + esc(session.name) +
-        (roleTxt ? ' <span class="muted">· ' + esc(roleTxt) + "</span>" : "");
-      buildNumGrid("avgGrid", AVG_FIELDS, entry ? entry.role : null);
-      buildNumGrid("numGrid", NUM_FIELDS, entry ? entry.role : null);
-      buildNumGrid("defGrid", DEF_FIELDS, entry ? entry.role : null);
-    }
-    window.scrollTo(0, 0);
-  }
-
-  // ---------- sign in / keypad (identical to Check-In) ----------
-  var pin = "";
-  function renderPin() {
-    for (var i = 0; i < 4; i++) {
-      $("dot" + i).classList.toggle("filled", pin.length > i);
-    }
-    $("signInBtn").disabled = pin.length !== 4;
-  }
-  function setKeypadEnabled(on) {
-    var keys = document.querySelectorAll("#keypad .key");
-    for (var i = 0; i < keys.length; i++) keys[i].disabled = !on;
-  }
-  function wireKeypad() {
-    $("keypad").addEventListener("click", function (ev) {
-      var btn = ev.target.closest("button");
-      if (!btn || btn.disabled) return;
-      hide($("signinError"));
-      if (btn.getAttribute("data-digit")) {
-        if (pin.length < 4) { pin += btn.getAttribute("data-digit"); }
-      } else if (btn.id === "keyClear") {
-        pin = "";
-      } else if (btn.id === "keyBack") {
-        pin = pin.slice(0, -1);
-      }
-      renderPin();
-    });
-    document.addEventListener("keydown", function (ev) {
-      if ($("signinView").classList.contains("hidden")) return;
-      if (/^[0-9]$/.test(ev.key)) {
-        if (pin.length < 4) { pin += ev.key; hide($("signinError")); renderPin(); }
-      } else if (ev.key === "Backspace") {
-        pin = pin.slice(0, -1); renderPin();
-      } else if (ev.key === "Enter" && pin.length === 4) {
-        doSignin();
-      }
-    });
-    $("signInBtn").addEventListener("click", doSignin);
-  }
-
-  function doSignin() {
-    if (pin.length !== 4) return;
-    var err = $("signinError");
-    hide(err);
-    show($("signinLoading"));
-    $("signInBtn").disabled = true;
-    setKeypadEnabled(false);
-    var code = pin;
-    postJson(FLOW_VALIDATE, { passcode: code }).then(function (data) {
-      hide($("signinLoading"));
-      setKeypadEnabled(true);
-      if (!data || !data.found) {
-        pin = ""; renderPin();
-        err.textContent = "That passcode wasn't recognized. Check the 4 digits and try again.";
-        show(err);
-        return;
-      }
-      session = {
-        name: data.name,
-        jersey: data.jersey,
-        role: data.role,
-        exp: Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000
-      };
-      livePasscode = code; // memory only — never saved to the device
-      saveSession(session);
-      pin = ""; renderPin();
-      enterApp();
-    }).catch(function () {
-      hide($("signinLoading"));
-      setKeypadEnabled(true);
-      renderPin();
-      err.textContent = "Couldn't reach the sign-in service. Check your connection and try again.";
-      show(err);
-    });
-  }
-
-  // ---------- player form ----------
-  function buildNumGrid(gridId, fields, role) {
-    var grid = $(gridId);
-    grid.innerHTML = "";
-    fields.forEach(function (f) {
-      var wrap = document.createElement("div");
-      wrap.className = "num" + (f.full ? " full" : "");
-      wrap.innerHTML =
-        '<label for="num-' + f.id + '">' + f.label + "</label>" +
-        '<div class="row">' +
-          '<input id="num-' + f.id + '" type="number" inputmode="decimal" step="' + f.step + '">' +
-          '<span class="chip" id="chip-' + f.id + '">—</span>' +
-        "</div>" +
-        '<div class="target">' + esc(targetHint(f.key, role)) + "</div>";
-      grid.appendChild(wrap);
-      var input = wrap.querySelector("input");
-      var chip = wrap.querySelector(".chip");
-      input.addEventListener("input", function () { updateChip(f.key, input, chip, role); });
-    });
-  }
-
-  function updateChip(metric, input, chip, role) {
-    var raw = input.value.trim();
-    if (raw === "") {
-      chip.textContent = (metric === "efg" || metric === "ft") ? "–" : "—";
-      chip.className = "chip";
-      return;
-    }
-    var r = rating(metric, parseFloat(raw), role);
-    chip.textContent = r || "—";
-    chip.className = "chip" + (r ? " " + r.toLowerCase() : "");
-  }
-
-  function selectedGame() {
-    var sel = $("gameSelect");
-    if (sel.value === "__free__") {
-      var date = $("freeDate").value;
-      var opp = $("freeOpp").value.trim();
-      if (!date || !opp) return null;
-      var parts = date.split("-");
-      var label = $("freeVsAt").value + " " + opp + ". " +
-        parseInt(parts[1], 10) + "-" + parseInt(parts[2], 10) + "-" + parts[0];
-      return { label: label, date: date };
-    }
-    for (var i = 0; i < GAMES.length; i++) {
-      if (GAMES[i].label === sel.value) return GAMES[i];
-    }
-    return null;
-  }
-
-  function numValue(id) {
-    var el = $("num-" + id);
-    if (!el) return null;
-    var raw = el.value.trim();
-    if (raw === "") return null;
-    var v = parseFloat(raw);
-    return isNaN(v) ? null : v;
-  }
-
-  function textValue(id) { return $(id).value.trim(); }
-
-  function doSubmit() {
-    if (submitting) return;
-    var err = $("submitError"), ok = $("submitSuccess");
-    hide(err); hide(ok);
-
-    var game = selectedGame();
-    var score = numValue("score");
-    var efg = numValue("efg");
-    var tov = numValue("tov");
-    var reb30 = numValue("reb30");
-    var ftRate = numValue("ftRate");
-    var defScore = numValue("defScore");
-    var dreb30 = numValue("dreb30");
-    var stl30 = numValue("stl30");
-    var blk30 = numValue("blk30");
-    var pf30 = numValue("pf30");
-    var avgScore = numValue("avgScore");
-    var goalRaw = $("scoreGoal").value.trim();
-    var scoreGoal = goalRaw === "" ? null : parseInt(goalRaw, 10);
-
-    var missing = [];
-    if (!game) missing.push("the game (pick one, or fill in the date and opponent)");
-    if (score == null) missing.push("your OFF Score");
-    if (tov == null) missing.push("your TOV%");
-    if (reb30 == null) missing.push("your OREB/30");
-    if (defScore == null) missing.push("your DEF Score");
-    if (dreb30 == null) missing.push("your DREB/30");
-    if (stl30 == null) missing.push("your STL/30");
-    if (blk30 == null) missing.push("your BLK/30");
-    if (pf30 == null) missing.push("your PF/30");
-    if (avgScore == null) missing.push("your AVG Score");
-    var textFields = [
-      ["bestNotes", "what you did to earn your best metric"],
-      ["weakestNotes", "what happened with your weakest metric"],
-      ["shotSelection", "shot selection"],
-      ["ballSecurity", "ball security"],
-      ["rebounding", "offensive rebounding"],
-      ["gettingToLine", "getting to the line"],
-      ["endingPossessions", "ending possessions & discipline"],
-      ["keepFix", "keep and fix"],
-      ["teamBest", "team best and breakdown"],
-      ["defensivePossession", "the defensive possessions"],
-      ["communication", "communication"],
-      ["focusPractice", "your practice action"]
-    ];
-    textFields.forEach(function (pair) {
-      if (textValue(pair[0]) === "") missing.push(pair[1]);
-    });
-    if (scoreGoal == null || isNaN(scoreGoal)) missing.push("your goal next game for combined Score");
-
-    if (missing.length) {
-      err.textContent = "Almost there — still missing: " + missing.join("; ") + ".";
-      show(err);
-      err.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-
-    var payload = {
-      key: game.date + "|" + session.name,
-      gameDate: game.date,
-      game: game.label,
-      jersey: parseInt(session.jersey, 10),
-      playerName: session.name,
-      score: score,
-      efg: efg == null ? -1 : efg,       // -1 = took no shots (shows as –)
-      tov: tov,
-      reb30: reb30,
-      ftRate: ftRate == null ? -1 : ftRate,
-      defScore: defScore,
-      dreb30: dreb30,
-      stl30: stl30,
-      blk30: blk30,
-      pf30: pf30,
-      avgScore: avgScore,
-      bestMetric: $("bestMetric").value,
-      bestNotes: textValue("bestNotes"),
-      weakestMetric: $("weakestMetric").value,
-      weakestNotes: textValue("weakestNotes"),
-      shotSelection: textValue("shotSelection"),
-      ballSecurity: textValue("ballSecurity"),
-      rebounding: textValue("rebounding"),
-      gettingToLine: textValue("gettingToLine"),
-      keepFix: textValue("keepFix"),
-      endingPossessions: textValue("endingPossessions"),
-      teamBest: textValue("teamBest"),
-      teamBreakdown: "",
-      keepThing: "",
-      defensivePossession: textValue("defensivePossession"),
-      communication: textValue("communication"),
-      focusMetric: $("focusMetric").value,
-      focusPractice: textValue("focusPractice"),
-      scoreGoal: scoreGoal,
-      submittedAt: submittedStamp()
-    };
-
-    submitting = true;
-    $("submitBtn").disabled = true;
-    show($("submitLoading"));
-    postJson(FLOW_SUBMIT, payload).then(function (data) {
-      submitting = false;
-      $("submitBtn").disabled = false;
-      hide($("submitLoading"));
-      if (!data || !data.ok) throw new Error("not ok");
-      ok.textContent = "Film study submitted for " + game.label + ". Nice work.";
-      show(ok);
-      ok.scrollIntoView({ behavior: "smooth", block: "center" });
-    }).catch(function () {
-      submitting = false;
-      $("submitBtn").disabled = false;
-      hide($("submitLoading"));
-      err.textContent = "Couldn't send your film study. Check your connection and tap Submit again — your answers are still here.";
-      show(err);
-    });
-  }
-
-  // ---------- coach recall ----------
-  function fmtNum(v, digits) {
-    var n = parseFloat(v);
-    if (isNaN(n) || n < 0) return "–";
-    return n.toFixed(digits);
-  }
-
-  // Excel may store "2:06 PM" as a time value (0.5875). Convert back.
-  function submittedStamp() {
-    var d = new Date();
-    return (d.getMonth() + 1) + "-" + d.getDate() + "-" + d.getFullYear() + " · " +
-      d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  }
-
-  function fmtSubmittedAt(v) {
-    if (v == null || v === "") return "";
-    var str = String(v);
-    var n = parseFloat(v);
-    if (!isNaN(n) && str.indexOf(":") === -1 && str.indexOf("-") === -1) {
-      if (n >= 0 && n < 1) {
-        // old rows: Excel stored "2:06 PM" as a time value (0.5875)
-        var mins = Math.round(n * 24 * 60);
-        var h24 = Math.floor(mins / 60), m = mins % 60;
-        var suffix = h24 >= 12 ? "PM" : "AM";
-        var h = h24 % 12; if (h === 0) h = 12;
-        return h + ":" + (m < 10 ? "0" : "") + m + " " + suffix;
-      }
-      if (n > 1) {
-        // Excel datetime serial, if a stamp ever gets parsed as a date
-        var d = new Date(Math.round((n - 25569) * 86400 * 1000));
-        var hh = d.getUTCHours(), mm = d.getUTCMinutes();
-        var suf = hh >= 12 ? "PM" : "AM";
-        var h12 = hh % 12; if (h12 === 0) h12 = 12;
-        return (d.getUTCMonth() + 1) + "-" + d.getUTCDate() + "-" + d.getUTCFullYear() +
-          " · " + h12 + ":" + (mm < 10 ? "0" : "") + mm + " " + suf;
-      }
-    }
-    return str;
-  }
-
-  function statHtml(label, valueText, rate) {
-    var cls = rate ? " " + rate.toLowerCase() : "";
-    return '<span class="stat' + cls + '">' + esc(label) + " <b>" + esc(valueText) + "</b></span>";
-  }
-
-  function rowCard(row, heading) {
-    var entry = rosterEntry(row["Player Name"]);
-    var role = entry ? entry.role : null;
-    var score = parseFloat(row["Score"]);
-    var efg = parseFloat(row["eFG%"]);
-    var tov = parseFloat(row["TOV%"]);
-    var reb = parseFloat(row["Reb/30"]);
-    var ft = parseFloat(row["FT Rate"]);
-    if (ft > 0 && ft < 1) ft = ft * 100; // old rows stored FT Rate as a decimal
-    var submitted = fmtSubmittedAt(row["Submitted At"]);
-
-    var html = '<details class="result"><summary><span class="rname">' + esc(heading) + "</span>" +
-      (submitted ? '<span class="rwhen">' + esc(submitted) + "</span>" : "") +
-      '<span class="chip ' + (rating("score", score, role) || "").toLowerCase() + '">' +
-      fmtNum(row["Score"], 1) + "</span></summary>";
-    html += '<div class="body">';
-    html += '<div class="statline">' +
-      statHtml("OFF Score", fmtNum(row["Score"], 1), rating("score", score, role)) +
-      statHtml("eFG%", fmtNum(row["eFG%"], 1), rating("efg", efg, role)) +
-      statHtml("TOV%", fmtNum(row["TOV%"], 1), rating("tov", tov, role)) +
-      statHtml("OREB/30", fmtNum(row["Reb/30"], 1), rating("oreb", reb, role)) +
-      statHtml("FT Rate %", fmtNum(ft, 1), rating("ft", ft, role)) +
-      "</div>";
-    if (row["DEF Score"] != null && String(row["DEF Score"]).trim() !== "") {
-      html += '<div class="statline" style="margin-top:6px;">' +
-        statHtml("DEF Score", fmtNum(row["DEF Score"], 1), rating("defScore", parseFloat(row["DEF Score"]), role)) +
-        statHtml("DREB/30", fmtNum(row["DREB/30"], 1), rating("dreb", parseFloat(row["DREB/30"]), role)) +
-        statHtml("STL/30", fmtNum(row["STL/30"], 1), rating("stl", parseFloat(row["STL/30"]), role)) +
-        statHtml("PF/30", fmtNum(row["PF/30"], 1), rating("pf", parseFloat(row["PF/30"]), role)) +
-        statHtml("BLK/30", fmtNum(row["BLK/30"], 1), rating("blk", parseFloat(row["BLK/30"]), role)) +
-        (row["AVG Score"] != null && String(row["AVG Score"]).trim() !== ""
-          ? statHtml("AVG Score", fmtNum(row["AVG Score"], 1), rating("avgScore", parseFloat(row["AVG Score"]), role))
-          : "") +
-        "</div>";
-    }
-
-    function qa(q, prompt, a) {
-      if (a == null || String(a).trim() === "") return "";
-      return '<div class="qa"><div class="q">' + esc(q) + '</div>' +
-        (prompt ? '<div class="qp">' + esc(prompt) + "</div>" : "") +
-        '<div class="a">' + esc(a) + "</div></div>";
-    }
-    html += qa("Best metric: " + (row["Best Metric"] || ""), "What did you do on film to earn it?", row["Best Metric Notes"]);
-    html += qa("Weakest metric: " + (row["Weakest Metric"] || ""), "What happened on film? Be specific.", row["Weakest Metric Notes"]);
-    html += qa("Shot selection (eFG%)", "One shot you'd take again, one you'd pass up.", row["Shot Selection"]);
-    html += qa("Ball security (TOV%)", "What caused your turnovers? What decision will you change?", row["Ball Security"]);
-    html += qa("Offensive rebounding (OREB/30)", "Did you crash the offensive glass? Where did you miss a chance at a second possession?", row["Rebounding"]);
-    html += qa("Getting to the line (FT Rate %)", "Did you attack and draw contact, or settle for jumpers?", row["Getting to the Line"]);
-    html += qa("Ending possessions & discipline (DREB/30 · PF/30)", "Did you box out, secure the board, and defend without fouling? One possession you finished, one you didn't.", row["Ending Possessions"]);
-    html += qa("Keep and fix", "One thing to keep doing, one thing to fix before the next game.", row["Keep and Fix"]);
-    if (row["Team Breakdown"] != null && String(row["Team Breakdown"]).trim() !== "") {
-      html += qa("Team best", "What did the team do best on film?", row["Team Best"]);
-      html += qa("Team breakdown", "Where did the team break down? Offense, defense, or both? Give one example.", row["Team Breakdown"]);
-    } else {
-      html += qa("Team best and breakdown", "What did the team do best on film? Where did we break down — offense, defense, or both? Give one example.", row["Team Best"]);
-    }
-    html += qa("Defensive possession", "One defensive possession to repeat, one to fix.", row["Defensive Possession"]);
-    html += qa("Communication", "Where did talking help? Where did silence hurt?", row["Communication"]);
-
-    html += '<div class="focusbox">' +
-      (row["Keep Thing"] && String(row["Keep Thing"]).trim() !== ""
-        ? '<div class="q" style="font-weight:700;color:var(--navy);">Keep: ' + esc(row["Keep Thing"]) + "</div>"
-        : "") +
-      '<div class="q" style="font-weight:700;color:var(--navy);">Focus: ' +
-      esc(row["Focus Metric"] || "") + " · Goal next game for combined Score " + esc(row["Score Goal"] == null ? "–" : row["Score Goal"]) +
-      '</div><div class="a" style="white-space:pre-wrap;margin-top:2px;">' +
-      esc(row["Focus Practice Action"] || "") + "</div></div>";
-
-    html += "</div></details>";
-    return html;
-  }
-
-  function dedupeRows(rows) {
-    // Keep the last row per Key (sheet order: later = later submission).
-    var seen = {}, out = [];
-    for (var i = rows.length - 1; i >= 0; i--) {
-      var k = rows[i]["Key"];
-      if (k && seen[k]) continue;
-      if (k) seen[k] = true;
-      out.unshift(rows[i]);
-    }
-    return out;
-  }
-
-  function renderResults(rows, mode, label) {
-    var box = $("results");
-    rows = dedupeRows(rows || []);
-    if (!rows.length) {
-      box.innerHTML = '<div class="card"><p class="muted" style="margin:0;">No answers yet for ' +
-        esc(label) + ".</p></div>";
-      return;
-    }
-    var html = "";
-    if (mode === "game") {
-      rows.sort(function (a, b) {
-        return (parseFloat(b["Score"]) || 0) - (parseFloat(a["Score"]) || 0);
-      });
-      html += '<div class="card" style="padding-bottom:6px;"><h2>' + esc(label) + "</h2>" +
-        '<p class="muted small" style="margin:0;">' + rows.length +
-        (rows.length === 1 ? " player" : " players") + " submitted, best Score first. Tap a name to read.</p></div>";
-      rows.forEach(function (r) {
-        html += rowCard(r, "#" + (r["Jersey"] || "") + " " + (r["Player Name"] || ""));
-      });
-    } else {
-      rows.sort(function (a, b) {
-        var ka = String(a["Key"] || "").slice(0, 10);
-        var kb = String(b["Key"] || "").slice(0, 10);
-        return kb < ka ? -1 : kb > ka ? 1 : 0;
-      });
-      html += '<div class="card" style="padding-bottom:6px;"><h2>' + esc(label) + "</h2>" +
-        '<p class="muted small" style="margin:0;">' + rows.length +
-        (rows.length === 1 ? " game" : " games") + ", newest first. Tap a game to read.</p></div>";
-      rows.forEach(function (r) {
-        html += rowCard(r, r["Game"] || String(r["Key"] || "").slice(0, 10));
-      });
-    }
-    box.innerHTML = html;
-  }
-
-  function doLoad() {
-    var err = $("loadError");
-    hide(err);
-    if (!livePasscode) {
-      show($("coachPassCard"));
-      $("coachPassInput").focus();
-      err.textContent = "Enter your coach passcode above first, then load answers.";
-      show(err);
-      return;
-    }
-    var payload, label;
-    if (coachMode === "game") {
-      var free = $("coachGameFree").value.trim();
-      var game = free || $("coachGameSelect").value;
-      payload = { passcode: livePasscode, game: game, playerName: "" };
-      label = game;
-    } else {
-      var player = $("coachPlayerSelect").value;
-      payload = { passcode: livePasscode, game: "", playerName: player };
-      label = player;
-    }
-    $("loadBtn").disabled = true;
-    show($("loadLoading"));
-    postJson(FLOW_RECALL, payload).then(function (data) {
-      $("loadBtn").disabled = false;
-      hide($("loadLoading"));
-      if (!data || !data.found) {
-        livePasscode = null;
-        show($("coachPassCard"));
-        err.textContent = "That passcode isn't a coach passcode. Enter it again above, or sign out and sign in with a coach passcode.";
-        show(err);
-        return;
-      }
-      renderResults(data.rows, coachMode, label);
-    }).catch(function () {
-      $("loadBtn").disabled = false;
-      hide($("loadLoading"));
-      err.textContent = "Couldn't load answers. Check your connection and try again.";
-      show(err);
-    });
-  }
-
-  // ---------- wire up ----------
-  function fillSelects() {
-    var gameSel = $("gameSelect"), coachGameSel = $("coachGameSelect");
-    GAMES.forEach(function (g) {
-      var o1 = document.createElement("option");
-      o1.value = g.label; o1.textContent = g.label;
-      gameSel.appendChild(o1);
-      var o2 = document.createElement("option");
-      o2.value = g.label; o2.textContent = g.label;
-      coachGameSel.appendChild(o2);
-    });
-    var free = document.createElement("option");
-    free.value = "__free__"; free.textContent = "Another game…";
-    gameSel.appendChild(free);
-    // Default to the most recent game.
-    gameSel.value = GAMES[GAMES.length - 1].label;
-    coachGameSel.value = GAMES[GAMES.length - 1].label;
-
-    document.querySelectorAll(".metricSelect").forEach(function (sel) {
-      var opts = METRICS.concat(["DREB/30", "STL/30", "PF/30", "BLK/30"]);
-      opts.forEach(function (m) {
-        var o = document.createElement("option");
-        o.value = m; o.textContent = m;
-        sel.appendChild(o);
-      });
-    });
-
-    var playerSel = $("coachPlayerSelect");
-    ROSTER.forEach(function (p) {
+  // Live data: paste the "Gyrene - Get Scorecard" flow HTTP POST URL between
+  // the quotes below. While it is empty (or if the flow is unreachable) the
+  // page shows the baked-in snapshot, so it never goes blank.
+  var FLOW_SCORECARD = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/30/workflows/517c638950bc429bbf5a0367e85fda2f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=0X_CDKcz3rTbsf857E3cgEuHQrV1wRX3iUg5S6oiHTk";
+  var GAMES = [{"label":"vs. FLL — Dec 12, 2026","views":{"combined":{"title":"vs. FLL — Dec 12, 2026  |  Combined OFF/DEF Rating, ranked by role, sorted by AVG Score","subtitle":"vs. Fort Lauderdale (FLL) — Dec 12, 2026 • home • Tom Golisano FH • Final: Ave Maria 61, Fort Lauderdale (FLL) 50","headers":["#","Player","MIN","AVG Score","Rating","OFF Score","OFF Rating","DEF Score","DEF Rating"],"sections":[{"role":"Lead Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"22","c":""},{"v":"67.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"59.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"75.6","c":"good"},{"v":"Good","c":"good"}],[{"v":"#3","c":""},{"v":"Giavanna Rogers","c":""},{"v":"15","c":""},{"v":"50.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"65.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"36.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"22","c":""},{"v":"66.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"67.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"64.7","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"16","c":""},{"v":"45.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"35.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"55.7","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"18","c":""},{"v":"34.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"39.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"29.5","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"11","c":""},{"v":"33.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"28.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"38.6","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"13","c":""},{"v":"65.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"43.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"86.9","c":"good"},{"v":"Good","c":"good"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"19","c":""},{"v":"58.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"62.9","c":"improve"},{"v":"Improve","c":"improve"},{"v":"53.0","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"12","c":""},{"v":"50.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"56.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"44.2","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"18","c":""},{"v":"46.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"40.1","c":"bad"},{"v":"Bad","c":"bad"},{"v":"52.3","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"8","c":""},{"v":"38.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"53.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"23.8","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"8","c":""},{"v":"25.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"19.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"31.3","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"18","c":""},{"v":"31.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"28.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"34.7","c":"bad"},{"v":"Bad","c":"bad"}]]}]},"offense":{"title":"vs. FLL — Dec 12, 2026  |  Ranked by role, sorted by OFF Score","subtitle":"vs. Fort Lauderdale (FLL) — Dec 12, 2026 • home • Tom Golisano FH • Final: Ave Maria 61, Fort Lauderdale (FLL) 50","headers":["#","Player","MIN","OFF Score","Rating","eFG%","TOV%","OREB/30","FT Rate %"],"sections":[{"role":"Lead Guard","targets":"Good: eFG% ≥ 47%  •  TOV% ≤ 16%  •  OREB/30 ≥ 1.4  •  FT Rate % ≥ 26% · Improve: eFG% 42%–46%  •  TOV% 17%–20%  •  OREB/30 0.8–1.3  •  FT Rate % 17%–25%","rows":[[{"v":"#3","c":""},{"v":"Giavanna Rogers","c":""},{"v":"15","c":""},{"v":"65.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"85.71%","c":"good"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"22","c":""},{"v":"59.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"25.00%","c":"bad"},{"v":"18.38%","c":"improve"},{"v":"8.18","c":"good"},{"v":"25.00%","c":"improve"}]]},{"role":"Combo / Wing Guard","targets":"Good: eFG% ≥ 48%  •  TOV% ≤ 15%  •  OREB/30 ≥ 1.7  •  FT Rate % ≥ 28% · Improve: eFG% 43%–47%  •  TOV% 16%–19%  •  OREB/30 1.0–1.6  •  FT Rate % 19%–27%","rows":[[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"22","c":""},{"v":"67.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"45.00%","c":"improve"},{"v":"9.09%","c":"good"},{"v":"6.82","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"18","c":""},{"v":"39.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"30.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"16","c":""},{"v":"35.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"16.67%","c":"bad"},{"v":"30.36%","c":"bad"},{"v":"1.88","c":"good"},{"v":"16.67%","c":"bad"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"11","c":""},{"v":"28.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"25.77%","c":"bad"},{"v":"10.91","c":"good"},{"v":"0.00%","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: eFG% ≥ 49%  •  TOV% ≤ 14%  •  OREB/30 ≥ 2.4  •  FT Rate % ≥ 30% · Improve: eFG% 44%–48%  •  TOV% 15%–18%  •  OREB/30 1.5–2.3  •  FT Rate % 20%–29%","rows":[[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"19","c":""},{"v":"62.9","c":"improve"},{"v":"Improve","c":"improve"},{"v":"75.00%","c":"good"},{"v":"7.69%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"12","c":""},{"v":"56.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"33.33%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"2.50","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"8","c":""},{"v":"53.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"50.00%","c":"good"},{"v":"33.33%","c":"bad"},{"v":"3.75","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"13","c":""},{"v":"43.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"40.00%","c":"bad"},{"v":"28.57%","c":"bad"},{"v":"4.62","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"18","c":""},{"v":"40.1","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"12.69%","c":"good"},{"v":"3.33","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"8","c":""},{"v":"19.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"50.00%","c":"bad"},{"v":"3.75","c":"good"},{"v":"0.00%","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: eFG% ≥ 51%  •  TOV% ≤ 13%  •  OREB/30 ≥ 3.0  •  FT Rate % ≥ 32% · Improve: eFG% 46%–50%  •  TOV% 14%–17%  •  OREB/30 1.9–2.9  •  FT Rate % 22%–31%","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"18","c":""},{"v":"28.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.00%","c":"bad"},{"v":"33.33%","c":"bad"},{"v":"3.33","c":"good"},{"v":"0.00%","c":"bad"}]]}]},"defense":{"title":"vs. FLL — Dec 12, 2026  |  Ranked by role, sorted by DEF Score","subtitle":"vs. Fort Lauderdale (FLL) — Dec 12, 2026 • home • Tom Golisano FH • Final: Ave Maria 61, Fort Lauderdale (FLL) 50","headers":["#","Player","MIN","DEF Score","DEF Rating","DREB/30 (40%)","STL/30 (25%)","PF/30 (20%)","BLK/30 (15%)"],"sections":[{"role":"Lead Guard","targets":"Good: DREB/30 ≥ 3.4  •  STL/30 ≥ 2.0  •  PF/30 ≤ 2.0  •  BLK/30 ≥ 0.3 · Improve: DREB/30 2.5–3.3  •  STL/30 1.4–1.9  •  PF/30 2.1–2.8  •  BLK/30 0.1–0.2","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"22","c":""},{"v":"75.6","c":"good"},{"v":"Good","c":"good"},{"v":"6.82","c":"good"},{"v":"4.09","c":"good"},{"v":"2.73","c":"improve"},{"v":"0.00","c":"bad"}],[{"v":"#3","c":""},{"v":"Giavanna Rogers","c":""},{"v":"15","c":""},{"v":"36.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"2.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: DREB/30 ≥ 3.8  •  STL/30 ≥ 1.8  •  PF/30 ≤ 2.1  •  BLK/30 ≥ 0.4 · Improve: DREB/30 2.8–3.7  •  STL/30 1.3–1.7  •  PF/30 2.2–2.9  •  BLK/30 0.2–0.3","rows":[[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"22","c":""},{"v":"64.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"4.09","c":"good"},{"v":"1.36","c":"improve"},{"v":"1.36","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"16","c":""},{"v":"55.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"1.88","c":"bad"},{"v":"5.62","c":"good"},{"v":"1.88","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"11","c":""},{"v":"38.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"5.45","c":"good"},{"v":"0.00","c":"bad"},{"v":"10.91","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"18","c":""},{"v":"29.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.67","c":"bad"},{"v":"0.00","c":"bad"},{"v":"1.67","c":"good"},{"v":"0.00","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: DREB/30 ≥ 4.5  •  STL/30 ≥ 1.5  •  PF/30 ≤ 2.2  •  BLK/30 ≥ 0.7 · Improve: DREB/30 3.4–4.4  •  STL/30 1.1–1.4  •  PF/30 2.3–3.0  •  BLK/30 0.3–0.6","rows":[[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"13","c":""},{"v":"86.9","c":"good"},{"v":"Good","c":"good"},{"v":"4.62","c":"good"},{"v":"2.31","c":"good"},{"v":"2.31","c":"improve"},{"v":"2.31","c":"good"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"19","c":""},{"v":"53.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"3.16","c":"bad"},{"v":"3.16","c":"good"},{"v":"3.16","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"18","c":""},{"v":"52.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"5.00","c":"good"},{"v":"0.00","c":"bad"},{"v":"5.00","c":"bad"},{"v":"3.33","c":"good"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"12","c":""},{"v":"44.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"2.50","c":"good"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"8","c":""},{"v":"31.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.75","c":"improve"},{"v":"0.00","c":"bad"},{"v":"3.75","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"8","c":""},{"v":"23.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.75","c":"improve"},{"v":"0.00","c":"bad"},{"v":"7.50","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: DREB/30 ≥ 5.3  •  STL/30 ≥ 1.0  •  PF/30 ≤ 2.5  •  BLK/30 ≥ 1.1 · Improve: DREB/30 4.0–5.2  •  STL/30 0.7–0.9  •  PF/30 2.6–3.4  •  BLK/30 0.6–1.0","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"18","c":""},{"v":"34.7","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.33","c":"bad"},{"v":"0.00","c":"bad"},{"v":"1.67","c":"good"},{"v":"0.00","c":"bad"}]]}]}}},{"label":"vs. Warner — Dec 5, 2026","views":{"combined":{"title":"vs. Warner — Dec 5, 2026  |  Combined OFF/DEF Rating, ranked by role, sorted by AVG Score","subtitle":"vs. Warner (FL) — Dec 5, 2026 • away • Lake Wales, FL • Final: Ave Maria 57, Warner (FL) 55","headers":["#","Player","MIN","AVG Score","Rating","OFF Score","OFF Rating","DEF Score","DEF Rating"],"sections":[{"role":"Lead Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"28","c":""},{"v":"74.6","c":"good"},{"v":"Good","c":"good"},{"v":"83.4","c":"good"},{"v":"Good","c":"good"},{"v":"65.7","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"33","c":""},{"v":"65.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"67.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"63.3","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#3","c":""},{"v":"Giavanna Rogers","c":""},{"v":"13","c":""},{"v":"48.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"60.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"35.6","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"28","c":""},{"v":"55.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"83.8","c":"good"},{"v":"Good","c":"good"},{"v":"26.7","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"21","c":""},{"v":"25.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"8.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"42.6","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"4","c":""},{"v":"60.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"60.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"60.0","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"2","c":""},{"v":"55.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"65.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"45.0","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"22","c":""},{"v":"51.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"65.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"37.9","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"20","c":""},{"v":"41.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"41.4","c":"bad"},{"v":"Bad","c":"bad"},{"v":"42.3","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"30","c":""},{"v":"29.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"28.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"30.9","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[]}]},"offense":{"title":"vs. Warner — Dec 5, 2026  |  Ranked by role, sorted by OFF Score","subtitle":"vs. Warner (FL) — Dec 5, 2026 • away • Lake Wales, FL • Final: Ave Maria 57, Warner (FL) 55","headers":["#","Player","MIN","OFF Score","Rating","eFG%","TOV%","OREB/30","FT Rate %"],"sections":[{"role":"Lead Guard","targets":"Good: eFG% ≥ 47%  •  TOV% ≤ 16%  •  OREB/30 ≥ 1.4  •  FT Rate % ≥ 26% · Improve: eFG% 42%–46%  •  TOV% 17%–20%  •  OREB/30 0.8–1.3  •  FT Rate % 17%–25%","rows":[[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"28","c":""},{"v":"83.4","c":"good"},{"v":"Good","c":"good"},{"v":"64.29%","c":"good"},{"v":"18.59%","c":"improve"},{"v":"2.14","c":"good"},{"v":"28.57%","c":"good"}],[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"33","c":""},{"v":"67.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"50.00%","c":"good"},{"v":"17.67%","c":"improve"},{"v":"0.91","c":"improve"},{"v":"12.50%","c":"bad"}],[{"v":"#3","c":""},{"v":"Giavanna Rogers","c":""},{"v":"13","c":""},{"v":"60.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"50.00%","c":"good"},{"v":"25.00%","c":"bad"},{"v":"2.31","c":"good"},{"v":"0.00%","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: eFG% ≥ 48%  •  TOV% ≤ 15%  •  OREB/30 ≥ 1.7  •  FT Rate % ≥ 28% · Improve: eFG% 43%–47%  •  TOV% 16%–19%  •  OREB/30 1.0–1.6  •  FT Rate % 19%–27%","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"28","c":""},{"v":"83.8","c":"good"},{"v":"Good","c":"good"},{"v":"61.11%","c":"good"},{"v":"7.91%","c":"good"},{"v":"1.07","c":"improve"},{"v":"44.44%","c":"good"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"21","c":""},{"v":"8.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"25.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: eFG% ≥ 49%  •  TOV% ≤ 14%  •  OREB/30 ≥ 2.4  •  FT Rate % ≥ 30% · Improve: eFG% 44%–48%  •  TOV% 15%–18%  •  OREB/30 1.5–2.3  •  FT Rate % 20%–29%","rows":[[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"22","c":""},{"v":"65.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"40.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"1.36","c":"bad"},{"v":"40.00%","c":"good"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"2","c":""},{"v":"65.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"100.00%","c":"good"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"4","c":""},{"v":"60.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"33.33%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"15.00","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"20","c":""},{"v":"41.4","c":"bad"},{"v":"Bad","c":"bad"},{"v":"20.00%","c":"bad"},{"v":"33.78%","c":"bad"},{"v":"3.00","c":"good"},{"v":"40.00%","c":"good"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"30","c":""},{"v":"28.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"22.73%","c":"bad"},{"v":"15.38%","c":"improve"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: eFG% ≥ 51%  •  TOV% ≤ 13%  •  OREB/30 ≥ 3.0  •  FT Rate % ≥ 32% · Improve: eFG% 46%–50%  •  TOV% 14%–17%  •  OREB/30 1.9–2.9  •  FT Rate % 22%–31%","rows":[]}]},"defense":{"title":"vs. Warner — Dec 5, 2026  |  Ranked by role, sorted by DEF Score","subtitle":"vs. Warner (FL) — Dec 5, 2026 • away • Lake Wales, FL • Final: Ave Maria 57, Warner (FL) 55","headers":["#","Player","MIN","DEF Score","DEF Rating","DREB/30 (40%)","STL/30 (25%)","PF/30 (20%)","BLK/30 (15%)"],"sections":[{"role":"Lead Guard","targets":"Good: DREB/30 ≥ 3.4  •  STL/30 ≥ 2.0  •  PF/30 ≤ 2.0  •  BLK/30 ≥ 0.3 · Improve: DREB/30 2.5–3.3  •  STL/30 1.4–1.9  •  PF/30 2.1–2.8  •  BLK/30 0.1–0.2","rows":[[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"28","c":""},{"v":"65.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"5.36","c":"good"},{"v":"4.29","c":"good"},{"v":"5.36","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"33","c":""},{"v":"63.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"2.73","c":"improve"},{"v":"2.73","c":"good"},{"v":"1.82","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#3","c":""},{"v":"Giavanna Rogers","c":""},{"v":"13","c":""},{"v":"35.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"2.31","c":"good"},{"v":"2.31","c":"improve"},{"v":"0.00","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: DREB/30 ≥ 3.8  •  STL/30 ≥ 1.8  •  PF/30 ≤ 2.1  •  BLK/30 ≥ 0.4 · Improve: DREB/30 2.8–3.7  •  STL/30 1.3–1.7  •  PF/30 2.2–2.9  •  BLK/30 0.2–0.3","rows":[[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"21","c":""},{"v":"42.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.43","c":"bad"},{"v":"1.43","c":"improve"},{"v":"1.43","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"28","c":""},{"v":"26.7","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"2.14","c":"good"},{"v":"4.29","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: DREB/30 ≥ 4.5  •  STL/30 ≥ 1.5  •  PF/30 ≤ 2.2  •  BLK/30 ≥ 0.7 · Improve: DREB/30 3.4–4.4  •  STL/30 1.1–1.4  •  PF/30 2.3–3.0  •  BLK/30 0.3–0.6","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"4","c":""},{"v":"60.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"7.50","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"2","c":""},{"v":"45.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"0.00","c":"bad"},{"v":"15.00","c":"good"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"20","c":""},{"v":"42.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"3.00","c":"improve"},{"v":"1.50","c":"good"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"22","c":""},{"v":"37.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.36","c":"bad"},{"v":"1.36","c":"improve"},{"v":"2.73","c":"improve"},{"v":"0.00","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"30","c":""},{"v":"30.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"3.00","c":"improve"},{"v":"2.00","c":"good"}]]},{"role":"Post / Stretch 4","targets":"Good: DREB/30 ≥ 5.3  •  STL/30 ≥ 1.0  •  PF/30 ≤ 2.5  •  BLK/30 ≥ 1.1 · Improve: DREB/30 4.0–5.2  •  STL/30 0.7–0.9  •  PF/30 2.6–3.4  •  BLK/30 0.6–1.0","rows":[]}]}}},{"label":"vs. New College — Dec 2, 2026","views":{"combined":{"title":"vs. New College — Dec 2, 2026  |  Combined OFF/DEF Rating, ranked by role, sorted by AVG Score","subtitle":"vs. New College of Florida — Dec 2, 2026 • away • Final: Ave Maria 66, New College of Florida 57","headers":["#","Player","MIN","AVG Score","Rating","OFF Score","OFF Rating","DEF Score","DEF Rating"],"sections":[{"role":"Lead Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"35","c":""},{"v":"67.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"62.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"71.9","c":"good"},{"v":"Good","c":"good"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"24","c":""},{"v":"66.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"69.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"63.1","c":"improve"},{"v":"Improve","c":"improve"}]]},{"role":"Combo / Wing Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"27","c":""},{"v":"66.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"79.4","c":"good"},{"v":"Good","c":"good"},{"v":"52.9","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"23","c":""},{"v":"37.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"24.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"51.2","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"1","c":""},{"v":"22.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"29","c":""},{"v":"64.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"51.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"78.1","c":"good"},{"v":"Good","c":"good"}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"32","c":""},{"v":"63.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"67.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"60.0","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"17","c":""},{"v":"49.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"59.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"39.0","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"12","c":""},{"v":"47.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"40.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"54.0","c":"improve"},{"v":"Improve","c":"improve"}]]},{"role":"Post / Stretch 4","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[]}]},"offense":{"title":"vs. New College — Dec 2, 2026  |  Ranked by role, sorted by OFF Score","subtitle":"vs. New College of Florida — Dec 2, 2026 • away • Final: Ave Maria 66, New College of Florida 57","headers":["#","Player","MIN","OFF Score","Rating","eFG%","TOV%","OREB/30","FT Rate %"],"sections":[{"role":"Lead Guard","targets":"Good: eFG% ≥ 47%  •  TOV% ≤ 16%  •  OREB/30 ≥ 1.4  •  FT Rate % ≥ 26% · Improve: eFG% 42%–46%  •  TOV% 17%–20%  •  OREB/30 0.8–1.3  •  FT Rate % 17%–25%","rows":[[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"24","c":""},{"v":"69.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"35.71%","c":"bad"},{"v":"9.40%","c":"good"},{"v":"1.25","c":"improve"},{"v":"57.14%","c":"good"}],[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"35","c":""},{"v":"62.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"12.50%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"1.71","c":"good"},{"v":"87.50%","c":"good"}]]},{"role":"Combo / Wing Guard","targets":"Good: eFG% ≥ 48%  •  TOV% ≤ 15%  •  OREB/30 ≥ 1.7  •  FT Rate % ≥ 28% · Improve: eFG% 43%–47%  •  TOV% 16%–19%  •  OREB/30 1.0–1.6  •  FT Rate % 19%–27%","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"27","c":""},{"v":"79.4","c":"good"},{"v":"Good","c":"good"},{"v":"50.00%","c":"good"},{"v":"9.29%","c":"good"},{"v":"1.11","c":"improve"},{"v":"37.50%","c":"good"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"1","c":""},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"23","c":""},{"v":"24.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"20.00%","c":"bad"},{"v":"1.30","c":"improve"},{"v":"0.00%","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: eFG% ≥ 49%  •  TOV% ≤ 14%  •  OREB/30 ≥ 2.4  •  FT Rate % ≥ 30% · Improve: eFG% 44%–48%  •  TOV% 15%–18%  •  OREB/30 1.5–2.3  •  FT Rate % 20%–29%","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"32","c":""},{"v":"67.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"41.18%","c":"bad"},{"v":"9.43%","c":"good"},{"v":"2.81","c":"good"},{"v":"23.53%","c":"improve"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"17","c":""},{"v":"59.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"80.00%","c":"good"},{"v":"37.50%","c":"bad"},{"v":"3.53","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"29","c":""},{"v":"51.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"57.14%","c":"good"},{"v":"22.22%","c":"bad"},{"v":"1.03","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"12","c":""},{"v":"40.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"75.00%","c":"good"},{"v":"50.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: eFG% ≥ 51%  •  TOV% ≤ 13%  •  OREB/30 ≥ 3.0  •  FT Rate % ≥ 32% · Improve: eFG% 46%–50%  •  TOV% 14%–17%  •  OREB/30 1.9–2.9  •  FT Rate % 22%–31%","rows":[]}]},"defense":{"title":"vs. New College — Dec 2, 2026  |  Ranked by role, sorted by DEF Score","subtitle":"vs. New College of Florida — Dec 2, 2026 • away • Final: Ave Maria 66, New College of Florida 57","headers":["#","Player","MIN","DEF Score","DEF Rating","DREB/30 (40%)","STL/30 (25%)","PF/30 (20%)","BLK/30 (15%)"],"sections":[{"role":"Lead Guard","targets":"Good: DREB/30 ≥ 3.4  •  STL/30 ≥ 2.0  •  PF/30 ≤ 2.0  •  BLK/30 ≥ 0.3 · Improve: DREB/30 2.5–3.3  •  STL/30 1.4–1.9  •  PF/30 2.1–2.8  •  BLK/30 0.1–0.2","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"35","c":""},{"v":"71.9","c":"good"},{"v":"Good","c":"good"},{"v":"3.43","c":"good"},{"v":"2.57","c":"good"},{"v":"1.71","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"24","c":""},{"v":"63.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"2.50","c":"improve"},{"v":"3.75","c":"good"},{"v":"1.25","c":"good"},{"v":"0.00","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: DREB/30 ≥ 3.8  •  STL/30 ≥ 1.8  •  PF/30 ≤ 2.1  •  BLK/30 ≥ 0.4 · Improve: DREB/30 2.8–3.7  •  STL/30 1.3–1.7  •  PF/30 2.2–2.9  •  BLK/30 0.2–0.3","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"27","c":""},{"v":"52.9","c":"improve"},{"v":"Improve","c":"improve"},{"v":"1.11","c":"bad"},{"v":"3.33","c":"good"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"23","c":""},{"v":"51.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"2.61","c":"bad"},{"v":"1.30","c":"improve"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"1","c":""},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: DREB/30 ≥ 4.5  •  STL/30 ≥ 1.5  •  PF/30 ≤ 2.2  •  BLK/30 ≥ 0.7 · Improve: DREB/30 3.4–4.4  •  STL/30 1.1–1.4  •  PF/30 2.3–3.0  •  BLK/30 0.3–0.6","rows":[[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"29","c":""},{"v":"78.1","c":"good"},{"v":"Good","c":"good"},{"v":"5.17","c":"good"},{"v":"1.03","c":"bad"},{"v":"1.03","c":"good"},{"v":"1.03","c":"good"}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"32","c":""},{"v":"60.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"6.56","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"12","c":""},{"v":"54.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"5.00","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"17","c":""},{"v":"39.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.53","c":"improve"},{"v":"0.00","c":"bad"},{"v":"1.76","c":"good"},{"v":"0.00","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: DREB/30 ≥ 5.3  •  STL/30 ≥ 1.0  •  PF/30 ≤ 2.5  •  BLK/30 ≥ 1.1 · Improve: DREB/30 4.0–5.2  •  STL/30 0.7–0.9  •  PF/30 2.6–3.4  •  BLK/30 0.6–1.0","rows":[]}]}}},{"label":"vs. Flo Mo — Nov 21, 2026","views":{"combined":{"title":"vs. Flo Mo — Nov 21, 2026  |  Combined OFF/DEF Rating, ranked by role, sorted by AVG Score","subtitle":"vs. Florida Memorial (Flo Mo) — Nov 21, 2026 • Ave Maria, FL • Final: Ave Maria 50, Florida Memorial 56 (OT)","headers":["#","Player","MIN","AVG Score","Rating","OFF Score","OFF Rating","DEF Score","DEF Rating"],"sections":[{"role":"Lead Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"41","c":""},{"v":"56.9","c":"improve"},{"v":"Improve","c":"improve"},{"v":"62.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"51.1","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"22","c":""},{"v":"42.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"40.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"45.4","c":"improve"},{"v":"Improve","c":"improve"}]]},{"role":"Combo / Wing Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"33","c":""},{"v":"41.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"49.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"33.0","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"35","c":""},{"v":"33.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"36.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"29.8","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"10","c":""},{"v":"32.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"44.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"40","c":""},{"v":"71.3","c":"good"},{"v":"Good","c":"good"},{"v":"70.9","c":"good"},{"v":"Good","c":"good"},{"v":"71.7","c":"good"},{"v":"Good","c":"good"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"22","c":""},{"v":"46.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"45.9","c":"improve"},{"v":"Improve","c":"improve"},{"v":"46.4","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"23","c":""},{"v":"21.4","c":"bad"},{"v":"Bad","c":"bad"},{"v":"24.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"18.2","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[]}]},"offense":{"title":"vs. Flo Mo — Nov 21, 2026  |  Ranked by role, sorted by OFF Score","subtitle":"vs. Florida Memorial (Flo Mo) — Nov 21, 2026 • Ave Maria, FL • Final: Ave Maria 50, Florida Memorial 56 (OT)","headers":["#","Player","MIN","OFF Score","Rating","eFG%","TOV%","OREB/30","FT Rate %"],"sections":[{"role":"Lead Guard","targets":"Good: eFG% ≥ 47%  •  TOV% ≤ 16%  •  OREB/30 ≥ 1.4  •  FT Rate % ≥ 26% · Improve: eFG% 42%–46%  •  TOV% 17%–20%  •  OREB/30 0.8–1.3  •  FT Rate % 17%–25%","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"41","c":""},{"v":"62.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"55.56%","c":"good"},{"v":"8.83%","c":"good"},{"v":"0.00","c":"bad"},{"v":"11.11%","c":"bad"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"22","c":""},{"v":"40.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"12.50%","c":"bad"},{"v":"25.25%","c":"bad"},{"v":"2.73","c":"good"},{"v":"12.50%","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: eFG% ≥ 48%  •  TOV% ≤ 15%  •  OREB/30 ≥ 1.7  •  FT Rate % ≥ 28% · Improve: eFG% 43%–47%  •  TOV% 16%–19%  •  OREB/30 1.0–1.6  •  FT Rate % 19%–27%","rows":[[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"33","c":""},{"v":"49.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"29.17%","c":"bad"},{"v":"7.44%","c":"good"},{"v":"0.91","c":"bad"},{"v":"8.33%","c":"bad"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"10","c":""},{"v":"44.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"3.00","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"35","c":""},{"v":"36.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"31.25%","c":"bad"},{"v":"11.11%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: eFG% ≥ 49%  •  TOV% ≤ 14%  •  OREB/30 ≥ 2.4  •  FT Rate % ≥ 30% · Improve: eFG% 44%–48%  •  TOV% 15%–18%  •  OREB/30 1.5–2.3  •  FT Rate % 20%–29%","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"40","c":""},{"v":"70.9","c":"good"},{"v":"Good","c":"good"},{"v":"46.43%","c":"improve"},{"v":"18.21%","c":"bad"},{"v":"4.50","c":"good"},{"v":"35.71%","c":"good"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"22","c":""},{"v":"45.9","c":"improve"},{"v":"Improve","c":"improve"},{"v":"30.00%","c":"bad"},{"v":"16.67%","c":"improve"},{"v":"2.73","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"23","c":""},{"v":"24.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"20.00%","c":"bad"},{"v":"16.67%","c":"improve"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: eFG% ≥ 51%  •  TOV% ≤ 13%  •  OREB/30 ≥ 3.0  •  FT Rate % ≥ 32% · Improve: eFG% 46%–50%  •  TOV% 14%–17%  •  OREB/30 1.9–2.9  •  FT Rate % 22%–31%","rows":[]}]},"defense":{"title":"vs. Flo Mo — Nov 21, 2026  |  Ranked by role, sorted by DEF Score","subtitle":"vs. Florida Memorial (Flo Mo) — Nov 21, 2026 • Ave Maria, FL • Final: Ave Maria 50, Florida Memorial 56 (OT)","headers":["#","Player","MIN","DEF Score","DEF Rating","DREB/30 (40%)","STL/30 (25%)","PF/30 (20%)","BLK/30 (15%)"],"sections":[{"role":"Lead Guard","targets":"Good: DREB/30 ≥ 3.4  •  STL/30 ≥ 2.0  •  PF/30 ≤ 2.0  •  BLK/30 ≥ 0.3 · Improve: DREB/30 2.5–3.3  •  STL/30 1.4–1.9  •  PF/30 2.1–2.8  •  BLK/30 0.1–0.2","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"41","c":""},{"v":"51.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"2.93","c":"improve"},{"v":"0.73","c":"bad"},{"v":"0.73","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"22","c":""},{"v":"45.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"8.18","c":"good"},{"v":"0.00","c":"bad"},{"v":"4.09","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: DREB/30 ≥ 3.8  •  STL/30 ≥ 1.8  •  PF/30 ≤ 2.1  •  BLK/30 ≥ 0.4 · Improve: DREB/30 2.8–3.7  •  STL/30 1.3–1.7  •  PF/30 2.2–2.9  •  BLK/30 0.2–0.3","rows":[[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"33","c":""},{"v":"33.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.82","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"35","c":""},{"v":"29.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.71","c":"bad"},{"v":"0.00","c":"bad"},{"v":"1.71","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"10","c":""},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: DREB/30 ≥ 4.5  •  STL/30 ≥ 1.5  •  PF/30 ≤ 2.2  •  BLK/30 ≥ 0.7 · Improve: DREB/30 3.4–4.4  •  STL/30 1.1–1.4  •  PF/30 2.3–3.0  •  BLK/30 0.3–0.6","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"40","c":""},{"v":"71.7","c":"good"},{"v":"Good","c":"good"},{"v":"4.50","c":"good"},{"v":"2.25","c":"good"},{"v":"2.25","c":"improve"},{"v":"0.00","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"22","c":""},{"v":"46.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"6.82","c":"good"},{"v":"0.00","c":"bad"},{"v":"4.09","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"23","c":""},{"v":"18.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"1.30","c":"good"},{"v":"0.00","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: DREB/30 ≥ 5.3  •  STL/30 ≥ 1.0  •  PF/30 ≤ 2.5  •  BLK/30 ≥ 1.1 · Improve: DREB/30 4.0–5.2  •  STL/30 0.7–0.9  •  PF/30 2.6–3.4  •  BLK/30 0.6–1.0","rows":[]}]}}},{"label":"vs. FGCU — Nov 11, 2026","views":{"combined":{"title":"vs. FGCU — Nov 11, 2026  |  Combined OFF/DEF Rating, ranked by role, sorted by AVG Score","subtitle":"vs. FGCU — Nov 11, 2026 • Alico Arena • Fort Myers, FL • Final: Ave Maria 31, FGCU 99","headers":["#","Player","MIN","AVG Score","Rating","OFF Score","OFF Rating","DEF Score","DEF Rating"],"sections":[{"role":"Lead Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"17","c":""},{"v":"55.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"35.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"76.6","c":"good"},{"v":"Good","c":"good"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"15","c":""},{"v":"21.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"17.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.7","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"15","c":""},{"v":"69.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"52.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"85.8","c":"good"},{"v":"Good","c":"good"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"11","c":""},{"v":"11.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.1","c":"bad"},{"v":"Bad","c":"bad"},{"v":"20.7","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"15","c":""},{"v":"10.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"21.2","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"16","c":""},{"v":"48.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"27.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"68.8","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"19","c":""},{"v":"46.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"36.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"56.8","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"17","c":""},{"v":"41.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"52.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"29.6","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"20","c":""},{"v":"38.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"50.6","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"15","c":""},{"v":"37.4","c":"bad"},{"v":"Bad","c":"bad"},{"v":"56.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"18.4","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"13","c":""},{"v":"29.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"33.6","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"12","c":""},{"v":"12.1","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"24.2","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"15","c":""},{"v":"55.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"44.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"67.4","c":"improve"},{"v":"Improve","c":"improve"}]]}]},"offense":{"title":"vs. FGCU — Nov 11, 2026  |  Ranked by role, sorted by OFF Score","subtitle":"vs. FGCU — Nov 11, 2026 • Alico Arena • Fort Myers, FL • Final: Ave Maria 31, FGCU 99","headers":["#","Player","MIN","OFF Score","Rating","eFG%","TOV%","OREB/30","FT Rate %"],"sections":[{"role":"Lead Guard","targets":"Good: eFG% ≥ 47%  •  TOV% ≤ 16%  •  OREB/30 ≥ 1.4  •  FT Rate % ≥ 26% · Improve: eFG% 42%–46%  •  TOV% 17%–20%  •  OREB/30 0.8–1.3  •  FT Rate % 17%–25%","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"17","c":""},{"v":"35.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"56.31%","c":"bad"},{"v":"3.53","c":"good"},{"v":"66.67%","c":"good"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"15","c":""},{"v":"17.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"66.67%","c":"bad"},{"v":"2.00","c":"good"},{"v":"0.00%","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: eFG% ≥ 48%  •  TOV% ≤ 15%  •  OREB/30 ≥ 1.7  •  FT Rate % ≥ 28% · Improve: eFG% 43%–47%  •  TOV% 16%–19%  •  OREB/30 1.0–1.6  •  FT Rate % 19%–27%","rows":[[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"15","c":""},{"v":"52.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"50.00%","c":"good"},{"v":"30.12%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"50.00%","c":"good"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"11","c":""},{"v":"3.1","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"33.33%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"15","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"75.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: eFG% ≥ 49%  •  TOV% ≤ 14%  •  OREB/30 ≥ 2.4  •  FT Rate % ≥ 30% · Improve: eFG% 44%–48%  •  TOV% 15%–18%  •  OREB/30 1.5–2.3  •  FT Rate % 20%–29%","rows":[[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"15","c":""},{"v":"56.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"37.50%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"50.00%","c":"good"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"17","c":""},{"v":"52.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"60.00%","c":"good"},{"v":"28.57%","c":"bad"},{"v":"1.76","c":"improve"},{"v":"0.00%","c":"bad"}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"19","c":""},{"v":"36.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"23.08%","c":"bad"},{"v":"17.77%","c":"improve"},{"v":"1.58","c":"improve"},{"v":"7.69%","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"16","c":""},{"v":"27.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"12.69%","c":"good"},{"v":"0.00","c":"bad"},{"v":"16.67%","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"20","c":""},{"v":"25.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"31.25%","c":"bad"},{"v":"20.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"13","c":""},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"12","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"66.67%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: eFG% ≥ 51%  •  TOV% ≤ 13%  •  OREB/30 ≥ 3.0  •  FT Rate % ≥ 32% · Improve: eFG% 46%–50%  •  TOV% 14%–17%  •  OREB/30 1.9–2.9  •  FT Rate % 22%–31%","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"15","c":""},{"v":"44.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"20.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"2.00","c":"improve"},{"v":"0.00%","c":"bad"}]]}]},"defense":{"title":"vs. FGCU — Nov 11, 2026  |  Ranked by role, sorted by DEF Score","subtitle":"vs. FGCU — Nov 11, 2026 • Alico Arena • Fort Myers, FL • Final: Ave Maria 31, FGCU 99","headers":["#","Player","MIN","DEF Score","DEF Rating","DREB/30 (40%)","STL/30 (25%)","PF/30 (20%)","BLK/30 (15%)"],"sections":[{"role":"Lead Guard","targets":"Good: DREB/30 ≥ 3.4  •  STL/30 ≥ 2.0  •  PF/30 ≤ 2.0  •  BLK/30 ≥ 0.3 · Improve: DREB/30 2.5–3.3  •  STL/30 1.4–1.9  •  PF/30 2.1–2.8  •  BLK/30 0.1–0.2","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"17","c":""},{"v":"76.6","c":"good"},{"v":"Good","c":"good"},{"v":"5.29","c":"good"},{"v":"1.76","c":"improve"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"15","c":""},{"v":"25.7","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"2.00","c":"good"},{"v":"4.00","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: DREB/30 ≥ 3.8  •  STL/30 ≥ 1.8  •  PF/30 ≤ 2.1  •  BLK/30 ≥ 0.4 · Improve: DREB/30 2.8–3.7  •  STL/30 1.3–1.7  •  PF/30 2.2–2.9  •  BLK/30 0.2–0.3","rows":[[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"15","c":""},{"v":"85.8","c":"good"},{"v":"Good","c":"good"},{"v":"4.00","c":"good"},{"v":"2.00","c":"good"},{"v":"2.00","c":"good"},{"v":"2.00","c":"good"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"15","c":""},{"v":"21.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"4.00","c":"bad"},{"v":"2.00","c":"good"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"11","c":""},{"v":"20.7","c":"bad"},{"v":"Bad","c":"bad"},{"v":"2.73","c":"bad"},{"v":"0.00","c":"bad"},{"v":"5.45","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: DREB/30 ≥ 4.5  •  STL/30 ≥ 1.5  •  PF/30 ≤ 2.2  •  BLK/30 ≥ 0.7 · Improve: DREB/30 3.4–4.4  •  STL/30 1.1–1.4  •  PF/30 2.3–3.0  •  BLK/30 0.3–0.6","rows":[[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"16","c":""},{"v":"68.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"3.75","c":"improve"},{"v":"3.75","c":"good"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"19","c":""},{"v":"56.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"3.16","c":"bad"},{"v":"1.58","c":"good"},{"v":"1.58","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"20","c":""},{"v":"50.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"3.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"1.50","c":"good"},{"v":"3.00","c":"good"}],[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"13","c":""},{"v":"33.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"2.31","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"17","c":""},{"v":"29.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.53","c":"improve"},{"v":"0.00","c":"bad"},{"v":"3.53","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"12","c":""},{"v":"24.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"2.50","c":"good"},{"v":"7.50","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"15","c":""},{"v":"18.4","c":"bad"},{"v":"Bad","c":"bad"},{"v":"2.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"4.00","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: DREB/30 ≥ 5.3  •  STL/30 ≥ 1.0  •  PF/30 ≤ 2.5  •  BLK/30 ≥ 1.1 · Improve: DREB/30 4.0–5.2  •  STL/30 0.7–0.9  •  PF/30 2.6–3.4  •  BLK/30 0.6–1.0","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"15","c":""},{"v":"67.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"4.00","c":"improve"},{"v":"2.00","c":"good"},{"v":"4.00","c":"bad"},{"v":"2.00","c":"good"}]]}]}}},{"label":"vs. Tampa — Nov 9, 2026","views":{"combined":{"title":"vs. Tampa — Nov 9, 2026  |  Combined OFF/DEF Rating, ranked by role, sorted by AVG Score","subtitle":"vs. Tampa — Nov 9, 2026 • Bob Martinez Athletics Center • Tampa, FL • Final: Ave Maria 38, Tampa 54","headers":["#","Player","MIN","AVG Score","Rating","OFF Score","OFF Rating","DEF Score","DEF Rating"],"sections":[{"role":"Lead Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"34","c":""},{"v":"69.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"84.1","c":"good"},{"v":"Good","c":"good"},{"v":"54.8","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"11","c":""},{"v":"13.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"4.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"23.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"11","c":""},{"v":"53.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"76.4","c":"good"},{"v":"Good","c":"good"},{"v":"31.0","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"22","c":""},{"v":"26.4","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"27.8","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"5","c":""},{"v":"22.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"34","c":""},{"v":"66.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"50.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"82.4","c":"good"},{"v":"Good","c":"good"}],[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"15","c":""},{"v":"51.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"85.2","c":"good"},{"v":"Good","c":"good"},{"v":"18.4","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"21","c":""},{"v":"43.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"33.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"53.5","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"22","c":""},{"v":"25.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.5","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"8","c":""},{"v":"21.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"43.8","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"16","c":""},{"v":"16.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"32.6","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"2","c":""},{"v":"42.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"65.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"}]]}]},"offense":{"title":"vs. Tampa — Nov 9, 2026  |  Ranked by role, sorted by OFF Score","subtitle":"vs. Tampa — Nov 9, 2026 • Bob Martinez Athletics Center • Tampa, FL • Final: Ave Maria 38, Tampa 54","headers":["#","Player","MIN","OFF Score","Rating","eFG%","TOV%","OREB/30","FT Rate %"],"sections":[{"role":"Lead Guard","targets":"Good: eFG% ≥ 47%  •  TOV% ≤ 16%  •  OREB/30 ≥ 1.4  •  FT Rate % ≥ 26% · Improve: eFG% 42%–46%  •  TOV% 17%–20%  •  OREB/30 0.8–1.3  •  FT Rate % 17%–25%","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"34","c":""},{"v":"84.1","c":"good"},{"v":"Good","c":"good"},{"v":"64.29%","c":"good"},{"v":"18.59%","c":"improve"},{"v":"1.76","c":"good"},{"v":"42.86%","c":"good"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"11","c":""},{"v":"4.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"33.33%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: eFG% ≥ 48%  •  TOV% ≤ 15%  •  OREB/30 ≥ 1.7  •  FT Rate % ≥ 28% · Improve: eFG% 43%–47%  •  TOV% 16%–19%  •  OREB/30 1.0–1.6  •  FT Rate % 19%–27%","rows":[[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"11","c":""},{"v":"76.4","c":"good"},{"v":"Good","c":"good"},{"v":"50.00%","c":"good"},{"v":"0.00%","c":"good"},{"v":"2.73","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"22","c":""},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"5","c":""},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: eFG% ≥ 49%  •  TOV% ≤ 14%  •  OREB/30 ≥ 2.4  •  FT Rate % ≥ 30% · Improve: eFG% 44%–48%  •  TOV% 15%–18%  •  OREB/30 1.5–2.3  •  FT Rate % 20%–29%","rows":[[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"15","c":""},{"v":"85.2","c":"good"},{"v":"Good","c":"good"},{"v":"–","c":""},{"v":"0.00%","c":"good"},{"v":"2.00","c":"improve"},{"v":"–","c":""}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"34","c":""},{"v":"50.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"37.50%","c":"bad"},{"v":"12.34%","c":"good"},{"v":"1.76","c":"improve"},{"v":"0.00%","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"21","c":""},{"v":"33.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.00%","c":"bad"},{"v":"15.53%","c":"improve"},{"v":"0.00","c":"bad"},{"v":"10.00%","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"22","c":""},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"8","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"50.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"16","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"–","c":""},{"v":"100.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"–","c":""}]]},{"role":"Post / Stretch 4","targets":"Good: eFG% ≥ 51%  •  TOV% ≤ 13%  •  OREB/30 ≥ 3.0  •  FT Rate % ≥ 32% · Improve: eFG% 46%–50%  •  TOV% 14%–17%  •  OREB/30 1.9–2.9  •  FT Rate % 22%–31%","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"2","c":""},{"v":"65.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"100.00%","c":"good"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]}]},"defense":{"title":"vs. Tampa — Nov 9, 2026  |  Ranked by role, sorted by DEF Score","subtitle":"vs. Tampa — Nov 9, 2026 • Bob Martinez Athletics Center • Tampa, FL • Final: Ave Maria 38, Tampa 54","headers":["#","Player","MIN","DEF Score","DEF Rating","DREB/30 (40%)","STL/30 (25%)","PF/30 (20%)","BLK/30 (15%)"],"sections":[{"role":"Lead Guard","targets":"Good: DREB/30 ≥ 3.4  •  STL/30 ≥ 2.0  •  PF/30 ≤ 2.0  •  BLK/30 ≥ 0.3 · Improve: DREB/30 2.5–3.3  •  STL/30 1.4–1.9  •  PF/30 2.1–2.8  •  BLK/30 0.1–0.2","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"34","c":""},{"v":"54.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"5.29","c":"good"},{"v":"0.88","c":"bad"},{"v":"3.53","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"11","c":""},{"v":"23.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"2.73","c":"good"},{"v":"10.91","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: DREB/30 ≥ 3.8  •  STL/30 ≥ 1.8  •  PF/30 ≤ 2.1  •  BLK/30 ≥ 0.4 · Improve: DREB/30 2.8–3.7  •  STL/30 1.3–1.7  •  PF/30 2.2–2.9  •  BLK/30 0.2–0.3","rows":[[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"11","c":""},{"v":"31.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"2.73","c":"bad"},{"v":"0.00","c":"bad"},{"v":"2.73","c":"improve"},{"v":"0.00","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"22","c":""},{"v":"27.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.36","c":"bad"},{"v":"0.00","c":"bad"},{"v":"1.36","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"5","c":""},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: DREB/30 ≥ 4.5  •  STL/30 ≥ 1.5  •  PF/30 ≤ 2.2  •  BLK/30 ≥ 0.7 · Improve: DREB/30 3.4–4.4  •  STL/30 1.1–1.4  •  PF/30 2.3–3.0  •  BLK/30 0.3–0.6","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"34","c":""},{"v":"82.4","c":"good"},{"v":"Good","c":"good"},{"v":"7.94","c":"good"},{"v":"2.65","c":"good"},{"v":"1.76","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"21","c":""},{"v":"53.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"2.86","c":"bad"},{"v":"1.43","c":"improve"},{"v":"1.43","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"8","c":""},{"v":"43.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.75","c":"improve"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"16","c":""},{"v":"32.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.88","c":"bad"},{"v":"1.88","c":"good"},{"v":"7.50","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"22","c":""},{"v":"25.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.36","c":"bad"},{"v":"1.36","c":"improve"},{"v":"6.82","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"15","c":""},{"v":"18.4","c":"bad"},{"v":"Bad","c":"bad"},{"v":"2.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"4.00","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: DREB/30 ≥ 5.3  •  STL/30 ≥ 1.0  •  PF/30 ≤ 2.5  •  BLK/30 ≥ 1.1 · Improve: DREB/30 4.0–5.2  •  STL/30 0.7–0.9  •  PF/30 2.6–3.4  •  BLK/30 0.6–1.0","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"2","c":""},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}]]}]}}},{"label":"vs. FNU — Nov 7, 2026","views":{"combined":{"title":"vs. FNU — Nov 7, 2026  |  Combined OFF/DEF Rating, ranked by role, sorted by AVG Score","subtitle":"vs. Florida National (FNU) — Nov 7, 2026 • Bucky Dent Park • Hialeah, FL • Final: Ave Maria 50, Florida National 55","headers":["#","Player","MIN","AVG Score","Rating","OFF Score","OFF Rating","DEF Score","DEF Rating"],"sections":[{"role":"Lead Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"31","c":""},{"v":"59.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"59.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"59.6","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"29","c":""},{"v":"45.9","c":"improve"},{"v":"Improve","c":"improve"},{"v":"46.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"45.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"27","c":""},{"v":"53.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"53.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"53.0","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"16","c":""},{"v":"48.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"45.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"51.4","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"18","c":""},{"v":"44.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"34.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"54.4","c":"improve"},{"v":"Improve","c":"improve"}]]},{"role":"Scoring Forward","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"17","c":""},{"v":"52.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"62.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"42.4","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"32","c":""},{"v":"51.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"50.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"53.2","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"13","c":""},{"v":"48.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"60.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"36.9","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"5","c":""},{"v":"10.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"12","c":""},{"v":"9.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"18.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[]}]},"offense":{"title":"vs. FNU — Nov 7, 2026  |  Ranked by role, sorted by OFF Score","subtitle":"vs. Florida National (FNU) — Nov 7, 2026 • Bucky Dent Park • Hialeah, FL • Final: Ave Maria 50, Florida National 55","headers":["#","Player","MIN","OFF Score","Rating","eFG%","TOV%","OREB/30","FT Rate %"],"sections":[{"role":"Lead Guard","targets":"Good: eFG% ≥ 47%  •  TOV% ≤ 16%  •  OREB/30 ≥ 1.4  •  FT Rate % ≥ 26% · Improve: eFG% 42%–46%  •  TOV% 17%–20%  •  OREB/30 0.8–1.3  •  FT Rate % 17%–25%","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"31","c":""},{"v":"59.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"31.25%","c":"bad"},{"v":"18.38%","c":"improve"},{"v":"1.94","c":"good"},{"v":"25.00%","c":"improve"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"29","c":""},{"v":"46.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"12.50%","c":"bad"},{"v":"8.59%","c":"good"},{"v":"1.03","c":"improve"},{"v":"12.50%","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: eFG% ≥ 48%  •  TOV% ≤ 15%  •  OREB/30 ≥ 1.7  •  FT Rate % ≥ 28% · Improve: eFG% 43%–47%  •  TOV% 16%–19%  •  OREB/30 1.0–1.6  •  FT Rate % 19%–27%","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"27","c":""},{"v":"53.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"60.00%","c":"good"},{"v":"28.57%","c":"bad"},{"v":"1.11","c":"improve"},{"v":"0.00%","c":"bad"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"16","c":""},{"v":"45.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"0.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"3.75","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"18","c":""},{"v":"34.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"–","c":""},{"v":"100.00%","c":"bad"},{"v":"1.67","c":"improve"},{"v":"–","c":""}]]},{"role":"Scoring Forward","targets":"Good: eFG% ≥ 49%  •  TOV% ≤ 14%  •  OREB/30 ≥ 2.4  •  FT Rate % ≥ 30% · Improve: eFG% 44%–48%  •  TOV% 15%–18%  •  OREB/30 1.5–2.3  •  FT Rate % 20%–29%","rows":[[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"17","c":""},{"v":"62.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"14.29%","c":"bad"},{"v":"10.25%","c":"good"},{"v":"5.29","c":"good"},{"v":"42.86%","c":"good"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"13","c":""},{"v":"60.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"100.00%","c":"good"},{"v":"40.00%","c":"bad"},{"v":"6.92","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"32","c":""},{"v":"50.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"34.78%","c":"bad"},{"v":"9.73%","c":"good"},{"v":"0.00","c":"bad"},{"v":"30.43%","c":"good"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"12","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"66.67%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"5","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"–","c":""},{"v":"100.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"–","c":""}]]},{"role":"Post / Stretch 4","targets":"Good: eFG% ≥ 51%  •  TOV% ≤ 13%  •  OREB/30 ≥ 3.0  •  FT Rate % ≥ 32% · Improve: eFG% 46%–50%  •  TOV% 14%–17%  •  OREB/30 1.9–2.9  •  FT Rate % 22%–31%","rows":[]}]},"defense":{"title":"vs. FNU — Nov 7, 2026  |  Ranked by role, sorted by DEF Score","subtitle":"vs. Florida National (FNU) — Nov 7, 2026 • Bucky Dent Park • Hialeah, FL • Final: Ave Maria 50, Florida National 55","headers":["#","Player","MIN","DEF Score","DEF Rating","DREB/30 (40%)","STL/30 (25%)","PF/30 (20%)","BLK/30 (15%)"],"sections":[{"role":"Lead Guard","targets":"Good: DREB/30 ≥ 3.4  •  STL/30 ≥ 2.0  •  PF/30 ≤ 2.0  •  BLK/30 ≥ 0.3 · Improve: DREB/30 2.5–3.3  •  STL/30 1.4–1.9  •  PF/30 2.1–2.8  •  BLK/30 0.1–0.2","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"31","c":""},{"v":"59.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"3.87","c":"good"},{"v":"0.97","c":"bad"},{"v":"1.94","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"29","c":""},{"v":"45.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.03","c":"bad"},{"v":"2.07","c":"good"},{"v":"2.07","c":"improve"},{"v":"0.00","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: DREB/30 ≥ 3.8  •  STL/30 ≥ 1.8  •  PF/30 ≤ 2.1  •  BLK/30 ≥ 0.4 · Improve: DREB/30 2.8–3.7  •  STL/30 1.3–1.7  •  PF/30 2.2–2.9  •  BLK/30 0.2–0.3","rows":[[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"18","c":""},{"v":"54.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"5.00","c":"good"},{"v":"0.00","c":"bad"},{"v":"1.67","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"27","c":""},{"v":"53.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"4.44","c":"good"},{"v":"0.00","c":"bad"},{"v":"1.11","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"16","c":""},{"v":"51.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"3.75","c":"improve"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: DREB/30 ≥ 4.5  •  STL/30 ≥ 1.5  •  PF/30 ≤ 2.2  •  BLK/30 ≥ 0.7 · Improve: DREB/30 3.4–4.4  •  STL/30 1.1–1.4  •  PF/30 2.3–3.0  •  BLK/30 0.3–0.6","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"32","c":""},{"v":"53.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"3.75","c":"improve"},{"v":"0.94","c":"bad"},{"v":"0.94","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"17","c":""},{"v":"42.4","c":"bad"},{"v":"Bad","c":"bad"},{"v":"8.82","c":"good"},{"v":"0.00","c":"bad"},{"v":"5.29","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"13","c":""},{"v":"36.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"2.31","c":"bad"},{"v":"2.31","c":"good"},{"v":"6.92","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"5","c":""},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"12","c":""},{"v":"18.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"2.50","c":"bad"},{"v":"0.00","c":"bad"},{"v":"5.00","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: DREB/30 ≥ 5.3  •  STL/30 ≥ 1.0  •  PF/30 ≤ 2.5  •  BLK/30 ≥ 1.1 · Improve: DREB/30 4.0–5.2  •  STL/30 0.7–0.9  •  PF/30 2.6–3.4  •  BLK/30 0.6–1.0","rows":[]}]}}},{"label":"vs. FLL — Nov 2, 2026","views":{"combined":{"title":"vs. FLL — Nov 2, 2026  |  Combined OFF/DEF Rating, ranked by role, sorted by AVG Score","subtitle":"vs. Fort Lauderdale (FLL) — Nov 2, 2026 • North Miami, FL • Final: Ave Maria 85, Fort Lauderdale 43","headers":["#","Player","MIN","AVG Score","Rating","OFF Score","OFF Rating","DEF Score","DEF Rating"],"sections":[{"role":"Lead Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"28","c":""},{"v":"64.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"79.4","c":"good"},{"v":"Good","c":"good"},{"v":"49.3","c":"improve"},{"v":"Improve","c":"improve"}]]},{"role":"Combo / Wing Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"13","c":""},{"v":"77.4","c":"good"},{"v":"Good","c":"good"},{"v":"82.4","c":"good"},{"v":"Good","c":"good"},{"v":"72.4","c":"good"},{"v":"Good","c":"good"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"12","c":""},{"v":"76.5","c":"good"},{"v":"Good","c":"good"},{"v":"92.3","c":"good"},{"v":"Good","c":"good"},{"v":"60.8","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"9","c":""},{"v":"60.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"60.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"59.9","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"6","c":""},{"v":"42.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"65.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"28","c":""},{"v":"81.8","c":"good"},{"v":"Good","c":"good"},{"v":"91.8","c":"good"},{"v":"Good","c":"good"},{"v":"71.7","c":"good"},{"v":"Good","c":"good"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"18","c":""},{"v":"61.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"63.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"58.7","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"25","c":""},{"v":"50.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"49.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"51.6","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"10","c":""},{"v":"45.9","c":"improve"},{"v":"Improve","c":"improve"},{"v":"56.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"35.0","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"26","c":""},{"v":"29.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"18.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"40.7","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"14","c":""},{"v":"28.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"45.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"12.6","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"10","c":""},{"v":"28.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"19.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"37.6","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"1","c":""},{"v":"39.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"59.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"}]]}]},"offense":{"title":"vs. FLL — Nov 2, 2026  |  Ranked by role, sorted by OFF Score","subtitle":"vs. Fort Lauderdale (FLL) — Nov 2, 2026 • North Miami, FL • Final: Ave Maria 85, Fort Lauderdale 43","headers":["#","Player","MIN","OFF Score","Rating","eFG%","TOV%","OREB/30","FT Rate %"],"sections":[{"role":"Lead Guard","targets":"Good: eFG% ≥ 47%  •  TOV% ≤ 16%  •  OREB/30 ≥ 1.4  •  FT Rate % ≥ 26% · Improve: eFG% 42%–46%  •  TOV% 17%–20%  •  OREB/30 0.8–1.3  •  FT Rate % 17%–25%","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"28","c":""},{"v":"79.4","c":"good"},{"v":"Good","c":"good"},{"v":"62.50%","c":"good"},{"v":"11.11%","c":"good"},{"v":"3.21","c":"good"},{"v":"0.00%","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: eFG% ≥ 48%  •  TOV% ≤ 15%  •  OREB/30 ≥ 1.7  •  FT Rate % ≥ 28% · Improve: eFG% 43%–47%  •  TOV% 16%–19%  •  OREB/30 1.0–1.6  •  FT Rate % 19%–27%","rows":[[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"12","c":""},{"v":"92.3","c":"good"},{"v":"Good","c":"good"},{"v":"50.00%","c":"good"},{"v":"0.00%","c":"good"},{"v":"5.00","c":"good"},{"v":"50.00%","c":"good"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"13","c":""},{"v":"82.4","c":"good"},{"v":"Good","c":"good"},{"v":"72.22%","c":"good"},{"v":"0.00%","c":"good"},{"v":"2.31","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"6","c":""},{"v":"65.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"100.00%","c":"good"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"9","c":""},{"v":"60.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"60.00%","c":"good"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: eFG% ≥ 49%  •  TOV% ≤ 14%  •  OREB/30 ≥ 2.4  •  FT Rate % ≥ 30% · Improve: eFG% 44%–48%  •  TOV% 15%–18%  •  OREB/30 1.5–2.3  •  FT Rate % 20%–29%","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"28","c":""},{"v":"91.8","c":"good"},{"v":"Good","c":"good"},{"v":"61.90%","c":"good"},{"v":"10.73%","c":"good"},{"v":"10.71","c":"good"},{"v":"42.86%","c":"good"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"18","c":""},{"v":"63.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"70.00%","c":"good"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"10","c":""},{"v":"56.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"50.00%","c":"good"},{"v":"17.01%","c":"improve"},{"v":"0.00","c":"bad"},{"v":"25.00%","c":"improve"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"25","c":""},{"v":"49.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"11.11%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"3.60","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"14","c":""},{"v":"45.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"0.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"4.29","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"10","c":""},{"v":"19.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"33.33%","c":"bad"},{"v":"3.00","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"26","c":""},{"v":"18.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"20.00%","c":"bad"},{"v":"1.15","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: eFG% ≥ 51%  •  TOV% ≤ 13%  •  OREB/30 ≥ 3.0  •  FT Rate % ≥ 32% · Improve: eFG% 46%–50%  •  TOV% 14%–17%  •  OREB/30 1.9–2.9  •  FT Rate % 22%–31%","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"1","c":""},{"v":"59.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"33.33%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"30.00","c":"good"},{"v":"0.00%","c":"bad"}]]}]},"defense":{"title":"vs. FLL — Nov 2, 2026  |  Ranked by role, sorted by DEF Score","subtitle":"vs. Fort Lauderdale (FLL) — Nov 2, 2026 • North Miami, FL • Final: Ave Maria 85, Fort Lauderdale 43","headers":["#","Player","MIN","DEF Score","DEF Rating","DREB/30 (40%)","STL/30 (25%)","PF/30 (20%)","BLK/30 (15%)"],"sections":[{"role":"Lead Guard","targets":"Good: DREB/30 ≥ 3.4  •  STL/30 ≥ 2.0  •  PF/30 ≤ 2.0  •  BLK/30 ≥ 0.3 · Improve: DREB/30 2.5–3.3  •  STL/30 1.4–1.9  •  PF/30 2.1–2.8  •  BLK/30 0.1–0.2","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"28","c":""},{"v":"49.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"1.07","c":"bad"},{"v":"4.29","c":"good"},{"v":"2.14","c":"improve"},{"v":"0.00","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: DREB/30 ≥ 3.8  •  STL/30 ≥ 1.8  •  PF/30 ≤ 2.1  •  BLK/30 ≥ 0.4 · Improve: DREB/30 2.8–3.7  •  STL/30 1.3–1.7  •  PF/30 2.2–2.9  •  BLK/30 0.2–0.3","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"13","c":""},{"v":"72.4","c":"good"},{"v":"Good","c":"good"},{"v":"4.62","c":"good"},{"v":"2.31","c":"good"},{"v":"6.92","c":"bad"},{"v":"2.31","c":"good"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"12","c":""},{"v":"60.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"2.50","c":"bad"},{"v":"2.50","c":"good"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"9","c":""},{"v":"59.9","c":"improve"},{"v":"Improve","c":"improve"},{"v":"3.33","c":"improve"},{"v":"3.33","c":"good"},{"v":"3.33","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"6","c":""},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: DREB/30 ≥ 4.5  •  STL/30 ≥ 1.5  •  PF/30 ≤ 2.2  •  BLK/30 ≥ 0.7 · Improve: DREB/30 3.4–4.4  •  STL/30 1.1–1.4  •  PF/30 2.3–3.0  •  BLK/30 0.3–0.6","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"28","c":""},{"v":"71.7","c":"good"},{"v":"Good","c":"good"},{"v":"4.29","c":"improve"},{"v":"3.21","c":"good"},{"v":"2.14","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"18","c":""},{"v":"58.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"1.67","c":"bad"},{"v":"3.33","c":"good"},{"v":"3.33","c":"bad"},{"v":"1.67","c":"good"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"25","c":""},{"v":"51.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"4.80","c":"good"},{"v":"1.20","c":"improve"},{"v":"4.80","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"26","c":""},{"v":"40.7","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.46","c":"improve"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#22","c":""},{"v":"Claire Brugger","c":""},{"v":"10","c":""},{"v":"37.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"10","c":""},{"v":"35.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"6.00","c":"good"},{"v":"3.00","c":"improve"},{"v":"0.00","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"14","c":""},{"v":"12.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"2.14","c":"bad"},{"v":"0.00","c":"bad"},{"v":"10.71","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: DREB/30 ≥ 5.3  •  STL/30 ≥ 1.0  •  PF/30 ≤ 2.5  •  BLK/30 ≥ 1.1 · Improve: DREB/30 4.0–5.2  •  STL/30 0.7–0.9  •  PF/30 2.6–3.4  •  BLK/30 0.6–1.0","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"1","c":""},{"v":"20.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}]]}]}}},{"label":"vs. Xavier — Oct 27, 2026","views":{"combined":{"title":"vs. Xavier — Oct 27, 2026  |  Combined OFF/DEF Rating, ranked by role, sorted by AVG Score","subtitle":"vs. Xavier (LA) — Oct 24, 2026 • Texarkana Classic • Texarkana, TX • Final: Ave Maria 52, Xavier (LA) 61","headers":["#","Player","MIN","AVG Score","Rating","OFF Score","OFF Rating","DEF Score","DEF Rating"],"sections":[{"role":"Lead Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"31","c":""},{"v":"35.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"36.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"35.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"28","c":""},{"v":"67.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"62.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"72.0","c":"good"},{"v":"Good","c":"good"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"2","c":""},{"v":"57.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"55.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"60.0","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"21","c":""},{"v":"36.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"72.4","c":"good"},{"v":"Good","c":"good"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"21","c":""},{"v":"33.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"14.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"52.6","c":"improve"},{"v":"Improve","c":"improve"}]]},{"role":"Scoring Forward","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"38","c":""},{"v":"73.1","c":"good"},{"v":"Good","c":"good"},{"v":"63.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"82.9","c":"good"},{"v":"Good","c":"good"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"10","c":""},{"v":"56.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"94.7","c":"good"},{"v":"Good","c":"good"},{"v":"17.6","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"22","c":""},{"v":"52.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"47.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"57.9","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"17","c":""},{"v":"45.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"41.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"48.8","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"1","c":""},{"v":"27.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"55.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"9","c":""},{"v":"21.1","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"17.1","c":"bad"},{"v":"Bad","c":"bad"}]]}]},"offense":{"title":"vs. Xavier — Oct 27, 2026  |  Ranked by role, sorted by OFF Score","subtitle":"vs. Xavier (LA) — Oct 24, 2026 • Texarkana Classic • Texarkana, TX • Final: Ave Maria 52, Xavier (LA) 61","headers":["#","Player","MIN","OFF Score","Rating","eFG%","TOV%","OREB/30","FT Rate %"],"sections":[{"role":"Lead Guard","targets":"Good: eFG% ≥ 47%  •  TOV% ≤ 16%  •  OREB/30 ≥ 1.4  •  FT Rate % ≥ 26% · Improve: eFG% 42%–46%  •  TOV% 17%–20%  •  OREB/30 0.8–1.3  •  FT Rate % 17%–25%","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"31","c":""},{"v":"36.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"26.92%","c":"bad"},{"v":"41.88%","c":"bad"},{"v":"2.90","c":"good"},{"v":"7.69%","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: eFG% ≥ 48%  •  TOV% ≤ 15%  •  OREB/30 ≥ 1.7  •  FT Rate % ≥ 28% · Improve: eFG% 43%–47%  •  TOV% 16%–19%  •  OREB/30 1.0–1.6  •  FT Rate % 19%–27%","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"28","c":""},{"v":"62.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"75.00%","c":"good"},{"v":"20.00%","c":"bad"},{"v":"1.07","c":"improve"},{"v":"0.00%","c":"bad"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"2","c":""},{"v":"55.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"–","c":""},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"–","c":""}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"21","c":""},{"v":"14.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"16.67%","c":"bad"},{"v":"43.60%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"16.67%","c":"bad"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"21","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"66.67%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: eFG% ≥ 49%  •  TOV% ≤ 14%  •  OREB/30 ≥ 2.4  •  FT Rate % ≥ 30% · Improve: eFG% 44%–48%  •  TOV% 15%–18%  •  OREB/30 1.5–2.3  •  FT Rate % 20%–29%","rows":[[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"10","c":""},{"v":"94.7","c":"good"},{"v":"Good","c":"good"},{"v":"–","c":""},{"v":"0.00%","c":"good"},{"v":"3.00","c":"good"},{"v":"–","c":""}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"38","c":""},{"v":"63.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"43.75%","c":"bad"},{"v":"17.01%","c":"improve"},{"v":"2.37","c":"improve"},{"v":"37.50%","c":"good"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"1","c":""},{"v":"55.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"–","c":""},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"–","c":""}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"22","c":""},{"v":"47.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"75.00%","c":"good"},{"v":"25.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"17","c":""},{"v":"41.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"42.86%","c":"bad"},{"v":"11.85%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: eFG% ≥ 51%  •  TOV% ≤ 13%  •  OREB/30 ≥ 3.0  •  FT Rate % ≥ 32% · Improve: eFG% 46%–50%  •  TOV% 14%–17%  •  OREB/30 1.9–2.9  •  FT Rate % 22%–31%","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"9","c":""},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]}]},"defense":{"title":"vs. Xavier — Oct 27, 2026  |  Ranked by role, sorted by DEF Score","subtitle":"vs. Xavier (LA) — Oct 24, 2026 • Texarkana Classic • Texarkana, TX • Final: Ave Maria 52, Xavier (LA) 61","headers":["#","Player","MIN","DEF Score","DEF Rating","DREB/30 (40%)","STL/30 (25%)","PF/30 (20%)","BLK/30 (15%)"],"sections":[{"role":"Lead Guard","targets":"Good: DREB/30 ≥ 3.4  •  STL/30 ≥ 2.0  •  PF/30 ≤ 2.0  •  BLK/30 ≥ 0.3 · Improve: DREB/30 2.5–3.3  •  STL/30 1.4–1.9  •  PF/30 2.1–2.8  •  BLK/30 0.1–0.2","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"31","c":""},{"v":"35.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"2.90","c":"improve"},{"v":"0.00","c":"bad"},{"v":"2.90","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: DREB/30 ≥ 3.8  •  STL/30 ≥ 1.8  •  PF/30 ≤ 2.1  •  BLK/30 ≥ 0.4 · Improve: DREB/30 2.8–3.7  •  STL/30 1.3–1.7  •  PF/30 2.2–2.9  •  BLK/30 0.2–0.3","rows":[[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"21","c":""},{"v":"72.4","c":"good"},{"v":"Good","c":"good"},{"v":"7.14","c":"good"},{"v":"1.43","c":"improve"},{"v":"1.43","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"28","c":""},{"v":"72.0","c":"good"},{"v":"Good","c":"good"},{"v":"4.29","c":"good"},{"v":"2.14","c":"good"},{"v":"2.14","c":"improve"},{"v":"0.00","c":"bad"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"2","c":""},{"v":"60.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"15.00","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"21","c":""},{"v":"52.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"1.43","c":"bad"},{"v":"2.86","c":"good"},{"v":"1.43","c":"good"},{"v":"0.00","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: DREB/30 ≥ 4.5  •  STL/30 ≥ 1.5  •  PF/30 ≤ 2.2  •  BLK/30 ≥ 0.7 · Improve: DREB/30 3.4–4.4  •  STL/30 1.1–1.4  •  PF/30 2.3–3.0  •  BLK/30 0.3–0.6","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"38","c":""},{"v":"82.9","c":"good"},{"v":"Good","c":"good"},{"v":"6.32","c":"good"},{"v":"2.37","c":"good"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"22","c":""},{"v":"57.9","c":"improve"},{"v":"Improve","c":"improve"},{"v":"2.73","c":"bad"},{"v":"2.73","c":"good"},{"v":"5.45","c":"bad"},{"v":"2.73","c":"good"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"17","c":""},{"v":"48.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"3.53","c":"improve"},{"v":"3.53","c":"good"},{"v":"5.29","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"10","c":""},{"v":"17.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"6.00","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"1","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"30.00","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: DREB/30 ≥ 5.3  •  STL/30 ≥ 1.0  •  PF/30 ≤ 2.5  •  BLK/30 ≥ 1.1 · Improve: DREB/30 4.0–5.2  •  STL/30 0.7–0.9  •  PF/30 2.6–3.4  •  BLK/30 0.6–1.0","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"9","c":""},{"v":"17.1","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.33","c":"bad"},{"v":"0.00","c":"bad"},{"v":"6.67","c":"bad"},{"v":"0.00","c":"bad"}]]}]}}},{"label":"vs. LSUS — Oct 23, 2026","views":{"combined":{"title":"vs. LSUS — Oct 23, 2026  |  Combined OFF/DEF Rating, ranked by role, sorted by AVG Score","subtitle":"vs. LSU Shreveport — Oct 23, 2026 • Texarkana Classic • Texarkana, TX • Final: Ave Maria 54, LSU Shreveport 69","headers":["#","Player","MIN","AVG Score","Rating","OFF Score","OFF Rating","DEF Score","DEF Rating"],"sections":[{"role":"Lead Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"34","c":""},{"v":"56.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"53.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"59.5","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"16","c":""},{"v":"12.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"24.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"22","c":""},{"v":"47.8","c":"improve"},{"v":"Improve","c":"improve"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"95.5","c":"good"},{"v":"Good","c":"good"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"30","c":""},{"v":"41.8","c":"bad"},{"v":"Bad","c":"bad"},{"v":"42.4","c":"bad"},{"v":"Bad","c":"bad"},{"v":"41.3","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"18","c":""},{"v":"27.7","c":"bad"},{"v":"Bad","c":"bad"},{"v":"55.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"31","c":""},{"v":"65.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"75.1","c":"good"},{"v":"Good","c":"good"},{"v":"54.9","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"22","c":""},{"v":"63.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"54.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"73.1","c":"good"},{"v":"Good","c":"good"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"19","c":""},{"v":"39.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"40.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"37.7","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"8","c":""},{"v":"41.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"55.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"27.7","c":"bad"},{"v":"Bad","c":"bad"}]]}]},"offense":{"title":"vs. LSUS — Oct 23, 2026  |  Ranked by role, sorted by OFF Score","subtitle":"vs. LSU Shreveport — Oct 23, 2026 • Texarkana Classic • Texarkana, TX • Final: Ave Maria 54, LSU Shreveport 69","headers":["#","Player","MIN","OFF Score","Rating","eFG%","TOV%","OREB/30","FT Rate %"],"sections":[{"role":"Lead Guard","targets":"Good: eFG% ≥ 47%  •  TOV% ≤ 16%  •  OREB/30 ≥ 1.4  •  FT Rate % ≥ 26% · Improve: eFG% 42%–46%  •  TOV% 17%–20%  •  OREB/30 0.8–1.3  •  FT Rate % 17%–25%","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"34","c":""},{"v":"53.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"33.33%","c":"bad"},{"v":"11.42%","c":"good"},{"v":"0.00","c":"bad"},{"v":"50.00%","c":"good"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"16","c":""},{"v":"24.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.00%","c":"bad"},{"v":"38.07%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"25.00%","c":"improve"}]]},{"role":"Combo / Wing Guard","targets":"Good: eFG% ≥ 48%  •  TOV% ≤ 15%  •  OREB/30 ≥ 1.7  •  FT Rate % ≥ 28% · Improve: eFG% 43%–47%  •  TOV% 16%–19%  •  OREB/30 1.0–1.6  •  FT Rate % 19%–27%","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"18","c":""},{"v":"55.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"35.71%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"42.86%","c":"good"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"30","c":""},{"v":"42.4","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"15.67%","c":"improve"},{"v":"1.00","c":"improve"},{"v":"33.33%","c":"good"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"22","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"50.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: eFG% ≥ 49%  •  TOV% ≤ 14%  •  OREB/30 ≥ 2.4  •  FT Rate % ≥ 30% · Improve: eFG% 44%–48%  •  TOV% 15%–18%  •  OREB/30 1.5–2.3  •  FT Rate % 20%–29%","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"31","c":""},{"v":"75.1","c":"good"},{"v":"Good","c":"good"},{"v":"40.62%","c":"bad"},{"v":"12.58%","c":"good"},{"v":"5.81","c":"good"},{"v":"56.25%","c":"good"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"22","c":""},{"v":"54.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"50.00%","c":"good"},{"v":"11.11%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"19","c":""},{"v":"40.2","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.00%","c":"bad"},{"v":"20.49%","c":"bad"},{"v":"3.16","c":"good"},{"v":"0.00%","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: eFG% ≥ 51%  •  TOV% ≤ 13%  •  OREB/30 ≥ 3.0  •  FT Rate % ≥ 32% · Improve: eFG% 46%–50%  •  TOV% 14%–17%  •  OREB/30 1.9–2.9  •  FT Rate % 22%–31%","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"8","c":""},{"v":"55.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"–","c":""},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"–","c":""}]]}]},"defense":{"title":"vs. LSUS — Oct 23, 2026  |  Ranked by role, sorted by DEF Score","subtitle":"vs. LSU Shreveport — Oct 23, 2026 • Texarkana Classic • Texarkana, TX • Final: Ave Maria 54, LSU Shreveport 69","headers":["#","Player","MIN","DEF Score","DEF Rating","DREB/30 (40%)","STL/30 (25%)","PF/30 (20%)","BLK/30 (15%)"],"sections":[{"role":"Lead Guard","targets":"Good: DREB/30 ≥ 3.4  •  STL/30 ≥ 2.0  •  PF/30 ≤ 2.0  •  BLK/30 ≥ 0.3 · Improve: DREB/30 2.5–3.3  •  STL/30 1.4–1.9  •  PF/30 2.1–2.8  •  BLK/30 0.1–0.2","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"34","c":""},{"v":"59.5","c":"improve"},{"v":"Improve","c":"improve"},{"v":"3.53","c":"good"},{"v":"2.65","c":"good"},{"v":"4.41","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"16","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"9.38","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: DREB/30 ≥ 3.8  •  STL/30 ≥ 1.8  •  PF/30 ≤ 2.1  •  BLK/30 ≥ 0.4 · Improve: DREB/30 2.8–3.7  •  STL/30 1.3–1.7  •  PF/30 2.2–2.9  •  BLK/30 0.2–0.3","rows":[[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"22","c":""},{"v":"95.5","c":"good"},{"v":"Good","c":"good"},{"v":"5.45","c":"good"},{"v":"2.73","c":"good"},{"v":"1.36","c":"good"},{"v":"1.36","c":"good"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"30","c":""},{"v":"41.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"2.00","c":"bad"},{"v":"2.00","c":"good"},{"v":"4.00","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"18","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"6.67","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: DREB/30 ≥ 4.5  •  STL/30 ≥ 1.5  •  PF/30 ≤ 2.2  •  BLK/30 ≥ 0.7 · Improve: DREB/30 3.4–4.4  •  STL/30 1.1–1.4  •  PF/30 2.3–3.0  •  BLK/30 0.3–0.6","rows":[[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"22","c":""},{"v":"73.1","c":"good"},{"v":"Good","c":"good"},{"v":"4.09","c":"improve"},{"v":"2.73","c":"good"},{"v":"4.09","c":"bad"},{"v":"1.36","c":"good"}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"31","c":""},{"v":"54.9","c":"improve"},{"v":"Improve","c":"improve"},{"v":"7.74","c":"good"},{"v":"0.97","c":"bad"},{"v":"4.84","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"19","c":""},{"v":"37.7","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.16","c":"bad"},{"v":"0.00","c":"bad"},{"v":"4.74","c":"bad"},{"v":"1.58","c":"good"}]]},{"role":"Post / Stretch 4","targets":"Good: DREB/30 ≥ 5.3  •  STL/30 ≥ 1.0  •  PF/30 ≤ 2.5  •  BLK/30 ≥ 1.1 · Improve: DREB/30 4.0–5.2  •  STL/30 0.7–0.9  •  PF/30 2.6–3.4  •  BLK/30 0.6–1.0","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"8","c":""},{"v":"27.7","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.75","c":"bad"},{"v":"0.00","c":"bad"},{"v":"3.75","c":"bad"},{"v":"0.00","c":"bad"}]]}]}}},{"label":"vs. PBA — Oct 17, 2026","views":{"combined":{"title":"vs. PBA — Oct 17, 2026  |  Combined OFF/DEF Rating, ranked by role, sorted by AVG Score","subtitle":"vs. Palm Beach Atlantic — Oct 17, 2026 • Rubin Arena • West Palm Beach, FL • Final: Ave Maria 43, Palm Beach Atlantic 73","headers":["#","Player","MIN","AVG Score","Rating","OFF Score","OFF Rating","DEF Score","DEF Rating"],"sections":[{"role":"Lead Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"25.9","c":""},{"v":"49.4","c":"improve"},{"v":"Improve","c":"improve"},{"v":"40.7","c":"bad"},{"v":"Bad","c":"bad"},{"v":"58.1","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"26.1","c":""},{"v":"47.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"52.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"41.9","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"23.9","c":""},{"v":"39.1","c":"bad"},{"v":"Bad","c":"bad"},{"v":"44.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"34.3","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"21.7","c":""},{"v":"27.1","c":"bad"},{"v":"Bad","c":"bad"},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"29.3","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"4.9","c":""},{"v":"22.5","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"45.0","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"8.9","c":""},{"v":"13.4","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"26.9","c":"bad"},{"v":"Bad","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"4.9","c":""},{"v":"69.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"100.0","c":"good"},{"v":"Good","c":"good"},{"v":"38.3","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"31.1","c":""},{"v":"68.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"58.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"77.7","c":"good"},{"v":"Good","c":"good"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"10","c":""},{"v":"52.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"78.9","c":"good"},{"v":"Good","c":"good"},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"3.5","c":""},{"v":"50.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"55.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"45.0","c":"improve"},{"v":"Improve","c":"improve"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"25.7","c":""},{"v":"46.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"64.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"29.0","c":"bad"},{"v":"Bad","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"4.9","c":""},{"v":"31.6","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"63.3","c":"improve"},{"v":"Improve","c":"improve"}]]},{"role":"Post / Stretch 4","targets":"Good ≥ 70  •  Improve 45–69.9  •  Bad < 45","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"8.4","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"}]]}]},"offense":{"title":"vs. PBA — Oct 17, 2026  |  Ranked by role, sorted by OFF Score","subtitle":"vs. Palm Beach Atlantic — Oct 17, 2026 • Rubin Arena • West Palm Beach, FL • Final: Ave Maria 43, Palm Beach Atlantic 73","headers":["#","Player","MIN","OFF Score","Rating","eFG%","TOV%","OREB/30","FT Rate %"],"sections":[{"role":"Lead Guard","targets":"Good: eFG% ≥ 47%  •  TOV% ≤ 16%  •  OREB/30 ≥ 1.4  •  FT Rate % ≥ 26% · Improve: eFG% 42%–46%  •  TOV% 17%–20%  •  OREB/30 0.8–1.3  •  FT Rate % 17%–25%","rows":[[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"26.1","c":""},{"v":"52.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"41.67%","c":"bad"},{"v":"46.58%","c":"bad"},{"v":"4.59","c":"good"},{"v":"33.33%","c":"good"}],[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"25.9","c":""},{"v":"40.7","c":"bad"},{"v":"Bad","c":"bad"},{"v":"22.73%","c":"bad"},{"v":"13.55%","c":"good"},{"v":"0.00","c":"bad"},{"v":"18.18%","c":"improve"}]]},{"role":"Combo / Wing Guard","targets":"Good: eFG% ≥ 48%  •  TOV% ≤ 15%  •  OREB/30 ≥ 1.7  •  FT Rate % ≥ 28% · Improve: eFG% 43%–47%  •  TOV% 16%–19%  •  OREB/30 1.0–1.6  •  FT Rate % 19%–27%","rows":[[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"23.9","c":""},{"v":"44.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"21.43%","c":"bad"},{"v":"12.50%","c":"good"},{"v":"1.26","c":"improve"},{"v":"0.00%","c":"bad"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"21.7","c":""},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"4.9","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"50.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"8.9","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"66.67%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: eFG% ≥ 49%  •  TOV% ≤ 14%  •  OREB/30 ≥ 2.4  •  FT Rate % ≥ 30% · Improve: eFG% 44%–48%  •  TOV% 15%–18%  •  OREB/30 1.5–2.3  •  FT Rate % 20%–29%","rows":[[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"4.9","c":""},{"v":"100.0","c":"good"},{"v":"Good","c":"good"},{"v":"–","c":""},{"v":"0.00%","c":"good"},{"v":"6.09","c":"good"},{"v":"–","c":""}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"10","c":""},{"v":"78.9","c":"good"},{"v":"Good","c":"good"},{"v":"62.50%","c":"good"},{"v":"0.00%","c":"good"},{"v":"3.00","c":"good"},{"v":"0.00%","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"25.7","c":""},{"v":"64.2","c":"improve"},{"v":"Improve","c":"improve"},{"v":"19.23%","c":"bad"},{"v":"6.01%","c":"good"},{"v":"7.00","c":"good"},{"v":"30.77%","c":"good"}],[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"31.1","c":""},{"v":"58.7","c":"improve"},{"v":"Improve","c":"improve"},{"v":"27.27%","c":"bad"},{"v":"18.03%","c":"bad"},{"v":"4.83","c":"good"},{"v":"45.45%","c":"good"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"3.5","c":""},{"v":"55.6","c":"improve"},{"v":"Improve","c":"improve"},{"v":"–","c":""},{"v":"0.00%","c":"good"},{"v":"0.00","c":"bad"},{"v":"–","c":""}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"4.9","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"80.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]},{"role":"Post / Stretch 4","targets":"Good: eFG% ≥ 51%  •  TOV% ≤ 13%  •  OREB/30 ≥ 3.0  •  FT Rate % ≥ 32% · Improve: eFG% 46%–50%  •  TOV% 14%–17%  •  OREB/30 1.9–2.9  •  FT Rate % 22%–31%","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"8.4","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00%","c":"bad"},{"v":"50.00%","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00%","c":"bad"}]]}]},"defense":{"title":"vs. PBA — Oct 17, 2026  |  Ranked by role, sorted by DEF Score","subtitle":"vs. Palm Beach Atlantic — Oct 17, 2026 • Rubin Arena • West Palm Beach, FL • Final: Ave Maria 43, Palm Beach Atlantic 73","headers":["#","Player","MIN","DEF Score","DEF Rating","DREB/30 (40%)","STL/30 (25%)","PF/30 (20%)","BLK/30 (15%)"],"sections":[{"role":"Lead Guard","targets":"Good: DREB/30 ≥ 3.4  •  STL/30 ≥ 2.0  •  PF/30 ≤ 2.0  •  BLK/30 ≥ 0.3 · Improve: DREB/30 2.5–3.3  •  STL/30 1.4–1.9  •  PF/30 2.1–2.8  •  BLK/30 0.1–0.2","rows":[[{"v":"#24","c":""},{"v":"Danigzy Mantilla","c":""},{"v":"25.9","c":""},{"v":"58.1","c":"improve"},{"v":"Improve","c":"improve"},{"v":"2.32","c":"bad"},{"v":"2.32","c":"good"},{"v":"1.16","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#11","c":""},{"v":"Elena Snyder","c":""},{"v":"26.1","c":""},{"v":"41.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.15","c":"bad"},{"v":"6.89","c":"good"},{"v":"3.44","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Combo / Wing Guard","targets":"Good: DREB/30 ≥ 3.8  •  STL/30 ≥ 1.8  •  PF/30 ≤ 2.1  •  BLK/30 ≥ 0.4 · Improve: DREB/30 2.8–3.7  •  STL/30 1.3–1.7  •  PF/30 2.2–2.9  •  BLK/30 0.2–0.3","rows":[[{"v":"#1","c":""},{"v":"Juliette Nichols","c":""},{"v":"4.9","c":""},{"v":"45.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"0.00","c":"bad"},{"v":"6.09","c":"good"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#15","c":""},{"v":"Parker Straub","c":""},{"v":"23.9","c":""},{"v":"34.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.77","c":"improve"},{"v":"0.00","c":"bad"},{"v":"5.02","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#25","c":""},{"v":"Talia Pellegrini","c":""},{"v":"21.7","c":""},{"v":"29.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.38","c":"bad"},{"v":"1.38","c":"improve"},{"v":"4.14","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#5","c":""},{"v":"Juliette Sigurnjak","c":""},{"v":"8.9","c":""},{"v":"26.9","c":"bad"},{"v":"Bad","c":"bad"},{"v":"3.38","c":"improve"},{"v":"0.00","c":"bad"},{"v":"6.76","c":"bad"},{"v":"0.00","c":"bad"}]]},{"role":"Scoring Forward","targets":"Good: DREB/30 ≥ 4.5  •  STL/30 ≥ 1.5  •  PF/30 ≤ 2.2  •  BLK/30 ≥ 0.7 · Improve: DREB/30 3.4–4.4  •  STL/30 1.1–1.4  •  PF/30 2.3–3.0  •  BLK/30 0.3–0.6","rows":[[{"v":"#21","c":""},{"v":"Ashley Chilson","c":""},{"v":"31.1","c":""},{"v":"77.7","c":"good"},{"v":"Good","c":"good"},{"v":"5.79","c":"good"},{"v":"1.93","c":"good"},{"v":"0.97","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#14","c":""},{"v":"Francesca Santacroce","c":""},{"v":"4.9","c":""},{"v":"63.3","c":"improve"},{"v":"Improve","c":"improve"},{"v":"6.09","c":"good"},{"v":"6.09","c":"good"},{"v":"6.09","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#6","c":""},{"v":"Lacey Dauses","c":""},{"v":"3.5","c":""},{"v":"45.0","c":"improve"},{"v":"Improve","c":"improve"},{"v":"0.00","c":"bad"},{"v":"8.57","c":"good"},{"v":"0.00","c":"good"},{"v":"0.00","c":"bad"}],[{"v":"#2","c":""},{"v":"Madison Leo","c":""},{"v":"4.9","c":""},{"v":"38.3","c":"bad"},{"v":"Bad","c":"bad"},{"v":"6.09","c":"good"},{"v":"0.00","c":"bad"},{"v":"12.17","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#10","c":""},{"v":"Ava Zucco","c":""},{"v":"25.7","c":""},{"v":"29.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"1.17","c":"bad"},{"v":"1.17","c":"improve"},{"v":"3.50","c":"bad"},{"v":"0.00","c":"bad"}],[{"v":"#4","c":""},{"v":"Mylee Van De Wouw","c":""},{"v":"10","c":""},{"v":"25.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"3.00","c":"improve"},{"v":"3.00","c":"good"}]]},{"role":"Post / Stretch 4","targets":"Good: DREB/30 ≥ 5.3  •  STL/30 ≥ 1.0  •  PF/30 ≤ 2.5  •  BLK/30 ≥ 1.1 · Improve: DREB/30 4.0–5.2  •  STL/30 0.7–0.9  •  PF/30 2.6–3.4  •  BLK/30 0.6–1.0","rows":[[{"v":"#31","c":""},{"v":"Madelyn Laird","c":""},{"v":"8.4","c":""},{"v":"0.0","c":"bad"},{"v":"Bad","c":"bad"},{"v":"0.00","c":"bad"},{"v":"0.00","c":"bad"},{"v":"10.71","c":"bad"},{"v":"0.00","c":"bad"}]]}]}}}];
+  var view = "combined";
+  var gameSelect = document.getElementById("gameSelect");
+  function fillSelect(keepLabel) {
+    gameSelect.innerHTML = "";
+    GAMES.forEach(function (g, i) {
       var o = document.createElement("option");
-      o.value = p.name;
-      o.textContent = "#" + p.jersey + " " + p.name;
-      playerSel.appendChild(o);
+      o.value = i; o.textContent = g.label;
+      gameSelect.appendChild(o);
+    });
+    var idx = 0;
+    GAMES.forEach(function (g, i) { if (g.label === keepLabel) idx = i; });
+    gameSelect.value = idx;
+  }
+  fillSelect(null);
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-
-  function init() {
-    fillSelects();
-
-    wireKeypad();
-
-    $("gameSelect").addEventListener("change", function () {
-      if (this.value === "__free__") show($("freeGame"));
-      else hide($("freeGame"));
-    });
-
-    $("submitBtn").addEventListener("click", doSubmit);
-
-    document.querySelectorAll(".signout").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        session = null;
-        livePasscode = null;
-        clearSession();
-        pin = ""; renderPin();
-        hide($("signinError"));
-        hide($("playerView"));
-        hide($("coachView"));
-        show($("signinView"));
-        $("results").innerHTML = "";
-        window.scrollTo(0, 0);
+  function pairClass(i) {
+    // Lead pair (thickest): AVG on Combined, OFF on Offense, DEF on Defense.
+    // Other Score+Rating pairs on Combined get the medium-thick box.
+    if (i === 3) return " lead-l";
+    if (i === 4) return " lead-r";
+    if (view === "combined" && (i === 5 || i === 7)) return " pair-l";
+    if (view === "combined" && (i === 6 || i === 8)) return " pair-r";
+    return "";
+  }
+  function render() {
+    var game = GAMES[Number(gameSelect.value) || 0];
+    var v = game.views[view];
+    document.getElementById("gameTitle").textContent = game.label;
+    document.getElementById("gameSubtitle").textContent = v.subtitle;
+    var html = "";
+    v.sections.forEach(function (sec) {
+      if (!sec.rows.length) return;
+      html += '<section class="role"><h3>' + esc(sec.role) + "</h3>";
+      if (sec.targets) html += '<p class="targets">' + esc(sec.targets) + "</p>";
+      html += '<div class="table-wrap"><table><thead><tr>';
+      v.headers.forEach(function (h, i) {
+        var hcls = (i === 1 ? "player" : "") + pairClass(i);
+        html += "<th" + (hcls ? ' class="' + hcls.trim() + '"' : "") + ">" + esc(h) + "</th>";
       });
+      html += "</tr></thead><tbody>";
+      sec.rows.forEach(function (row) {
+        html += "<tr>";
+        row.forEach(function (cell, i) {
+          var cls = (i === 0 ? "jersey" : i === 1 ? "player" : cell.c) + pairClass(i);
+          html += "<td" + (cls ? ' class="' + cls + '"' : "") + ">" + esc(cell.v) + "</td>";
+        });
+        html += "</tr>";
+      });
+      html += "</tbody></table></div></section>";
     });
-
-    $("coachMode").addEventListener("click", function (e) {
-      var btn = e.target.closest("button");
-      if (!btn) return;
-      coachMode = btn.getAttribute("data-mode");
-      document.querySelectorAll("#coachMode button").forEach(function (b) {
+    document.getElementById("scorecard").innerHTML = html;
+  }
+  gameSelect.addEventListener("change", render);
+  document.querySelectorAll(".seg button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      view = btn.getAttribute("data-view");
+      document.querySelectorAll(".seg button").forEach(function (b) {
         b.classList.toggle("active", b === btn);
       });
-      if (coachMode === "game") { show($("byGameControls")); hide($("byPlayerControls")); }
-      else { hide($("byGameControls")); show($("byPlayerControls")); }
+      render();
     });
-
-    $("coachPassBtn").addEventListener("click", function () {
-      var code = $("coachPassInput").value.trim();
-      var err = $("coachPassError");
-      hide(err);
-      if (!/^\d{4}$/.test(code)) {
-        err.textContent = "Enter your 4-digit coach passcode.";
-        show(err);
-        return;
-      }
-      livePasscode = code;
-      $("coachPassInput").value = "";
-      hide($("coachPassCard"));
-      doLoad();
-    });
-    $("coachPassInput").addEventListener("keydown", function (e) {
-      if (e.key === "Enter") $("coachPassBtn").click();
-    });
-
-    $("loadBtn").addEventListener("click", doLoad);
-
-    session = loadSession();
-    if (session) enterApp();
+  });
+  render();
+  // ---------- live OneDrive data (falls back to snapshot above) ----------
+  var ROLE_ORDER = ["Lead Guard", "Combo / Wing Guard", "Scoring Forward", "Post / Stretch 4"];
+  var TARGETS = {
+    "Lead Guard":       { efg: [47,42], tov: [16,20], oreb: [1.4,0.8], ft: [26,17], dreb: [3.4,2.5], stl: [2.0,1.4], pf: [2.0,2.8], blk: [0.3,0.1] },
+    "Combo / Wing Guard": { efg: [48,43], tov: [15,19], oreb: [1.7,1.0], ft: [28,19], dreb: [3.8,2.8], stl: [1.8,1.3], pf: [2.1,2.9], blk: [0.4,0.2] },
+    "Scoring Forward":  { efg: [49,44], tov: [14,18], oreb: [2.4,1.5], ft: [30,20], dreb: [4.5,3.4], stl: [1.5,1.1], pf: [2.2,3.0], blk: [0.7,0.3] },
+    "Post / Stretch 4": { efg: [51,46], tov: [13,17], oreb: [3.0,1.9], ft: [32,22], dreb: [5.3,4.0], stl: [1.0,0.7], pf: [2.5,3.4], blk: [1.1,0.6] }
+  };
+  var TARGET_TEXT = {
+    combined: "Good \u2265 70  \u2022  Improve 45\u201369.9  \u2022  Bad < 45",
+    offense: {
+      "Lead Guard": "Good: eFG% \u2265 47%  \u2022  TOV% \u2264 16%  \u2022  OREB/30 \u2265 1.4  \u2022  FT Rate % \u2265 26% \u00b7 Improve: eFG% 42%\u201346%  \u2022  TOV% 17%\u201320%  \u2022  OREB/30 0.8\u20131.3  \u2022  FT Rate % 17%\u201325%",
+      "Combo / Wing Guard": "Good: eFG% \u2265 48%  \u2022  TOV% \u2264 15%  \u2022  OREB/30 \u2265 1.7  \u2022  FT Rate % \u2265 28% \u00b7 Improve: eFG% 43%\u201347%  \u2022  TOV% 16%\u201319%  \u2022  OREB/30 1.0\u20131.6  \u2022  FT Rate % 19%\u201327%",
+      "Scoring Forward": "Good: eFG% \u2265 49%  \u2022  TOV% \u2264 14%  \u2022  OREB/30 \u2265 2.4  \u2022  FT Rate % \u2265 30% \u00b7 Improve: eFG% 44%\u201348%  \u2022  TOV% 15%\u201318%  \u2022  OREB/30 1.5\u20132.3  \u2022  FT Rate % 20%\u201329%",
+      "Post / Stretch 4": "Good: eFG% \u2265 51%  \u2022  TOV% \u2264 13%  \u2022  OREB/30 \u2265 3.0  \u2022  FT Rate % \u2265 32% \u00b7 Improve: eFG% 46%\u201350%  \u2022  TOV% 14%\u201317%  \u2022  OREB/30 1.9\u20132.9  \u2022  FT Rate % 22%\u201331%"
+    },
+    defense: {
+      "Lead Guard": "Good: DREB/30 \u2265 3.4  \u2022  STL/30 \u2265 2.0  \u2022  PF/30 \u2264 2.0  \u2022  BLK/30 \u2265 0.3 \u00b7 Improve: DREB/30 2.5\u20133.3  \u2022  STL/30 1.4\u20131.9  \u2022  PF/30 2.1\u20132.8  \u2022  BLK/30 0.1\u20130.2",
+      "Combo / Wing Guard": "Good: DREB/30 \u2265 3.8  \u2022  STL/30 \u2265 1.8  \u2022  PF/30 \u2264 2.1  \u2022  BLK/30 \u2265 0.4 \u00b7 Improve: DREB/30 2.8\u20133.7  \u2022  STL/30 1.3\u20131.7  \u2022  PF/30 2.2\u20132.9  \u2022  BLK/30 0.2\u20130.3",
+      "Scoring Forward": "Good: DREB/30 \u2265 4.5  \u2022  STL/30 \u2265 1.5  \u2022  PF/30 \u2264 2.2  \u2022  BLK/30 \u2265 0.7 \u00b7 Improve: DREB/30 3.4\u20134.4  \u2022  STL/30 1.1\u20131.4  \u2022  PF/30 2.3\u20133.0  \u2022  BLK/30 0.3\u20130.6",
+      "Post / Stretch 4": "Good: DREB/30 \u2265 5.3  \u2022  STL/30 \u2265 1.0  \u2022  PF/30 \u2264 2.5  \u2022  BLK/30 \u2265 1.1 \u00b7 Improve: DREB/30 4.0\u20135.2  \u2022  STL/30 0.7\u20130.9  \u2022  PF/30 2.6\u20133.4  \u2022  BLK/30 0.6\u20131.0"
+    }
+  };
+  function num(v) { var n = Number(v); return (v === null || v === undefined || v === "" || isNaN(n)) ? null : n; }
+  function rating(score) { return score >= 70 ? "Good" : score >= 45 ? "Improve" : "Bad"; }
+  function ratingClass(score) { return score >= 70 ? "good" : score >= 45 ? "improve" : "bad"; }
+  function metricClass(role, metric, value) {
+    if (value === null || !TARGETS[role]) return "";
+    var t = TARGETS[role][metric];
+    if (metric === "tov" || metric === "pf") return value <= t[0] ? "good" : value <= t[1] ? "improve" : "bad";
+    return value >= t[0] ? "good" : value >= t[1] ? "improve" : "bad";
   }
-
-  document.addEventListener("DOMContentLoaded", init);
-})();
-</script>
-<script>
-  if ('serviceWorker' in navigator) {
+  function cell(v, c) { return { v: v, c: c || "" }; }
+  function scoreCell(v) { return cell(v === null ? "\u2013" : v.toFixed(1), v === null ? "" : ratingClass(v)); }
+  function ratingCell(v, stored) { var r = stored || (v === null ? null : rating(v)); return cell(r || "\u2013", r ? r.toLowerCase() : ""); }
+  function scoreCellRated(v, stored) { return cell(v === null ? "\u2013" : v.toFixed(1), stored ? stored.toLowerCase() : (v === null ? "" : ratingClass(v))); }
+  function pctCell(role, metric, v) { return cell(v === null ? "\u2013" : v.toFixed(2) + "%", metricClass(role, metric, v)); }
+  function per30Cell(role, metric, v) { return cell(v === null ? "\u2013" : v.toFixed(2), metricClass(role, metric, v)); }
+  function buildLiveGames(data) {
+    var games = (data.games || []).slice().sort(function (a, b) { return (num(a.SortOrder) || 99) - (num(b.SortOrder) || 99); });
+    var rows = data.rows || [];
+    return games.map(function (g) {
+      var mine = rows.filter(function (r) { return r.GameKey === g.GameKey; });
+      function sections(orderField, makeRow, viewName) {
+        return ROLE_ORDER.map(function (role) {
+          var rs = mine.filter(function (r) { return r.Role === role; })
+                       .sort(function (a, b) { return (num(a[orderField]) || 99) - (num(b[orderField]) || 99); });
+          return { role: role,
+                   targets: viewName === "combined" ? TARGET_TEXT.combined : TARGET_TEXT[viewName][role],
+                   rows: rs.map(makeRow) };
+        }).filter(function (s) { return s.rows.length; });
+      }
+      function base(r) { var m = num(r.MIN); return [cell(r.Jersey), cell(r.Player), cell(m === null ? "" : (m % 1 === 0 ? String(m) : m.toFixed(1)))]; }
+      return { label: g.Label, views: {
+        combined: { subtitle: g.Subtitle, headers: ["#", "Player", "MIN", "AVG Score", "Rating", "OFF Score", "OFF Rating", "DEF Score", "DEF Rating"],
+          sections: sections("CombinedOrder", function (r) {
+            return base(r).concat([scoreCellRated(num(r.AVGScore), r.AVGRating), ratingCell(num(r.AVGScore), r.AVGRating),
+                                   scoreCellRated(num(r.OFFScore), r.OFFRating), ratingCell(num(r.OFFScore), r.OFFRating),
+                                   scoreCellRated(num(r.DEFScore), r.DEFRating), ratingCell(num(r.DEFScore), r.DEFRating)]);
+          }, "combined") },
+        offense: { subtitle: g.Subtitle, headers: ["#", "Player", "MIN", "OFF Score", "Rating", "eFG%", "TOV%", "OREB/30", "FT Rate %"],
+          sections: sections("OffenseOrder", function (r) {
+            return base(r).concat([scoreCellRated(num(r.OFFScore), r.OFFRating), ratingCell(num(r.OFFScore), r.OFFRating),
+                                   pctCell(r.Role, "efg", num(r.eFGpct)), pctCell(r.Role, "tov", num(r.TOVpct)),
+                                   per30Cell(r.Role, "oreb", num(r.OREB30)), pctCell(r.Role, "ft", num(r.FTRatePct))]);
+          }, "offense") },
+        defense: { subtitle: g.Subtitle, headers: ["#", "Player", "MIN", "DEF Score", "DEF Rating", "DREB/30 (40%)", "STL/30 (25%)", "PF/30 (20%)", "BLK/30 (15%)"],
+          sections: sections("DefenseOrder", function (r) {
+            return base(r).concat([scoreCellRated(num(r.DEFScore), r.DEFRating), ratingCell(num(r.DEFScore), r.DEFRating),
+                                   per30Cell(r.Role, "dreb", num(r.DREB30)), per30Cell(r.Role, "stl", num(r.STL30)),
+                                   per30Cell(r.Role, "pf", num(r.PF30)), per30Cell(r.Role, "blk", num(r.BLK30))]);
+          }, "defense") }
+      } };
+    }).filter(function (g) { return g.views.combined.sections.length; });
+  }
+  if (FLOW_SCORECARD) {
+    fetch(FLOW_SCORECARD, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then(function (data) {
+        var live = buildLiveGames(data);
+        if (!live.length) return;
+        var keep = GAMES[Number(gameSelect.value) || 0].label;
+        GAMES = live;
+        fillSelect(keep);
+        document.getElementById("updatedStamp").textContent = "Live scorecard \u2014 latest game: " + GAMES[0].label;
+        render();
+      })
+      .catch(function () { /* snapshot stays on screen */ });
+  }
+  // ---------- Reference Cards toggle ----------
+  var REF_IMGS = ["ref-offense-why.jpg", "ref-offense-key.jpg", "ref-defense-why.jpg", "ref-defense-key.jpg"];
+  var REF_NAMES = ["Offense Why We Measure", "Offense Evaluation Key",
+                   "Defense Why We Measure", "Defense Evaluation Key"];
+  var refImg = document.getElementById("refImg");
+  function showRef(i) {
+    refImg.src = REF_IMGS[i];
+    refImg.alt = REF_NAMES[i];
+    document.querySelectorAll(".ref-grid button").forEach(function (b) {
+      b.classList.toggle("active", Number(b.getAttribute("data-ref")) === i);
+    });
+  }
+  document.querySelectorAll(".ref-grid button").forEach(function (btn) {
+    btn.addEventListener("click", function () { showRef(Number(btn.getAttribute("data-ref"))); });
+  });
+  showRef(0);
+  var modeStats = document.getElementById("modeStats");
+  var modeRef = document.getElementById("modeRef");
+  function setMode(ref) {
+    document.getElementById("refView").classList.toggle("hidden", !ref);
+    document.getElementById("statsView").classList.toggle("hidden", ref);
+    modeStats.classList.toggle("active", !ref);
+    modeRef.classList.toggle("active", ref);
+    window.scrollTo(0, 0);
+  }
+  refImg.addEventListener("click", function () { window.open(refImg.src, "_blank"); });
+  modeStats.addEventListener("click", function () { setMode(false); });
+  modeRef.addEventListener("click", function () { setMode(true); });
+  // The hub service worker (registered at the root) covers this page too;
+  // unregister any stale worker scoped to this folder.
+  if ("serviceWorker" in navigator) {
     navigator.serviceWorker.getRegistrations().then(function (regs) {
       regs.forEach(function (reg) {
-        if (reg.scope.endsWith('/film-study/')) reg.unregister();
+        if (reg.scope.endsWith("/scorecard/")) reg.unregister();
       });
     }).catch(function () {});
-  }
-  if ('caches' in window) {
-    caches.delete('gyrene-film-study-pwa-v1').catch(function () {});
   }
 </script>
 </body>
