@@ -274,9 +274,13 @@
         </div>
       </div>
 
-      <h3>Your numbers</h3>
-      <p class="muted small" style="margin:0;">Copy these from your game print page, exactly as printed. Leave eFG% and FT Rate % blank if you took no shots.</p>
+      <h3>Your offensive numbers</h3>
+      <p class="muted small" style="margin:0;">Copy these from your offensive game print page, exactly as printed. Leave eFG% and FT Rate % blank if you took no shots.</p>
       <div class="nums" id="numGrid"></div>
+
+      <h3>Your defensive numbers</h3>
+      <p class="muted small" style="margin:0;">Copy these from your defensive game print page, exactly as printed.</p>
+      <div class="nums" id="defGrid"></div>
     </div>
 
     <div class="card">
@@ -300,39 +304,39 @@
         <span class="hint">What caused your turnovers? What decision will you change?</span></label>
       <textarea id="ballSecurity"></textarea>
 
-      <label for="rebounding">5. Rebounding (Reb/30)
-        <span class="hint">Did you box out and pursue every possession? Where did you lose a board?</span></label>
+      <label for="rebounding">5. Offensive rebounding (OREB/30)
+        <span class="hint">Did you crash the offensive glass? Where did you miss a chance at a second possession?</span></label>
       <textarea id="rebounding"></textarea>
 
       <label for="gettingToLine">6. Getting to the line (FT Rate %)
         <span class="hint">Did you attack and draw contact, or settle for jumpers?</span></label>
       <textarea id="gettingToLine"></textarea>
 
-      <label for="keepFix">7. Keep and fix
-        <span class="hint">One thing to keep doing, one thing to fix before the next game.</span></label>
-      <textarea id="keepFix"></textarea>
+      <label for="endingPossessions">7. Ending possessions &amp; discipline (DREB/30 · PF/30)
+        <span class="hint">Did you finish defensive possessions: box out, secure the board, defend without fouling? One possession you finished, one you didn't.</span></label>
+      <textarea id="endingPossessions"></textarea>
     </div>
 
     <div class="card">
       <h2>Part 2 — Our team</h2>
 
-      <label for="teamBest">1. What did the team do best on film?</label>
+      <label for="teamBest">1. Team best and breakdown
+        <span class="hint">What did the team do best on film? Where did we break down — offense, defense, or both? Give one example.</span></label>
       <textarea id="teamBest"></textarea>
 
-      <label for="teamBreakdown">2. Where did the team break down?
-        <span class="hint">Offense, defense, or both? Give one example.</span></label>
-      <textarea id="teamBreakdown"></textarea>
-
-      <label for="defensivePossession">3. One defensive possession to repeat, one to fix.</label>
+      <label for="defensivePossession">2. One defensive possession to repeat, one to fix.</label>
       <textarea id="defensivePossession"></textarea>
 
-      <label for="communication">4. Communication
+      <label for="communication">3. Communication
         <span class="hint">Where did talking help? Where did silence hurt?</span></label>
       <textarea id="communication"></textarea>
     </div>
 
     <div class="card">
       <h2>My focus for the next game</h2>
+
+      <label for="keepThing">One thing I will keep doing</label>
+      <input id="keepThing" type="text" placeholder="e.g. Crashing the offensive glass">
 
       <label for="focusMetric">The one metric I will move</label>
       <select id="focusMetric" class="metricSelect"></select>
@@ -362,7 +366,7 @@
       <h2>Coach passcode</h2>
       <p class="muted" style="margin:0;">For your privacy, your passcode isn't kept on this device. Enter it once more to load the team's answers — you won't be signed out.</p>
       <label for="coachPassInput">Coach passcode</label>
-      <input id="coachPassInput" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••">
+      <input id="coachPassInput" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" placeholder="••••">
       <button id="coachPassBtn" class="btn secondary" type="button">Continue</button>
       <div id="coachPassError" class="error hidden"></div>
     </div>
@@ -440,20 +444,32 @@
   // Key targets: [Good threshold, Improve floor]. TOV% is lower-is-better,
   // so its pair is [Good ceiling, Improve ceiling].
   var TARGETS = {
-    "Lead Guard":      { efg: [48, 40], tov: [16, 20], reb: [2.5, 1.5], ft: [18, 13] },
-    "Combo/Wing":      { efg: [47, 40], tov: [17, 21], reb: [3.0, 2.0], ft: [20, 14] },
-    "Scoring Forward": { efg: [50, 42], tov: [15, 19], reb: [4.5, 3.0], ft: [21, 15] },
-    "Post/Stretch 4":  { efg: [52, 44], tov: [14, 18], reb: [5.5, 3.5], ft: [23, 18] }
+    "Lead Guard":      { efg: [48, 40], tov: [16, 20], oreb: [2.1, 1.4], ft: [18, 13],
+                         dreb: [3.4, 2.5], stl: [2.0, 1.4], blk: [0.3, 0.1], pf: [2.0, 2.8] },
+    "Combo/Wing":      { efg: [47, 40], tov: [17, 21], oreb: [2.3, 1.6], ft: [20, 14],
+                         dreb: [3.8, 2.8], stl: [1.8, 1.3], blk: [0.4, 0.2], pf: [2.1, 2.9] },
+    "Scoring Forward": { efg: [50, 42], tov: [15, 19], oreb: [3.2, 2.2], ft: [21, 15],
+                         dreb: [4.5, 3.4], stl: [1.5, 1.1], blk: [0.7, 0.3], pf: [2.2, 3.0] },
+    "Post/Stretch 4":  { efg: [52, 44], tov: [14, 18], oreb: [3.6, 2.5], ft: [23, 18],
+                         dreb: [5.3, 4.0], stl: [1.0, 0.7], blk: [1.1, 0.6], pf: [2.5, 3.4] }
   };
 
-  var METRICS = ["eFG%", "TOV%", "Reb/30", "FT Rate %"];
+  var METRICS = ["eFG%", "TOV%", "OREB/30", "FT Rate %"];
 
   var NUM_FIELDS = [
     { id: "score", key: "score", label: "Score", step: "0.1", full: true },
     { id: "efg", key: "efg", label: "eFG%", step: "0.1" },
     { id: "tov", key: "tov", label: "TOV%", step: "0.1" },
-    { id: "reb30", key: "reb", label: "Reb/30", step: "0.1" },
+    { id: "reb30", key: "oreb", label: "OREB/30", step: "0.1" },
     { id: "ftRate", key: "ft", label: "FT Rate %", step: "0.1" }
+  ];
+
+  var DEF_FIELDS = [
+    { id: "defScore", key: "defScore", label: "DEF Score", step: "0.1", full: true },
+    { id: "dreb30", key: "dreb", label: "DREB/30", step: "0.1" },
+    { id: "stl30", key: "stl", label: "STL/30", step: "0.1" },
+    { id: "pf30", key: "pf", label: "PF/30", step: "0.1" },
+    { id: "blk30", key: "blk", label: "BLK/30", step: "0.1" }
   ];
 
   var session = null;      // { name, jersey, role, exp } — never holds the passcode
@@ -492,7 +508,7 @@
   // value is a number as typed (eFG 52.3, FT Rate 21). -1 means no shots.
   function rating(metric, value, role) {
     if (value == null || isNaN(value) || value < 0) return null;
-    if (metric === "score") {
+    if (metric === "score" || metric === "defScore") {
       if (value >= 70) return "Good";
       if (value >= 45) return "Improve";
       return "Bad";
@@ -500,7 +516,7 @@
     var t = TARGETS[role];
     if (!t || !t[metric]) return null;
     var good = t[metric][0], imp = t[metric][1];
-    if (metric === "tov") {
+    if (metric === "tov" || metric === "pf") {
       if (value <= good) return "Good";
       if (value <= imp) return "Improve";
       return "Bad";
@@ -511,11 +527,12 @@
   }
 
   function targetHint(metric, role) {
-    if (metric === "score") return "Good ≥70 · Improve 45–69.9";
+    if (metric === "score" || metric === "defScore") return "Good ≥70 · Improve 45–69.9";
     var t = TARGETS[role];
     if (!t || !t[metric]) return "";
     var good = t[metric][0], imp = t[metric][1];
     if (metric === "tov") return "Good ≤" + good + "% · Improve ≤" + imp + "%";
+    if (metric === "pf") return "Good ≤" + good.toFixed(1) + " · Improve ≤" + imp.toFixed(1);
     if (metric === "efg") return "Good ≥" + good + "% · Improve ≥" + imp + "%";
     if (metric === "ft") return "Good ≥" + good + "% · Improve ≥" + imp + "%";
     return "Good ≥" + good.toFixed(1) + " · Improve ≥" + imp.toFixed(1);
@@ -560,7 +577,8 @@
       var roleTxt = entry ? entry.role : "";
       $("playerWho").innerHTML = "#" + esc(session.jersey) + " " + esc(session.name) +
         (roleTxt ? ' <span class="muted">· ' + esc(roleTxt) + "</span>" : "");
-      buildNumGrid(entry ? entry.role : null);
+      buildNumGrid("numGrid", NUM_FIELDS, entry ? entry.role : null);
+      buildNumGrid("defGrid", DEF_FIELDS, entry ? entry.role : null);
     }
     window.scrollTo(0, 0);
   }
@@ -641,10 +659,10 @@
   }
 
   // ---------- player form ----------
-  function buildNumGrid(role) {
-    var grid = $("numGrid");
+  function buildNumGrid(gridId, fields, role) {
+    var grid = $(gridId);
     grid.innerHTML = "";
-    NUM_FIELDS.forEach(function (f) {
+    fields.forEach(function (f) {
       var wrap = document.createElement("div");
       wrap.className = "num" + (f.full ? " full" : "");
       wrap.innerHTML =
@@ -712,6 +730,11 @@
     var tov = numValue("tov");
     var reb30 = numValue("reb30");
     var ftRate = numValue("ftRate");
+    var defScore = numValue("defScore");
+    var dreb30 = numValue("dreb30");
+    var stl30 = numValue("stl30");
+    var blk30 = numValue("blk30");
+    var pf30 = numValue("pf30");
     var goalRaw = $("scoreGoal").value.trim();
     var scoreGoal = goalRaw === "" ? null : parseInt(goalRaw, 10);
 
@@ -719,19 +742,24 @@
     if (!game) missing.push("the game (pick one, or fill in the date and opponent)");
     if (score == null) missing.push("your Score");
     if (tov == null) missing.push("your TOV%");
-    if (reb30 == null) missing.push("your Reb/30");
+    if (reb30 == null) missing.push("your OREB/30");
+    if (defScore == null) missing.push("your DEF Score");
+    if (dreb30 == null) missing.push("your DREB/30");
+    if (stl30 == null) missing.push("your STL/30");
+    if (blk30 == null) missing.push("your BLK/30");
+    if (pf30 == null) missing.push("your PF/30");
     var textFields = [
       ["bestNotes", "what you did to earn your best metric"],
       ["weakestNotes", "what happened with your weakest metric"],
       ["shotSelection", "shot selection"],
       ["ballSecurity", "ball security"],
-      ["rebounding", "rebounding"],
+      ["rebounding", "offensive rebounding"],
       ["gettingToLine", "getting to the line"],
-      ["keepFix", "keep and fix"],
-      ["teamBest", "what the team did best"],
-      ["teamBreakdown", "where the team broke down"],
+      ["endingPossessions", "ending possessions & discipline"],
+      ["teamBest", "team best and breakdown"],
       ["defensivePossession", "the defensive possessions"],
       ["communication", "communication"],
+      ["keepThing", "one thing you will keep doing"],
       ["focusPractice", "your practice action"]
     ];
     textFields.forEach(function (pair) {
@@ -757,6 +785,11 @@
       tov: tov,
       reb30: reb30,
       ftRate: ftRate == null ? -1 : ftRate,
+      defScore: defScore,
+      dreb30: dreb30,
+      stl30: stl30,
+      blk30: blk30,
+      pf30: pf30,
       bestMetric: $("bestMetric").value,
       bestNotes: textValue("bestNotes"),
       weakestMetric: $("weakestMetric").value,
@@ -765,9 +798,11 @@
       ballSecurity: textValue("ballSecurity"),
       rebounding: textValue("rebounding"),
       gettingToLine: textValue("gettingToLine"),
-      keepFix: textValue("keepFix"),
+      keepFix: "",
+      endingPossessions: textValue("endingPossessions"),
       teamBest: textValue("teamBest"),
-      teamBreakdown: textValue("teamBreakdown"),
+      teamBreakdown: "",
+      keepThing: textValue("keepThing"),
       defensivePossession: textValue("defensivePossession"),
       communication: textValue("communication"),
       focusMetric: $("focusMetric").value,
@@ -861,9 +896,18 @@
       statHtml("Score", fmtNum(row["Score"], 1), rating("score", score, role)) +
       statHtml("eFG%", fmtNum(row["eFG%"], 1), rating("efg", efg, role)) +
       statHtml("TOV%", fmtNum(row["TOV%"], 1), rating("tov", tov, role)) +
-      statHtml("Reb/30", fmtNum(row["Reb/30"], 1), rating("reb", reb, role)) +
+      statHtml("OREB/30", fmtNum(row["Reb/30"], 1), rating("oreb", reb, role)) +
       statHtml("FT Rate %", fmtNum(ft, 1), rating("ft", ft, role)) +
       "</div>";
+    if (row["DEF Score"] != null && String(row["DEF Score"]).trim() !== "") {
+      html += '<div class="statline" style="margin-top:6px;">' +
+        statHtml("DEF Score", fmtNum(row["DEF Score"], 1), rating("defScore", parseFloat(row["DEF Score"]), role)) +
+        statHtml("DREB/30", fmtNum(row["DREB/30"], 1), rating("dreb", parseFloat(row["DREB/30"]), role)) +
+        statHtml("STL/30", fmtNum(row["STL/30"], 1), rating("stl", parseFloat(row["STL/30"]), role)) +
+        statHtml("PF/30", fmtNum(row["PF/30"], 1), rating("pf", parseFloat(row["PF/30"]), role)) +
+        statHtml("BLK/30", fmtNum(row["BLK/30"], 1), rating("blk", parseFloat(row["BLK/30"]), role)) +
+        "</div>";
+    }
 
     function qa(q, prompt, a) {
       if (a == null || String(a).trim() === "") return "";
@@ -875,15 +919,24 @@
     html += qa("Weakest metric: " + (row["Weakest Metric"] || ""), "What happened on film? Be specific.", row["Weakest Metric Notes"]);
     html += qa("Shot selection (eFG%)", "One shot you'd take again, one you'd pass up.", row["Shot Selection"]);
     html += qa("Ball security (TOV%)", "What caused your turnovers? What decision will you change?", row["Ball Security"]);
-    html += qa("Rebounding (Reb/30)", "Did you box out and pursue every possession? Where did you lose a board?", row["Rebounding"]);
+    html += qa("Offensive rebounding (OREB/30)", "Did you crash the offensive glass? Where did you miss a chance at a second possession?", row["Rebounding"]);
     html += qa("Getting to the line (FT Rate %)", "Did you attack and draw contact, or settle for jumpers?", row["Getting to the Line"]);
+    html += qa("Ending possessions & discipline (DREB/30 · PF/30)", "Did you finish defensive possessions: box out, secure the board, defend without fouling? One possession you finished, one you didn't.", row["Ending Possessions"]);
     html += qa("Keep and fix", "One thing to keep doing, one thing to fix before the next game.", row["Keep and Fix"]);
-    html += qa("Team best", "What did the team do best on film?", row["Team Best"]);
-    html += qa("Team breakdown", "Where did the team break down? Offense, defense, or both? Give one example.", row["Team Breakdown"]);
+    if (row["Team Breakdown"] != null && String(row["Team Breakdown"]).trim() !== "") {
+      html += qa("Team best", "What did the team do best on film?", row["Team Best"]);
+      html += qa("Team breakdown", "Where did the team break down? Offense, defense, or both? Give one example.", row["Team Breakdown"]);
+    } else {
+      html += qa("Team best and breakdown", "What did the team do best on film? Where did we break down — offense, defense, or both? Give one example.", row["Team Best"]);
+    }
     html += qa("Defensive possession", "One defensive possession to repeat, one to fix.", row["Defensive Possession"]);
     html += qa("Communication", "Where did talking help? Where did silence hurt?", row["Communication"]);
 
-    html += '<div class="focusbox"><div class="q" style="font-weight:700;color:var(--navy);">Focus: ' +
+    html += '<div class="focusbox">' +
+      (row["Keep Thing"] && String(row["Keep Thing"]).trim() !== ""
+        ? '<div class="q" style="font-weight:700;color:var(--navy);">Keep: ' + esc(row["Keep Thing"]) + "</div>"
+        : "") +
+      '<div class="q" style="font-weight:700;color:var(--navy);">Focus: ' +
       esc(row["Focus Metric"] || "") + " · Score goal " + esc(row["Score Goal"] == null ? "–" : row["Score Goal"]) +
       '</div><div class="a" style="white-space:pre-wrap;margin-top:2px;">' +
       esc(row["Focus Practice Action"] || "") + "</div></div>";
@@ -1000,7 +1053,9 @@
     coachGameSel.value = GAMES[GAMES.length - 1].label;
 
     document.querySelectorAll(".metricSelect").forEach(function (sel) {
-      METRICS.forEach(function (m) {
+      var opts = sel.id === "focusMetric"
+        ? METRICS.concat(["DREB/30", "STL/30", "PF/30", "BLK/30"]) : METRICS;
+      opts.forEach(function (m) {
         var o = document.createElement("option");
         o.value = m; o.textContent = m;
         sel.appendChild(o);
