@@ -145,6 +145,7 @@
   .stat.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: transparent; }
   .qa { margin-top: 12px; }
   .qa .q { font-weight: 700; color: var(--navy); font-size: 14px; }
+  .qa .qp { font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 1px; }
   .qa .a { white-space: pre-wrap; margin-top: 2px; }
   .focusbox { background: #f4f8f1; border: 1px solid #d8e8cf; border-radius: 10px; padding: 10px 12px; margin-top: 14px; }
   .spinner {
@@ -864,21 +865,23 @@
       statHtml("FT Rate %", fmtNum(ft, 1), rating("ft", ft, role)) +
       "</div>";
 
-    function qa(q, a) {
+    function qa(q, prompt, a) {
       if (a == null || String(a).trim() === "") return "";
-      return '<div class="qa"><div class="q">' + esc(q) + '</div><div class="a">' + esc(a) + "</div></div>";
+      return '<div class="qa"><div class="q">' + esc(q) + '</div>' +
+        (prompt ? '<div class="qp">' + esc(prompt) + "</div>" : "") +
+        '<div class="a">' + esc(a) + "</div></div>";
     }
-    html += qa("Best metric: " + (row["Best Metric"] || "") + " — What did you do on film to earn it?", row["Best Metric Notes"]);
-    html += qa("Weakest metric: " + (row["Weakest Metric"] || "") + " — What happened on film? Be specific.", row["Weakest Metric Notes"]);
-    html += qa("Shot selection (eFG%) — One shot you'd take again, one you'd pass up.", row["Shot Selection"]);
-    html += qa("Ball security (TOV%) — What caused your turnovers? What decision will you change?", row["Ball Security"]);
-    html += qa("Rebounding (Reb/30) — Did you box out and pursue every possession? Where did you lose a board?", row["Rebounding"]);
-    html += qa("Getting to the line (FT Rate %) — Did you attack and draw contact, or settle for jumpers?", row["Getting to the Line"]);
-    html += qa("Keep and fix — One thing to keep doing, one thing to fix before the next game.", row["Keep and Fix"]);
-    html += qa("Team best — What did the team do best on film?", row["Team Best"]);
-    html += qa("Team breakdown — Where did the team break down? Offense, defense, or both? Give one example.", row["Team Breakdown"]);
-    html += qa("Defensive possession — One defensive possession to repeat, one to fix.", row["Defensive Possession"]);
-    html += qa("Communication — Where did talking help? Where did silence hurt?", row["Communication"]);
+    html += qa("Best metric: " + (row["Best Metric"] || ""), "What did you do on film to earn it?", row["Best Metric Notes"]);
+    html += qa("Weakest metric: " + (row["Weakest Metric"] || ""), "What happened on film? Be specific.", row["Weakest Metric Notes"]);
+    html += qa("Shot selection (eFG%)", "One shot you'd take again, one you'd pass up.", row["Shot Selection"]);
+    html += qa("Ball security (TOV%)", "What caused your turnovers? What decision will you change?", row["Ball Security"]);
+    html += qa("Rebounding (Reb/30)", "Did you box out and pursue every possession? Where did you lose a board?", row["Rebounding"]);
+    html += qa("Getting to the line (FT Rate %)", "Did you attack and draw contact, or settle for jumpers?", row["Getting to the Line"]);
+    html += qa("Keep and fix", "One thing to keep doing, one thing to fix before the next game.", row["Keep and Fix"]);
+    html += qa("Team best", "What did the team do best on film?", row["Team Best"]);
+    html += qa("Team breakdown", "Where did the team break down? Offense, defense, or both? Give one example.", row["Team Breakdown"]);
+    html += qa("Defensive possession", "One defensive possession to repeat, one to fix.", row["Defensive Possession"]);
+    html += qa("Communication", "Where did talking help? Where did silence hurt?", row["Communication"]);
 
     html += '<div class="focusbox"><div class="q" style="font-weight:700;color:var(--navy);">Focus: ' +
       esc(row["Focus Metric"] || "") + " · Score goal " + esc(row["Score Goal"] == null ? "–" : row["Score Goal"]) +
