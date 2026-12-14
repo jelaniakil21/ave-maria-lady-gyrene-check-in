@@ -20,7 +20,7 @@
         --time-blue: rgba(10, 30, 63, 0.55);
         --kelly: #4cbb17;
         --kelly-soft: #a9e68d;
-        --bg: #f4f5f8;
+        --bg: #0a1e3f;
         --card: #ffffff;
         --ink: #16213a;
         --muted: #5b6579;
@@ -90,7 +90,7 @@
       .card h2 { margin: 0 0 6px; font-size: 20px; }
       .card h3 { margin: 0 0 10px; font-size: 16px; }
       .section-title {
-        margin: 22px 0 0; font-size: 17px; font-weight: 800; letter-spacing: 0.08em;
+        margin: 22px 0 0; font-size: 17px; font-weight: 800; letter-spacing: 0.08em; color: #ffffff;
         text-transform: uppercase; padding-bottom: 6px; border-bottom: 3px solid var(--kelly);
       }
       .muted { color: var(--muted); }
@@ -148,11 +148,11 @@
       }
       .key {
         min-height: 62px; font-size: 24px; font-weight: 700; border-radius: 14px;
-        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        border: 1.5px solid var(--navy-2); background: var(--navy); color: #ffffff;
         box-shadow: var(--shadow); touch-action: manipulation;
       }
-      .key:active { background: var(--kelly-soft); }
-      .key.util { font-size: 15px; font-weight: 700; color: var(--muted); }
+      .key:active { background: var(--kelly-soft); color: var(--navy); }
+      .key.util { font-size: 15px; font-weight: 700; color: #cdd7ee; }
       .btn-primary {
         display: block; width: 100%; min-height: 56px; margin-top: 18px;
         background: var(--navy); color: #fff; border: none; border-radius: 14px;
@@ -271,7 +271,8 @@
       .hub-nav a { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; padding: 11px 8px; border-radius: 999px; color: var(--navy); }
       .hub-nav a.active { background: var(--kelly); color: #0c2605; }
       @media (prefers-color-scheme: dark) { .hub-nav a { color: var(--ink); } .hub-nav a.active { color: #0c2605; } }
-      footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 26px; }
+      #noCheckins, #allIn { color: #cdd7ee; }
+      footer { text-align: center; color: #a7b0c4; font-size: 12.5px; margin-top: 26px; }
     </style>
   </head>
   <body>
