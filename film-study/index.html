@@ -154,8 +154,8 @@
     animation: spin 0.8s linear infinite; vertical-align: -4px; margin-right: 8px;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .hub-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
-  .hub-nav a { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; padding: 11px 8px; border-radius: 999px; color: var(--navy); }
+  .hub-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 16px 0 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+  .hub-nav a { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 14px; padding: 11px 4px; white-space: nowrap; border-radius: 999px; color: var(--navy); }
   .hub-nav a.active { background: var(--kelly); color: #0c2605; }
   .loading { color: var(--muted); margin-top: 14px; font-size: 14px; }
   /* ---------- Sign-in (identical to Check-In) ---------- */
@@ -205,6 +205,7 @@
   <nav class="hub-nav" aria-label="Lady Gyrene app">
     <a href="../">Check-In</a>
     <a class="active" href="./" aria-current="page">Film Study</a>
+    <a href="../scorecard/">Scorecard</a>
   </nav>
 
   <!-- Sign in -->
