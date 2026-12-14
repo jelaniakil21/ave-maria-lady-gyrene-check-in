@@ -274,16 +274,16 @@
         </div>
       </div>
 
-      <h3>Your AVG Score</h3>
-      <p class="muted small" style="margin:0;">Copy this from your Key Metric results.</p>
+      <h3>Your combined score</h3>
+      <p class="muted small" style="margin:0;">Copy this from your Key Metric Scorecard.</p>
       <div class="nums" id="avgGrid"></div>
 
       <h3>Your offensive numbers</h3>
-      <p class="muted small" style="margin:0;">Copy these from your Key Metric results. Leave eFG% and FT Rate % blank if you took no shots.</p>
+      <p class="muted small" style="margin:0;">Copy these from your Key Metric Scorecard. Leave eFG% and FT Rate % blank if you took no shots.</p>
       <div class="nums" id="numGrid"></div>
 
       <h3>Your defensive numbers</h3>
-      <p class="muted small" style="margin:0;">Copy these from your Key Metric results.</p>
+      <p class="muted small" style="margin:0;">Copy these from your Key Metric Scorecard.</p>
       <div class="nums" id="defGrid"></div>
     </div>
 
@@ -349,7 +349,7 @@
       <label for="focusPractice">What I will do in practice to move it</label>
       <textarea id="focusPractice"></textarea>
 
-      <label for="scoreGoal">My Score goal (average) for the next game</label>
+      <label for="scoreGoal">My combined score goal for the next game</label>
       <input id="scoreGoal" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="e.g. 75">
 
       <button id="submitBtn" class="btn" type="button">Submit film study</button>
@@ -777,7 +777,7 @@
     textFields.forEach(function (pair) {
       if (textValue(pair[0]) === "") missing.push(pair[1]);
     });
-    if (scoreGoal == null || isNaN(scoreGoal)) missing.push("your Score goal (average)");
+    if (scoreGoal == null || isNaN(scoreGoal)) missing.push("your combined score goal");
 
     if (missing.length) {
       err.textContent = "Almost there — still missing: " + missing.join("; ") + ".";
@@ -953,7 +953,7 @@
         ? '<div class="q" style="font-weight:700;color:var(--navy);">Keep: ' + esc(row["Keep Thing"]) + "</div>"
         : "") +
       '<div class="q" style="font-weight:700;color:var(--navy);">Focus: ' +
-      esc(row["Focus Metric"] || "") + " · Score goal (average) " + esc(row["Score Goal"] == null ? "–" : row["Score Goal"]) +
+      esc(row["Focus Metric"] || "") + " · Combined score goal " + esc(row["Score Goal"] == null ? "–" : row["Score Goal"]) +
       '</div><div class="a" style="white-space:pre-wrap;margin-top:2px;">' +
       esc(row["Focus Practice Action"] || "") + "</div></div>";
 
