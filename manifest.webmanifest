@@ -1,7 +1,7 @@
 {
   "name": "Ave Maria Lady Gyrene",
   "short_name": "Lady Gyrene",
-  "description": "Daily Check-In, Film Study, and future tools for the Ave Maria Lady Gyrene basketball team.",
+  "description": "Daily Check-In, Film Study, and Key Metric Scorecard for the Ave Maria Lady Gyrene basketball team.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -51,6 +51,19 @@
       "icons": [
         {
           "src": "shortcut-film-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Scorecard",
+      "short_name": "Scorecard",
+      "description": "Open Key Metric Scorecard",
+      "url": "./scorecard/",
+      "icons": [
+        {
+          "src": "icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

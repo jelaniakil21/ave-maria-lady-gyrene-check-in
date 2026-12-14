@@ -272,8 +272,8 @@
         border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
       }
 
-      .hub-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
-      .hub-nav a { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; padding: 11px 8px; border-radius: 999px; color: var(--navy); }
+      .hub-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 16px 0 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+      .hub-nav a { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 14px; padding: 11px 4px; white-space: nowrap; border-radius: 999px; color: var(--navy); }
       .hub-nav a.active { background: var(--kelly); color: #0c2605; }
       @media (prefers-color-scheme: dark) { .hub-nav a { color: var(--ink); } .hub-nav a.active { color: #0c2605; } }
       #noCheckins, #allIn { color: #cdd7ee; }
@@ -291,6 +291,7 @@
       <nav class="hub-nav" aria-label="Lady Gyrene app">
         <a class="active" href="./" aria-current="page">Check-In</a>
         <a href="film-study/">Film Study</a>
+        <a href="scorecard/">Scorecard</a>
       </nav>
       <!-- Session bar (shown when signed in) -->
       <div id="sessionBar" class="sessionbar hidden">

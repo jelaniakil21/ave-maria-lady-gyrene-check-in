@@ -1,4 +1,4 @@
-const CACHE = 'lady-gyrene-hub-v1';
+const CACHE = 'lady-gyrene-hub-v2';
 self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
