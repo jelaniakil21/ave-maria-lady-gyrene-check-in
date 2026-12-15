@@ -414,6 +414,7 @@
   var FLOW_VALIDATE = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/086070073ddd42b29ab379c7f1e7996a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=lrm-HdZR7tjHqhoMjfrO8qoqRdF2XxuScVhjVQoEsGI";
   var FLOW_SUBMIT = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/734527190ca24b61a12dd672ab401a6b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5di8Dr-31-jF99LnCJj2xb2Y9uoETeSbexecmkKSAoo";
   var FLOW_RECALL = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/74bc841793c94a3684b754a9cfb77118/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=q3cSWSamvdLSOYfNhtbCl4cMjNGapdmv-k01Zax9BzY";
+  var FLOW_PLAYER_RECALL = ""; // paste "Gyrene - Player Film Recall" URL here
 
   var SESSION_KEY = "gyreneFilmSession";
   var SESSION_DAYS = 30;
@@ -593,6 +594,7 @@
       buildNumGrid("defGrid", DEF_FIELDS, entry ? entry.role : null);
       restoreLastGame();
       restoreDraft();
+      loadSubmitted();
     }
     window.scrollTo(0, 0);
   }
@@ -924,6 +926,92 @@
       ? "You already submitted this game — your answers are loaded above. Edit anything and tap Save changes."
       : "Draft restored — your answers were saved on this phone.";
   }
+  // Load this player's already-submitted answers from Excel (not just the
+  // on-phone draft), so submissions made before draft autosave, or on
+  // another phone, reload for editing. Requires the passcode from this
+  // sign-in (memory only); the flow returns only the player's own row.
+  function loadSubmitted() {
+    if (!FLOW_PLAYER_RECALL || !session || isCoach(session)) return;
+    var game = selectedGame();
+    if (!game) return;
+    if (!livePasscode) {
+      if (!$("draftNote").textContent) {
+        $("draftNote").textContent =
+          "Already submitted this game? Sign out and back in to load your answers for editing.";
+      }
+      return;
+    }
+    // A local draft (typed or submitted on this phone) wins over the server copy.
+    var key = draftKey();
+    try {
+      var raw = key ? localStorage.getItem(key) : null;
+      if (raw) {
+        var draft = JSON.parse(raw);
+        var vals = draft.values || {};
+        var has = Object.keys(vals).some(function (id) { return String(vals[id] || "").trim() !== ""; });
+        if (has) return;
+      }
+    } catch (e) {}
+    postJson(FLOW_PLAYER_RECALL, {
+      passcode: livePasscode,
+      playerName: session.name,
+      key: game.date + "|" + session.name
+    }).then(function (data) {
+      var rows = data && data.rows;
+      if (!rows || !rows.length) return;
+      // If the player started typing while loading, don't overwrite them.
+      var typed = false;
+      draftFields().forEach(function (el) {
+        if (el.id !== "gameSelect" && el.tagName !== "SELECT" && el.value.trim() !== "") typed = true;
+      });
+      if (typed) return;
+      var row = rows[rows.length - 1];
+      function setNum(id, v, blankNeg) {
+        var el = $("num-" + id);
+        if (!el) return;
+        var n = parseFloat(v);
+        el.value = (v == null || v === "" || isNaN(n) || (blankNeg && n < 0)) ? "" : String(n);
+      }
+      function setText(id, v) { var el = $(id); if (el) el.value = v == null ? "" : String(v); }
+      setNum("avgScore", row["AVG Score"]);
+      setNum("score", row["Score"]);
+      setNum("efg", row["eFG%"], true);
+      setNum("tov", row["TOV%"]);
+      setNum("reb30", row["Reb/30"]);
+      var ft = parseFloat(row["FT Rate"]);
+      if (!isNaN(ft) && ft > 0 && ft < 1) ft = Math.round(ft * 1000) / 10;
+      setNum("ftRate", isNaN(ft) ? row["FT Rate"] : ft, true);
+      setNum("defScore", row["DEF Score"]);
+      setNum("dreb30", row["DREB/30"]);
+      setNum("stl30", row["STL/30"]);
+      setNum("pf30", row["PF/30"]);
+      setNum("blk30", row["BLK/30"]);
+      setText("bestMetric", row["Best Metric"]);
+      setText("bestNotes", row["Best Metric Notes"]);
+      setText("weakestMetric", row["Weakest Metric"]);
+      setText("weakestNotes", row["Weakest Metric Notes"]);
+      setText("shotSelection", row["Shot Selection"]);
+      setText("ballSecurity", row["Ball Security"]);
+      setText("rebounding", row["Rebounding"]);
+      setText("gettingToLine", row["Getting to the Line"]);
+      setText("endingPossessions", row["Ending Possessions"]);
+      setText("keepFix", row["Keep and Fix"]);
+      var teamBest = row["Team Best"] == null ? "" : String(row["Team Best"]);
+      if (row["Team Breakdown"]) teamBest += (teamBest ? "\n" : "") + String(row["Team Breakdown"]);
+      setText("teamBest", teamBest);
+      setText("defensivePossession", row["Defensive Possession"]);
+      setText("communication", row["Communication"]);
+      setText("focusMetric", row["Focus Metric"]);
+      setText("focusPractice", row["Focus Practice Action"]);
+      setText("scoreGoal", row["Score Goal"]);
+      draftSubmitted = true;
+      refreshChips();
+      saveDraft();
+      $("submitBtn").textContent = "Save changes";
+      $("draftNote").textContent =
+        "You already submitted this game — your answers are loaded above. Edit anything and tap Save changes.";
+    }).catch(function () {});
+  }
   function restoreLastGame() {
     if (!session || isCoach(session)) return;
     try {
@@ -1184,7 +1272,7 @@
       if (this.value === "__free__") show($("freeGame"));
       else hide($("freeGame"));
       restoreDraft();
-      saveDraft();
+      loadSubmitted();
     });
     $("playerView").addEventListener("input", saveDraft);
     $("playerView").addEventListener("change", saveDraft);
