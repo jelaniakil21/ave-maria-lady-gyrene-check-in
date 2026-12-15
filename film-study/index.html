@@ -948,7 +948,10 @@
       if (raw) {
         var draft = JSON.parse(raw);
         var vals = draft.values || {};
-        var has = Object.keys(vals).some(function (id) { return String(vals[id] || "").trim() !== ""; });
+        var has = Object.keys(vals).some(function (id) {
+          if (id === "bestMetric" || id === "weakestMetric" || id === "focusMetric") return false;
+          return String(vals[id] || "").trim() !== "";
+        });
         if (has) return;
       }
     } catch (e) {}
