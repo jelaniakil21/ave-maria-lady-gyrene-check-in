@@ -280,7 +280,7 @@
       <div class="nums" id="avgGrid"></div>
 
       <h3>Your offensive numbers</h3>
-      <p class="muted small" style="margin:0;">Copy these from your Key Metric Scorecard. Leave eFG% and FT Rate % blank if you took no shots.</p>
+      <p class="muted small" style="margin:0;">Copy these from your Key Metric Scorecard. Leave eFG% and FT Rate% blank if you took no shots.</p>
       <div class="nums" id="numGrid"></div>
 
       <h3>Your defensive numbers</h3>
@@ -313,7 +313,7 @@
         <span class="hint">Did you crash the offensive glass? Where did you miss a chance at a second possession?</span></label>
       <textarea id="rebounding"></textarea>
 
-      <label for="gettingToLine">6. Getting to the line (FT Rate %)
+      <label for="gettingToLine">6. Getting to the line (FT Rate%)
         <span class="hint">Did you attack and draw contact, or settle for jumpers?</span></label>
       <textarea id="gettingToLine"></textarea>
 
@@ -461,14 +461,14 @@
                          dreb: [5.3, 4.0], stl: [1.0, 0.7], blk: [1.1, 0.6], pf: [2.5, 3.4] }
   };
 
-  var METRICS = ["eFG%", "TOV%", "OREB/30", "FT Rate %"];
+  var METRICS = ["eFG%", "TOV%", "OREB/30", "FT Rate%"];
 
   var NUM_FIELDS = [
     { id: "score", key: "score", label: "OFF Score", step: "0.1", full: true },
     { id: "efg", key: "efg", label: "eFG%", step: "0.1" },
     { id: "tov", key: "tov", label: "TOV%", step: "0.1" },
     { id: "reb30", key: "oreb", label: "OREB/30", step: "0.1" },
-    { id: "ftRate", key: "ft", label: "FT Rate %", step: "0.1" }
+    { id: "ftRate", key: "ft", label: "FT Rate%", step: "0.1" }
   ];
 
   var DEF_FIELDS = [
@@ -999,7 +999,7 @@
       statHtml("eFG%", fmtNum(row["eFG%"], 1), rating("efg", efg, role)) +
       statHtml("TOV%", fmtNum(row["TOV%"], 1), rating("tov", tov, role)) +
       statHtml("OREB/30", fmtNum(row["Reb/30"], 1), rating("oreb", reb, role)) +
-      statHtml("FT Rate %", fmtNum(ft, 1), rating("ft", ft, role)) +
+      statHtml("FT Rate%", fmtNum(ft, 1), rating("ft", ft, role)) +
       "</div>";
     if (row["DEF Score"] != null && String(row["DEF Score"]).trim() !== "") {
       html += '<div class="statline" style="margin-top:6px;">' +
@@ -1025,7 +1025,7 @@
     html += qa("Shot selection (eFG%)", "One shot you'd take again, one you'd pass up.", row["Shot Selection"]);
     html += qa("Ball security (TOV%)", "What caused your turnovers? What decision will you change?", row["Ball Security"]);
     html += qa("Offensive rebounding (OREB/30)", "Did you crash the offensive glass? Where did you miss a chance at a second possession?", row["Rebounding"]);
-    html += qa("Getting to the line (FT Rate %)", "Did you attack and draw contact, or settle for jumpers?", row["Getting to the Line"]);
+    html += qa("Getting to the line (FT Rate%)", "Did you attack and draw contact, or settle for jumpers?", row["Getting to the Line"]);
     html += qa("Ending possessions & discipline (DREB/30 · PF/30)", "Did you box out, secure the board, and defend without fouling? One possession you finished, one you didn't.", row["Ending Possessions"]);
     html += qa("Keep and fix", "One thing to keep doing, one thing to fix before the next game.", row["Keep and Fix"]);
     if (row["Team Breakdown"] != null && String(row["Team Breakdown"]).trim() !== "") {
