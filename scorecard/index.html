@@ -64,24 +64,29 @@
   .role .targets { margin: 0 2px 8px; color: var(--muted); font-size: 12.5px; }
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch;
     border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
-  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+  /* separate borders: collapsed borders paint across the sticky Player
+     column while scrolling sideways on phones (red border travelling) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 620px; font-size: 14px; }
   th, td { padding: 8px 9px; text-align: center; white-space: nowrap;
-    border: 2px solid var(--muted); }
-  /* Score+Rating pairs: medium-thick box; lead pair thickest, divider included */
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); }
+  th:first-child, td:first-child { border-left: 2px solid var(--muted); }
+  thead th { border-top: 2px solid var(--muted); }
+  /* Score+Rating pairs: medium-thick box; lead pair thickest red, divider
+     drawn by the left cell's right border so it never doubles */
   th.pair-l, td.pair-l { border-left: 3px solid var(--ink); border-right: 3px solid var(--ink); }
-  th.pair-r, td.pair-r { border-right: 3px solid var(--ink); border-left: 3px solid var(--ink); }
+  th.pair-r, td.pair-r { border-right: 3px solid var(--ink); }
   th.pair-l, th.pair-r, td.pair-l, td.pair-r {
     border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
   th.lead-l, td.lead-l { border-left: 4.5px solid #C00000; border-right: 4.5px solid #C00000; }
-  th.lead-r, td.lead-r { border-right: 4.5px solid #C00000; border-left: 4.5px solid #C00000; }
+  th.lead-r, td.lead-r { border-right: 4.5px solid #C00000; }
   th.lead-l, th.lead-r, td.lead-l, td.lead-r {
     border-top: 4.5px solid #C00000; border-bottom: 4.5px solid #C00000; }
   td.lead-l, td.lead-r, td.pair-l, td.pair-r,
   th.lead-l, th.lead-r, th.pair-l, th.pair-r { font-style: italic; }
   th { background: var(--navy); color: #fff; font-size: 12.5px; }
   td.player, th.player { text-align: left; font-weight: 700; position: sticky; left: 0;
-    background: var(--card); box-shadow: 1px 0 0 var(--line); }
-  th.player { background: var(--navy); }
+    z-index: 2; background: var(--card); box-shadow: 2px 0 0 var(--muted); }
+  th.player { background: var(--navy); z-index: 3; }
   td.jersey { color: var(--muted); font-weight: 700; }
   td.good { background: var(--good-bg); color: var(--good-fg); font-weight: 700; }
   td.improve { background: var(--imp-bg); color: var(--imp-fg); font-weight: 700; }
@@ -98,6 +103,7 @@
     background: var(--card); color: var(--muted); font-size: 14px; font-weight: 700;
     font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .ref-grid button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .ref-grid button.ref-long { grid-column: 1 / -1; }
   .ref-img { width: 100%; height: auto; display: block; margin-top: 12px; cursor: zoom-in;
     border: 1px solid var(--line); border-radius: 10px; background: #fff; }
   .ref-hint { color: var(--muted); font-size: 13px; text-align: center; margin: 8px 0 0; }
@@ -128,6 +134,7 @@
       <button type="button" data-ref="1">Offense<br>Evaluation Key</button>
       <button type="button" data-ref="2">Defense<br>Why We Measure</button>
       <button type="button" data-ref="3">Defense<br>Evaluation Key</button>
+      <button type="button" data-ref="4" class="ref-long">Understanding the Formulas</button>
     </div>
     <img class="ref-img" id="refImg" alt="Reference card">
     <p class="ref-hint">Tap the sheet to open it full-size, or pinch to zoom. Turning your phone sideways makes it bigger. Tap <b>Key Metrics</b> above to go back to your numbers — your game and view stay where you left them.</p>
@@ -324,7 +331,7 @@
       .catch(function () { /* snapshot stays on screen */ });
   }
   // ---------- Reference Cards toggle ----------
-  var REF_IMGS = ["ref-offense-why.jpg", "ref-offense-key.jpg", "ref-defense-why.jpg", "ref-defense-key.jpg"];
+  var REF_IMGS = ["ref-offense-why.jpg", "ref-offense-key.jpg", "ref-defense-why.jpg", "ref-defense-key.jpg", "ref-formulas.jpg"];
   var REF_NAMES = ["Offense Why We Measure", "Offense Evaluation Key",
                    "Defense Why We Measure", "Defense Evaluation Key"];
   var refImg = document.getElementById("refImg");
