@@ -941,18 +941,20 @@
       }
       return;
     }
-    // A local draft (typed or submitted on this phone) wins over the server copy.
+    // Unsubmitted typed work on this phone wins; otherwise the submitted
+    // server copy loads (a stale/blank local draft must not block it).
+    var localTyped = false, localSubmitted = false;
     var key = draftKey();
     try {
       var raw = key ? localStorage.getItem(key) : null;
       if (raw) {
         var draft = JSON.parse(raw);
+        localSubmitted = !!draft.submitted;
         var vals = draft.values || {};
-        var has = Object.keys(vals).some(function (id) {
+        localTyped = Object.keys(vals).some(function (id) {
           if (id === "bestMetric" || id === "weakestMetric" || id === "focusMetric") return false;
           return String(vals[id] || "").trim() !== "";
         });
-        if (has) return;
       }
     } catch (e) {}
     postJson(FLOW_PLAYER_RECALL, {
@@ -962,6 +964,11 @@
     }).then(function (data) {
       var rows = data && data.rows;
       if (!rows || !rows.length) return;
+      if (localTyped && !localSubmitted) {
+        $("draftNote").textContent =
+          "Draft restored — your answers were saved on this phone. (A submitted version also exists for this game.)";
+        return;
+      }
       // If the player started typing while loading, don't overwrite them.
       var typed = false;
       draftFields().forEach(function (el) {
