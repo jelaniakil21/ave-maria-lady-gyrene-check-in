@@ -354,6 +354,7 @@
       <input id="scoreGoal" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="e.g. 75">
 
       <p class="muted small" id="draftNote"></p>
+      <button id="loadSubmittedBtn" class="btn secondary hidden" type="button">Load my submitted answers instead</button>
       <button id="submitBtn" class="btn" type="button">Submit film study</button>
       <p class="muted small">Your answers save on this phone as you type — checking the Scorecard and coming back won't wipe them. Already submitted for this game? Your answers reload here so you can edit them; saving changes updates the same submission, it does not create a new one.</p>
       <div id="submitLoading" class="loading hidden"><span class="spinner"></span>Sending your film study…</div>
@@ -930,7 +931,7 @@
   // on-phone draft), so submissions made before draft autosave, or on
   // another phone, reload for editing. Requires the passcode from this
   // sign-in (memory only); the flow returns only the player's own row.
-  function loadSubmitted() {
+  function loadSubmitted(force) {
     if (!FLOW_PLAYER_RECALL || !session || isCoach(session)) return;
     var game = selectedGame();
     if (!game) return;
@@ -964,17 +965,19 @@
     }).then(function (data) {
       var rows = data && data.rows;
       if (!rows || !rows.length) return;
-      if (localTyped && !localSubmitted) {
+      if (localTyped && !localSubmitted && !force) {
         $("draftNote").textContent =
           "Draft restored — your answers were saved on this phone. (A submitted version also exists for this game.)";
+        show($("loadSubmittedBtn"));
         return;
       }
+      hide($("loadSubmittedBtn"));
       // If the player started typing while loading, don't overwrite them.
       var typed = false;
       draftFields().forEach(function (el) {
         if (el.id !== "gameSelect" && el.tagName !== "SELECT" && el.value.trim() !== "") typed = true;
       });
-      if (typed) return;
+      if (typed && !force) return;
       var row = rows[rows.length - 1];
       function setNum(id, v, blankNeg) {
         var el = $("num-" + id);
@@ -1289,6 +1292,7 @@
     window.addEventListener("pagehide", saveDraft);
 
     $("submitBtn").addEventListener("click", doSubmit);
+    $("loadSubmittedBtn").addEventListener("click", function () { loadSubmitted(true); });
 
     document.querySelectorAll(".signout").forEach(function (btn) {
       btn.addEventListener("click", function () {
