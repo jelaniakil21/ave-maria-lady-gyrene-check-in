@@ -353,8 +353,9 @@
       <label for="scoreGoal">My Score goal for the next game</label>
       <input id="scoreGoal" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="e.g. 75">
 
+      <p class="muted small" id="draftNote"></p>
       <button id="submitBtn" class="btn" type="button">Submit film study</button>
-      <p class="muted small">Submitting again for the same game replaces your answers. If you're correcting something, wait a few minutes after your first submit before resubmitting.</p>
+      <p class="muted small">Your answers save on this phone as you type — checking the Scorecard and coming back won't wipe them. Already submitted for this game? Your answers reload here so you can edit them; saving changes updates the same submission, it does not create a new one.</p>
       <div id="submitLoading" class="loading hidden"><span class="spinner"></span>Sending your film study…</div>
       <div id="submitError" class="error hidden"></div>
       <div id="submitSuccess" class="success hidden"></div>
@@ -590,6 +591,8 @@
       buildNumGrid("avgGrid", AVG_FIELDS, entry ? entry.role : null);
       buildNumGrid("numGrid", NUM_FIELDS, entry ? entry.role : null);
       buildNumGrid("defGrid", DEF_FIELDS, entry ? entry.role : null);
+      restoreLastGame();
+      restoreDraft();
     }
     window.scrollTo(0, 0);
   }
@@ -833,7 +836,14 @@
       $("submitBtn").disabled = false;
       hide($("submitLoading"));
       if (!data || !data.ok) throw new Error("not ok");
-      ok.textContent = "Film study submitted for " + game.label + ". Nice work.";
+      var wasEdit = draftSubmitted;
+      draftSubmitted = true;
+      saveDraft();
+      $("submitBtn").textContent = "Save changes";
+      $("draftNote").textContent = "You already submitted this game — your answers are loaded above. Edit anything and tap Save changes.";
+      ok.textContent = wasEdit
+        ? "Changes saved for " + game.label + " — same submission updated."
+        : "Film study submitted for " + game.label + ". Nice work.";
       show(ok);
       ok.scrollIntoView({ behavior: "smooth", block: "center" });
     }).catch(function () {
@@ -843,6 +853,84 @@
       err.textContent = "Couldn't send your film study. Check your connection and tap Submit again — your answers are still here.";
       show(err);
     });
+  }
+
+
+  // ---------- draft autosave + edit existing submission ----------
+  // Answers are saved on this device per player + game as they type, so
+  // switching to Scorecard/Check-In and back never wipes the form. After a
+  // successful submit the same copy is kept and marked submitted; reopening
+  // that game reloads it for editing, and saving updates the same backend
+  // row (the submit flow replaces by key) instead of a new submission.
+  var DRAFT_PREFIX = "gyreneFilmDraft|";
+  var GAME_KEY_PREFIX = "gyreneFilmGame|";
+  var draftSubmitted = false;
+
+  function draftFields() {
+    return document.querySelectorAll(
+      "#playerView input, #playerView select, #playerView textarea");
+  }
+  function draftKey() {
+    if (!session || isCoach(session)) return null;
+    var game = selectedGame();
+    if (!game) return null;
+    return DRAFT_PREFIX + session.name + "|" + game.label;
+  }
+  function saveDraft() {
+    var key = draftKey();
+    if (!key) return;
+    var values = {};
+    draftFields().forEach(function (el) {
+      if (el.id && el.id !== "gameSelect") values[el.id] = el.value;
+    });
+    try {
+      localStorage.setItem(key, JSON.stringify({
+        values: values, submitted: draftSubmitted, savedAt: Date.now()
+      }));
+      localStorage.setItem(GAME_KEY_PREFIX + session.name, $("gameSelect").value);
+    } catch (e) {}
+  }
+  function refreshChips() {
+    var entry = session ? rosterEntry(session.name) : null;
+    var role = entry ? entry.role : null;
+    AVG_FIELDS.concat(NUM_FIELDS, DEF_FIELDS).forEach(function (f) {
+      var input = $("num-" + f.id), chip = $("chip-" + f.id);
+      if (input && chip) updateChip(f.key, input, chip, role);
+    });
+  }
+  function restoreDraft() {
+    draftSubmitted = false;
+    draftFields().forEach(function (el) {
+      if (el.id === "gameSelect") return;
+      if (el.tagName === "SELECT") el.selectedIndex = 0; else el.value = "";
+    });
+    var key = draftKey(), restored = false;
+    if (key) {
+      try {
+        var raw = localStorage.getItem(key);
+        if (raw) {
+          var draft = JSON.parse(raw);
+          Object.keys(draft.values || {}).forEach(function (id) {
+            var el = $(id);
+            if (el) { el.value = draft.values[id]; restored = true; }
+          });
+          draftSubmitted = !!draft.submitted;
+        }
+      } catch (e) {}
+    }
+    refreshChips();
+    $("submitBtn").textContent = draftSubmitted ? "Save changes" : "Submit film study";
+    $("draftNote").textContent = !restored ? "" : draftSubmitted
+      ? "You already submitted this game — your answers are loaded above. Edit anything and tap Save changes."
+      : "Draft restored — your answers were saved on this phone.";
+  }
+  function restoreLastGame() {
+    if (!session || isCoach(session)) return;
+    try {
+      var last = localStorage.getItem(GAME_KEY_PREFIX + session.name);
+      if (last && last !== "__free__") $("gameSelect").value = last;
+    } catch (e) {}
+    if ($("gameSelect").value === "__free__") show($("freeGame")); else hide($("freeGame"));
   }
 
   // ---------- coach recall ----------
@@ -1095,7 +1183,12 @@
     $("gameSelect").addEventListener("change", function () {
       if (this.value === "__free__") show($("freeGame"));
       else hide($("freeGame"));
+      restoreDraft();
+      saveDraft();
     });
+    $("playerView").addEventListener("input", saveDraft);
+    $("playerView").addEventListener("change", saveDraft);
+    window.addEventListener("pagehide", saveDraft);
 
     $("submitBtn").addEventListener("click", doSubmit);
 
