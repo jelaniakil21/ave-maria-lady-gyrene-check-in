@@ -52,9 +52,9 @@
   select:focus { outline: 2px solid var(--kelly); border-color: var(--kelly); }
   .seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 12px; }
   .seg button { flex: 1; padding: 12px 4px; background: var(--card); border: 0; font-size: 15px;
-    font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit;
+    font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit;
     -webkit-tap-highlight-color: transparent; }
-  .seg button.active { background: var(--navy); color: #fff; }
+  .seg button.active { background: var(--kelly); color: #0c2605; }
   .game-meta { margin: 16px 2px 0; }
   .game-meta h2 { margin: 0; font-size: 19px; color: var(--navy); }
   @media (prefers-color-scheme: dark) { .game-meta h2 { color: var(--ink); } }
@@ -99,15 +99,30 @@
   .mode-seg { margin-top: 14px; }
   .mode-seg button { padding: 13px 4px; font-size: 16px; }
   .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-  .ref-grid button { padding: 12px 6px; border: 1px solid var(--line); border-radius: 10px;
-    background: var(--card); color: var(--muted); font-size: 14px; font-weight: 700;
+  .ref-grid button { padding: 12px 6px; border: 1.5px solid var(--muted); border-radius: 10px;
+    background: var(--card); color: var(--ink); font-size: 14px; font-weight: 700;
     font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .ref-grid button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .ref-grid button.active { background: var(--kelly); color: #0c2605; border-color: var(--kelly); }
   .ref-grid button.ref-long { grid-column: 1 / -1; }
   .ref-img { width: 100%; height: auto; display: block; margin-top: 12px; cursor: zoom-in;
     border: 1px solid var(--line); border-radius: 10px; background: #fff; }
   .ref-hint { color: var(--muted); font-size: 13px; text-align: center; margin: 8px 0 0; }
   .hidden { display: none !important; }
+  /* full-screen reference viewer: pinch / double-tap / drag to read */
+  .viewer { position: fixed; inset: 0; z-index: 50; background: #0a1428;
+    overflow: hidden; touch-action: none; }
+  .viewer img { position: absolute; left: 0; top: 50%; width: 100%;
+    transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
+  .viewer-bar { position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; color: #fff; background: rgba(10,20,40,.88);
+    font-weight: 700; font-size: 15px; }
+  .viewer-bar button { background: var(--kelly); color: #0c2605; border: 0;
+    border-radius: 999px; padding: 9px 18px; font-weight: 800; font-size: 15px;
+    font-family: inherit; cursor: pointer; }
+  .viewer-hint { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    text-align: center; color: #dbe6f5; font-size: 13px; padding: 10px;
+    background: rgba(10,20,40,.88); }
 </style>
 </head>
 <body>
@@ -137,8 +152,14 @@
       <button type="button" data-ref="4" class="ref-long">Understanding the Formulas</button>
     </div>
     <img class="ref-img" id="refImg" alt="Reference card">
-    <p class="ref-hint">Tap the sheet to open it full-size, or pinch to zoom. Turning your phone sideways makes it bigger. Tap <b>Key Metrics</b> above to go back to your numbers — your game and view stay where you left them.</p>
+    <p class="ref-hint">Tap the sheet to read it full-screen — pinch or double-tap to zoom, drag to move around. Turning your phone sideways makes it bigger. Tap <b>Key Metrics</b> above to go back to your numbers — your game and view stay where you left them.</p>
   </section>
+  <div id="refViewer" class="viewer hidden" role="dialog" aria-label="Reference card viewer">
+    <div class="viewer-bar"><span id="viewerTitle">Reference card</span>
+      <button type="button" id="viewerClose">Close</button></div>
+    <img id="viewerImg" alt="Reference card">
+    <div class="viewer-hint">Pinch or double-tap to zoom · drag to move · Close to go back</div>
+  </div>
 
   <div id="statsView">
   <div class="controls">
@@ -231,10 +252,10 @@
     document.getElementById("scorecard").innerHTML = html;
   }
   gameSelect.addEventListener("change", render);
-  document.querySelectorAll(".seg button").forEach(function (btn) {
+  document.querySelectorAll(".controls .seg button").forEach(function (btn) {
     btn.addEventListener("click", function () {
       view = btn.getAttribute("data-view");
-      document.querySelectorAll(".seg button").forEach(function (b) {
+      document.querySelectorAll(".controls .seg button").forEach(function (b) {
         b.classList.toggle("active", b === btn);
       });
       render();
@@ -333,7 +354,8 @@
   // ---------- Reference Cards toggle ----------
   var REF_IMGS = ["ref-offense-why.jpg", "ref-offense-key.jpg", "ref-defense-why.jpg", "ref-defense-key.jpg", "ref-formulas.jpg"];
   var REF_NAMES = ["Offense Why We Measure", "Offense Evaluation Key",
-                   "Defense Why We Measure", "Defense Evaluation Key"];
+                   "Defense Why We Measure", "Defense Evaluation Key",
+                   "Understanding the Formulas"];
   var refImg = document.getElementById("refImg");
   function showRef(i) {
     refImg.src = REF_IMGS[i];
@@ -355,7 +377,73 @@
     modeRef.classList.toggle("active", ref);
     window.scrollTo(0, 0);
   }
-  refImg.addEventListener("click", function () { window.open(refImg.src, "_blank"); });
+  // Full-screen pinch-zoom viewer (raw image tabs are hard to read in-app)
+  var viewer = document.getElementById("refViewer");
+  var viewerImg = document.getElementById("viewerImg");
+  var vScale = 1, vX = 0, vY = 0, pointers = {}, pinchDist = 0, lastTap = 0;
+  function applyViewer() {
+    viewerImg.style.transform = "translate(" + vX + "px," + vY + "px) scale(" + vScale + ")";
+  }
+  function openViewer() {
+    viewerImg.src = refImg.src;
+    document.getElementById("viewerTitle").textContent = refImg.alt;
+    vScale = 1; vX = 0; vY = -viewerImg.offsetHeight / 2 || 0;
+    viewer.classList.remove("hidden");
+    requestAnimationFrame(function () { vY = -viewerImg.offsetHeight / 2; applyViewer(); });
+    applyViewer();
+  }
+  function closeViewer() { viewer.classList.add("hidden"); pointers = {}; }
+  refImg.addEventListener("click", openViewer);
+  document.getElementById("viewerClose").addEventListener("click", closeViewer);
+  viewer.addEventListener("pointerdown", function (e) {
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    viewer.setPointerCapture(e.pointerId);
+    var now = Date.now();
+    if (Object.keys(pointers).length === 1 && now - lastTap < 320) {
+      // double-tap: zoom in on the tap point, or back out
+      if (vScale > 1.05) { vScale = 1; vX = 0; vY = -viewerImg.offsetHeight / 2; }
+      else {
+        var r = viewerImg.getBoundingClientRect();
+        vScale = 2.6;
+        vX = e.clientX - (e.clientX - r.left) * 2.6;
+        vY = e.clientY - (e.clientY - r.top) * 2.6;
+      }
+      applyViewer();
+    }
+    lastTap = now;
+  });
+  viewer.addEventListener("pointermove", function (e) {
+    var prev = pointers[e.pointerId];
+    if (!prev) return;
+    var ids = Object.keys(pointers);
+    if (ids.length === 2) {
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist > 0) {
+        var midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
+        var r = viewerImg.getBoundingClientRect();
+        var next = Math.min(5, Math.max(1, vScale * dist / pinchDist));
+        var ratio = next / vScale;
+        vX = midX - (midX - r.left) * ratio;
+        vY = midY - (midY - r.top) * ratio;
+        vScale = next;
+        applyViewer();
+      }
+      pinchDist = dist;
+    } else if (ids.length === 1) {
+      vX += e.clientX - prev.x;
+      vY += e.clientY - prev.y;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      applyViewer();
+    }
+  });
+  function endPointer(e) {
+    delete pointers[e.pointerId];
+    if (Object.keys(pointers).length < 2) pinchDist = 0;
+  }
+  viewer.addEventListener("pointerup", endPointer);
+  viewer.addEventListener("pointercancel", endPointer);
   modeStats.addEventListener("click", function () { setMode(false); });
   modeRef.addEventListener("click", function () { setMode(true); });
   // The hub service worker (registered at the root) covers this page too;
