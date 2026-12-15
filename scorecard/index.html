@@ -127,6 +127,10 @@
   .band.improve { background: var(--imp-bg); color: var(--imp-fg); }
   .band.bad { background: var(--bad-bg); color: var(--bad-fg); }
   .ref-role, .ref-metric { color: var(--kelly); font-weight: 800; }
+  @media (prefers-color-scheme: light) {
+    .ref-role, .ref-metric, .ref-page h4 { color: #1450a0; }
+    .ref-eq { color: #1450a0; }
+    .ref-formula { border-color: #1450a0; } }
   .ref-target { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
   .ref-target > span:first-child { flex: 0 0 82px; font-weight: 700; }
   .ref-target .band { flex: 1; text-align: center; font-weight: 700;
