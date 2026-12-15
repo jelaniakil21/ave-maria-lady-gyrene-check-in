@@ -280,8 +280,12 @@
       <div class="nums" id="avgGrid"></div>
 
       <h3>Your offensive numbers</h3>
-      <p class="muted small" style="margin:0;">Copy these from your Key Metric Scorecard. Leave eFG% and FT Rate% blank if you took no shots.</p>
+      <p class="muted small" style="margin:0;">Copy these from your Key Metric Scorecard. If you took shots but made none, enter 0 — it counts. Only check the box if you took no shots at all.</p>
       <div class="nums" id="numGrid"></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:600;">
+        <input id="noShots" type="checkbox" style="width:20px;height:20px;">
+        I took no shots this game (eFG% and FT Rate% show –)
+      </label>
 
       <h3>Your defensive numbers</h3>
       <p class="muted small" style="margin:0;">Copy these from your Key Metric Scorecard.</p>
@@ -758,7 +762,10 @@
 
     var missing = [];
     if (!game) missing.push("the game (pick one, or fill in the date and opponent)");
+    var noShots = $("noShots") && $("noShots").checked;
     if (score == null) missing.push("your OFF Score");
+    if (!noShots && efg == null) missing.push("your eFG% (enter 0 if you shot but made none, or check \"I took no shots\")");
+    if (!noShots && ftRate == null) missing.push("your FT Rate% (enter 0 if you made no free throws, or check \"I took no shots\")");
     if (tov == null) missing.push("your TOV%");
     if (reb30 == null) missing.push("your OREB/30");
     if (defScore == null) missing.push("your DEF Score");
@@ -800,10 +807,10 @@
       jersey: parseInt(session.jersey, 10),
       playerName: session.name,
       score: score,
-      efg: efg == null ? -1 : efg,       // -1 = took no shots (shows as –)
+      efg: noShots ? -1 : efg,       // -1 = took no shots (shows as –); 0 = shot, made none
       tov: tov,
       reb30: reb30,
-      ftRate: ftRate == null ? -1 : ftRate,
+      ftRate: noShots ? -1 : ftRate,
       defScore: defScore,
       dreb30: dreb30,
       stl30: stl30,
@@ -884,7 +891,7 @@
     if (!key) return;
     var values = {};
     draftFields().forEach(function (el) {
-      if (el.id && el.id !== "gameSelect") values[el.id] = el.value;
+      if (el.id && el.id !== "gameSelect") values[el.id] = el.type === "checkbox" ? (el.checked ? "1" : "") : el.value;
     });
     try {
       localStorage.setItem(key, JSON.stringify({
@@ -892,6 +899,14 @@
       }));
       localStorage.setItem(GAME_KEY_PREFIX + session.name, $("gameSelect").value);
     } catch (e) {}
+  }
+  function applyNoShots() {
+    var on = $("noShots") && $("noShots").checked;
+    ["num-efg", "num-ftRate"].forEach(function (id) {
+      var el = $(id);
+      if (el) { el.disabled = !!on; if (on) el.value = ""; }
+    });
+    refreshChips();
   }
   function refreshChips() {
     var entry = session ? rosterEntry(session.name) : null;
@@ -905,7 +920,9 @@
     draftSubmitted = false;
     draftFields().forEach(function (el) {
       if (el.id === "gameSelect") return;
-      if (el.tagName === "SELECT") el.selectedIndex = 0; else el.value = "";
+      if (el.type === "checkbox") el.checked = false;
+      else if (el.tagName === "SELECT") el.selectedIndex = 0;
+      else el.value = "";
     });
     var key = draftKey(), restored = false;
     if (key) {
@@ -915,13 +932,17 @@
           var draft = JSON.parse(raw);
           Object.keys(draft.values || {}).forEach(function (id) {
             var el = $(id);
-            if (el) { el.value = draft.values[id]; restored = true; }
+            if (el) {
+              if (el.type === "checkbox") el.checked = draft.values[id] === "1";
+              else el.value = draft.values[id];
+              restored = true;
+            }
           });
           draftSubmitted = !!draft.submitted;
         }
       } catch (e) {}
     }
-    refreshChips();
+    applyNoShots();
     $("submitBtn").textContent = draftSubmitted ? "Save changes" : "Submit film study";
     $("draftNote").textContent = !restored ? "" : draftSubmitted
       ? "You already submitted this game — your answers are loaded above. Edit anything and tap Save changes."
@@ -1017,8 +1038,9 @@
       setText("focusMetric", row["Focus Metric"]);
       setText("focusPractice", row["Focus Practice Action"]);
       setText("scoreGoal", row["Score Goal"]);
+      if ($("noShots")) $("noShots").checked = parseFloat(row["eFG%"]) < 0;
       draftSubmitted = true;
-      refreshChips();
+      applyNoShots();
       saveDraft();
       $("submitBtn").textContent = "Save changes";
       $("draftNote").textContent =
@@ -1293,6 +1315,7 @@
 
     $("submitBtn").addEventListener("click", doSubmit);
     $("loadSubmittedBtn").addEventListener("click", function () { loadSubmitted(true); });
+    $("noShots").addEventListener("change", applyNoShots);
 
     document.querySelectorAll(".signout").forEach(function (btn) {
       btn.addEventListener("click", function () {
