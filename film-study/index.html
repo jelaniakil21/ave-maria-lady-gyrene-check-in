@@ -1113,10 +1113,12 @@
     if (ft > 0 && ft < 1) ft = ft * 100; // old rows stored FT Rate as a decimal
     var submitted = fmtSubmittedAt(row["Submitted At"]);
 
+    var avg = parseFloat(row["AVG Score"]);
+    var headline = isNaN(avg) ? score : avg; // AVG Score first; old rows fall back to OFF
     var html = '<details class="result"><summary><span class="rname">' + esc(heading) + "</span>" +
       (submitted ? '<span class="rwhen">' + esc(submitted) + "</span>" : "") +
-      '<span class="chip ' + (rating("score", score, role) || "").toLowerCase() + '">' +
-      fmtNum(row["Score"], 1) + "</span></summary>";
+      '<span class="chip ' + (rating("avgScore", headline, role) || "").toLowerCase() + '">' +
+      fmtNum(headline, 1) + "</span></summary>";
     html += '<div class="body">';
     html += '<div class="statline">' +
       statHtml("OFF Score", fmtNum(row["Score"], 1), rating("score", score, role)) +
@@ -1197,11 +1199,14 @@
     var html = "";
     if (mode === "game") {
       rows.sort(function (a, b) {
-        return (parseFloat(b["Score"]) || 0) - (parseFloat(a["Score"]) || 0);
+        var av = parseFloat(a["AVG Score"]), bv = parseFloat(b["AVG Score"]);
+        if (isNaN(av)) av = parseFloat(a["Score"]) || 0;
+        if (isNaN(bv)) bv = parseFloat(b["Score"]) || 0;
+        return bv - av;
       });
       html += '<div class="card" style="padding-bottom:6px;"><h2>' + esc(label) + "</h2>" +
         '<p class="muted small" style="margin:0;">' + rows.length +
-        (rows.length === 1 ? " player" : " players") + " submitted, best Score first. Tap a name to read.</p></div>";
+        (rows.length === 1 ? " player" : " players") + " submitted, best AVG Score first. Tap a name to read.</p></div>";
       rows.forEach(function (r) {
         html += rowCard(r, "#" + (r["Jersey"] || "") + " " + (r["Player Name"] || ""));
       });
