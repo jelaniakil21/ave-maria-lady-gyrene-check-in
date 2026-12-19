@@ -318,7 +318,7 @@
       <textarea id="rebounding"></textarea>
 
       <label for="gettingToLine">6. Getting to the line (FT Rate%)
-        <span class="hint">Did you attack and draw contact, or settle for jumpers?</span></label>
+        <span class="hint">Where could you have drawn contact fouls? Start with shooting fouls — then drives you finished soft or jumpers you settled for.</span></label>
       <textarea id="gettingToLine"></textarea>
 
       <label for="endingPossessions">7. Ending possessions &amp; discipline (DREB/30 · PF/30)
@@ -1153,7 +1153,7 @@
     html += qa("Shot selection (eFG%)", "One shot you'd take again, one you'd pass up.", row["Shot Selection"]);
     html += qa("Ball security (TOV%)", "What caused your turnovers? What decision will you change?", row["Ball Security"]);
     html += qa("Offensive rebounding (OREB/30)", "Did you crash the offensive glass? Where did you miss a chance at a second possession?", row["Rebounding"]);
-    html += qa("Getting to the line (FT Rate%)", "Did you attack and draw contact, or settle for jumpers?", row["Getting to the Line"]);
+    html += qa("Getting to the line (FT Rate%)", "Where could you have drawn contact fouls? Start with shooting fouls — then drives you finished soft or jumpers you settled for.", row["Getting to the Line"]);
     html += qa("Ending possessions & discipline (DREB/30 · PF/30)", "Did you box out, secure the board, and defend without fouling? One possession you finished, one you didn't.", row["Ending Possessions"]);
     html += qa("Keep and fix", "One thing to keep doing, one thing to fix before the next game.", row["Keep and Fix"]);
     if (row["Team Breakdown"] != null && String(row["Team Breakdown"]).trim() !== "") {
